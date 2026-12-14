@@ -27,7 +27,13 @@
   overflow: hidden;
   container-type: size;
   border-radius: 0;
-  background: #123a2e url('/video/hero-start.jpg') center center / cover no-repeat;
+  background: #123a2e url('/video/frames/d/001.webp') center center / cover no-repeat;
+}
+
+@media (max-width: 767px) {
+  .scroll-hero__box {
+    background-image: url('/video/frames/m/001.webp');
+  }
 }
 
 .scroll-hero__video {
@@ -93,7 +99,7 @@
   justify-content: space-between;
   gap: clamp(18px, 2.4vw, 36px);
   box-sizing: border-box;
-  width: min(580px, 100%);
+  width: min(660px, 100%);
   padding: 20px 20px 20px 28px;
   border-radius: 22px;
   background: rgba(250, 248, 244, 0.82);
@@ -195,6 +201,12 @@
   background: rgba(255, 255, 255, 0.7);
   color: #1c1a16;
   border: 1px solid rgba(28, 26, 22, 0.12);
+}
+
+@media (min-width: 768px) {
+  .scroll-hero__card-title {
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 767px) {

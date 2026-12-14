@@ -8,18 +8,19 @@ import { ScrollHero, type HeroProjectCard } from '../../components/ScrollHero';
 import { findPropertyBySlug } from '../../data/projects';
 import './home-portfolio.css';
 
-/* The hero video shows three ongoing projects one after another; each gets a card while it is on screen.
-   Times are seconds on the video timeline: [fade-in start, end] and [fade-out start, end]. */
+/* The hero film shows three ongoing projects one after another; each gets a card while its name is on screen
+   (timings measured from the client's "Project Names Overlay" video). Seconds on the film timeline:
+   [fade-in start, end] and [fade-out start, end]. */
 const HERO_VIDEO_PROJECTS = [
-  { slug: 'vrinda-villas', type: 'Villas', in: [0.4, 0.9], out: [2.3, 2.8] },
-  { slug: 'skylark', type: 'Apartments', in: [4.0, 4.5], out: [6.0, 6.5] },
-  { slug: 'emerald-mall', type: 'Commercial', in: [8.0, 8.5], out: [9.4, 9.9] },
+  { slug: 'vrinda-villas', title: 'Vrinda Villas', type: 'Villas', in: [0.45, 1.05], out: [2.2, 2.9] },
+  { slug: 'skylark', title: 'Skylark Apartments', type: 'Apartments', in: [3.55, 4.0], out: [6.45, 6.95] },
+  { slug: 'emerald-mall', title: 'Emerald Mall', type: 'Commercial', in: [7.7, 8.2], out: [11.1, 11.65] },
 ] as const;
 
 const HERO_CARDS: HeroProjectCard[] = HERO_VIDEO_PROJECTS.flatMap((p) => {
   const item = findPropertyBySlug(p.slug);
   return item
-    ? [{ slug: p.slug, name: item.name, location: item.location, type: p.type, in: [...p.in], out: [...p.out] } as HeroProjectCard]
+    ? [{ slug: p.slug, name: item.name, title: p.title, location: item.location, type: p.type, in: [...p.in], out: [...p.out] } as HeroProjectCard]
     : [];
 });
 

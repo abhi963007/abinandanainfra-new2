@@ -12,7 +12,11 @@ const FRAMES_MOBILE = '/video/frames/m/';
 const frameUrl = (base: string, i: number) => `${base}${String(i + 1).padStart(3, '0')}.webp`;
 const FALLBACK_END = '/video/hero-end.jpg';
 const MOBILE_QUERY = '(max-width: 767px)';
-const EASE_FACTOR = 0.12;
+const EASE_FACTOR = 0.14;
+/* The film plays over the first 86% of the hero scroll; the rest holds the last frame for the end screen. */
+const FILM_END = 0.86;
+/* Longest canvas side in device pixels: frames are 1280 wide, so drawing larger only costs time. */
+const MAX_CANVAS_SIDE = 1920;
 
 /**
  * One project card per building shown in the video. `in` / `out` are
@@ -23,6 +27,8 @@ const EASE_FACTOR = 0.12;
 export interface HeroProjectCard {
   slug: string;
   name: string;
+  /** Optional display title (defaults to name). */
+  title?: string;
   location: string;
   type: string;
   in: [number, number];
@@ -30,12 +36,11 @@ export interface HeroProjectCard {
 }
 
 /** Length of the scrubbed timeline in seconds (video duration minus tail trim). */
-const VIDEO_SPAN_SEC = 11.99;
+const VIDEO_SPAN_SEC = 12.0;
 
 const clamp01 = (v: number) => Math.min(Math.max(v, 0), 1);
 
-function cardOpacity(progress: number, c: HeroProjectCard) {
-  const t = progress * VIDEO_SPAN_SEC;
+function cardOpacity(t: number, c: HeroProjectCard) {
   const fadeIn = clamp01((t - c.in[0]) / (c.in[1] - c.in[0]));
   const fadeOut = clamp01((t - c.out[0]) / (c.out[1] - c.out[0]));
   return fadeIn * (1 - fadeOut);
@@ -105,10 +110,10 @@ export function ScrollHero({
       (el as HTMLDivElement & { inert: boolean }).inert = o <= 0.5;
     };
 
-    const updateCards = (progress: number) => {
+    const updateCards = (filmSec: number) => {
       cards.forEach((card, idx) => {
         const el = cardRefs.current[idx];
-        if (el) setCard(el, cardOpacity(progress, card));
+        if (el) setCard(el, cardOpacity(filmSec, card));
       });
     };
 
@@ -117,9 +122,10 @@ export function ScrollHero({
     let isFallback = false;
     let isInView = true;
     let smoothedFrame = 0;
-    let drawnFrame = -1;
-    let drawnW = 0;
-    let drawnH = 0;
+    let drawnPos = -1;
+    /* blending is switched off on devices that cannot keep up (several slow frames in a row) */
+    let blend = true;
+    let slowFrames = 0;
     let lastNow = performance.now();
     let failed = 0;
     const base = window.matchMedia(MOBILE_QUERY).matches ? FRAMES_MOBILE : FRAMES_DESKTOP;
@@ -145,7 +151,8 @@ export function ScrollHero({
       setHintOpacity(0);
     };
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       activateStaticFallback();
       return () => {
         disposed = true;
@@ -158,20 +165,29 @@ export function ScrollHero({
       return clamp01(-wrap.getBoundingClientRect().top / scrollable);
     };
 
-    const updateOverlays = (progress: number) => {
-      updateCards(progress);
+    /* filmSec: where the film is on its own timeline (follows the drawn frame, so cards match the picture) */
+    const updateOverlays = (progress: number, filmSec: number) => {
+      updateCards(filmSec);
       setHintOpacity(1 - progress / 0.03);
-      const finalOpacity = progress >= 0.8 ? clamp01((progress - 0.8) / 0.14) : 0;
+      const finalOpacity = progress >= FILM_END ? clamp01((progress - FILM_END) / 0.1) : 0;
       setFinalContentState(finalOpacity);
     };
 
     const resizeCanvas = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.round(canvas.clientWidth * dpr);
-      const h = Math.round(canvas.clientHeight * dpr);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      let w = canvas.clientWidth * dpr;
+      let h = canvas.clientHeight * dpr;
+      const cap = MAX_CANVAS_SIDE / Math.max(w, h, 1);
+      if (cap < 1) {
+        w *= cap;
+        h *= cap;
+      }
+      w = Math.round(w);
+      h = Math.round(h);
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
+        drawnPos = -1;
       }
     };
 
@@ -186,20 +202,36 @@ export function ScrollHero({
       return -1;
     };
 
-    const draw = (target: number) => {
-      const idx = nearestLoaded(target);
-      if (idx < 0) return;
-      if (idx === drawnFrame && canvas.width === drawnW && canvas.height === drawnH) return;
-      const img = frames[idx]!;
+    const paint = (img: HTMLImageElement, alpha: number) => {
       const cw = canvas.width;
       const ch = canvas.height;
       const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
       const dw = img.naturalWidth * scale;
       const dh = img.naturalHeight * scale;
+      ctx2d.globalAlpha = alpha;
       ctx2d.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
-      drawnFrame = idx;
-      drawnW = cw;
-      drawnH = ch;
+      ctx2d.globalAlpha = 1;
+    };
+
+    /* Draws a fractional frame position: the two neighbouring frames are blended, so motion stays smooth
+       between frames instead of stepping. */
+    const draw = (pos: number) => {
+      if (Math.abs(pos - drawnPos) < 0.004) return;
+      const lo = Math.floor(pos);
+      const frac = pos - lo;
+      const a = frames[lo];
+      const b = frames[Math.min(lo + 1, FRAME_COUNT - 1)];
+      if (blend && a && b && frac > 0.02) {
+        paint(a, 1);
+        paint(b, frac);
+      } else if (a) {
+        paint(a, 1);
+      } else {
+        const idx = nearestLoaded(Math.round(pos));
+        if (idx < 0) return;
+        paint(frames[idx]!, 1);
+      }
+      drawnPos = pos;
     };
 
     const tick = (now: number) => {
@@ -207,14 +239,21 @@ export function ScrollHero({
         rafId = 0;
         return;
       }
-      const dt = Math.min(Math.max((now - lastNow) / 16.667, 0.25), 4);
+      const rawMs = now - lastNow;
+      const dt = Math.min(Math.max(rawMs / 16.667, 0.25), 4);
       lastNow = now;
+      if (blend && document.visibilityState === 'visible') {
+        slowFrames = rawMs > 34 && rawMs < 500 ? slowFrames + 1 : 0;
+        if (slowFrames >= 8) blend = false;
+      }
       const factor = 1 - Math.pow(1 - EASE_FACTOR, dt);
       const progress = computeProgress();
-      smoothedFrame += (progress * (FRAME_COUNT - 1) - smoothedFrame) * factor;
+      const target = clamp01(progress / FILM_END) * (FRAME_COUNT - 1);
+      smoothedFrame += (target - smoothedFrame) * factor;
+      if (Math.abs(target - smoothedFrame) < 0.002) smoothedFrame = target;
       resizeCanvas();
-      draw(Math.round(smoothedFrame));
-      updateOverlays(progress);
+      draw(smoothedFrame);
+      updateOverlays(progress, (smoothedFrame / (FRAME_COUNT - 1)) * VIDEO_SPAN_SEC);
       rafId = window.requestAnimationFrame(tick);
     };
 
@@ -287,8 +326,9 @@ export function ScrollHero({
     );
     observer.observe(wrap);
 
-    smoothedFrame = computeProgress() * (FRAME_COUNT - 1);
-    updateOverlays(computeProgress());
+    const p0 = computeProgress();
+    smoothedFrame = clamp01(p0 / FILM_END) * (FRAME_COUNT - 1);
+    updateOverlays(p0, (smoothedFrame / (FRAME_COUNT - 1)) * VIDEO_SPAN_SEC);
     startLoop();
     loadFrame(0).then(() => {
       if (disposed) return;
@@ -313,6 +353,9 @@ export function ScrollHero({
 
   return (
     <div ref={wrapRef} className="scroll-hero">
+      {/* first frame is fetched with high priority; it is also the placeholder until the canvas draws */}
+      <link rel="preload" as="image" href={frameUrl(FRAMES_DESKTOP, 0)} media="(min-width: 768px)" fetchPriority="high" />
+      <link rel="preload" as="image" href={frameUrl(FRAMES_MOBILE, 0)} media="(max-width: 767px)" fetchPriority="high" />
       <div ref={stageRef} className="scroll-hero__stage">
         <div className="scroll-hero__box">
           <canvas ref={canvasRef} className="scroll-hero__video" aria-hidden="true" />
@@ -338,7 +381,7 @@ export function ScrollHero({
                     <span className="scroll-hero__card-dot" aria-hidden="true" />
                     Ongoing · {card.type}
                   </p>
-                  <h2 className="scroll-hero__card-title">{card.name}</h2>
+                  <h2 className="scroll-hero__card-title">{card.title ?? card.name}</h2>
                   <p className="scroll-hero__card-loc">{card.location}</p>
                 </div>
                 <div className="scroll-hero__card-actions">
