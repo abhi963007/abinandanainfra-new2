@@ -96,6 +96,100 @@ export function BlogCard({
   );
 }
 
+type BodyBlock =
+  | { kind: 'h4' | 'p'; text: string }
+  | { kind: 'ul'; items: string[] };
+
+interface ArticleSection {
+  heading: string;
+  blocks: BodyBlock[];
+}
+
+interface ParsedArticle {
+  intro: BodyBlock[];
+  sections: ArticleSection[];
+  conclusion: ArticleSection | null;
+}
+
+function pushBlock(blocks: BodyBlock[], raw: string) {
+  if (raw.startsWith('• ')) {
+    const last = blocks[blocks.length - 1];
+    if (last && last.kind === 'ul') last.items.push(raw.slice(2));
+    else blocks.push({ kind: 'ul', items: [raw.slice(2)] });
+  } else if (raw.startsWith('### ')) {
+    blocks.push({ kind: 'h4', text: raw.slice(4) });
+  } else {
+    blocks.push({ kind: 'p', text: raw });
+  }
+}
+
+function parseArticleBody(lines: string[]): ParsedArticle {
+  const intro: BodyBlock[] = [];
+  const allSections: ArticleSection[] = [];
+  let current: ArticleSection | null = null;
+
+  for (const raw of lines) {
+    if (raw.startsWith('Tagged:')) continue;
+    if (raw.startsWith('## ')) {
+      current = { heading: raw.slice(3).replace(/\s*:\s*$/, ''), blocks: [] };
+      allSections.push(current);
+    } else if (current) {
+      pushBlock(current.blocks, raw);
+    } else {
+      pushBlock(intro, raw);
+    }
+  }
+
+  let conclusion: ArticleSection | null = null;
+  const sections: ArticleSection[] = [];
+  for (const sec of allSections) {
+    if (/^conclusion$/i.test(sec.heading.trim())) {
+      conclusion = sec;
+    } else {
+      sections.push(sec);
+    }
+  }
+
+  return { intro, sections, conclusion };
+}
+
+function renderBlocks(blocks: BodyBlock[]) {
+  return blocks.map((block, i) => {
+    if (block.kind === 'h4') {
+      return <h4 key={i} className="ins-reader__h4">{block.text}</h4>;
+    }
+    if (block.kind === 'ul') {
+      return (
+        <ul key={i} className="ins-reader__list">
+          {block.items.map((item, j) => (
+            <li key={j} className="ins-reader__li">{item}</li>
+          ))}
+        </ul>
+      );
+    }
+    return <p key={i}>{block.text}</p>;
+  });
+}
+
+/** Group leading blocks and `###` sub-points so rich sections can render sub-points in a 2-col grid. */
+function splitSubPoints(blocks: BodyBlock[]) {
+  const lead: BodyBlock[] = [];
+  const subPoints: { title: string; blocks: BodyBlock[] }[] = [];
+  let active: { title: string; blocks: BodyBlock[] } | null = null;
+
+  for (const b of blocks) {
+    if (b.kind === 'h4') {
+      active = { title: b.text, blocks: [] };
+      subPoints.push(active);
+    } else if (active) {
+      active.blocks.push(b);
+    } else {
+      lead.push(b);
+    }
+  }
+  return { lead, subPoints };
+}
+
 export function InsightsGridSection() {
   const pathname = usePathname() || '/';
   const params = useParams<{ slug?: string }>();
@@ -159,51 +253,139 @@ export function InsightsGridSection() {
   return (
     <section className="section insight">
       <div className="w-layout-blockcontainer container w-container">
-        {selectedArticle && (
-          <article className="ins-reader">
-            <div className="ins-reader__top">
-              <Link href="/blogs" className="ins-reader__back">
-                ← All Blogs
-              </Link>
-              <span className="ins-reader__pill">
-                {selectedArticle.category} · {selectedArticle.date} · {selectedArticle.readTime}
-              </span>
-            </div>
+        {selectedArticle && (() => {
+          const parsed = parseArticleBody(selectedArticle.body);
+          const wideFlags = parsed.sections.map((s) =>
+            s.blocks.some((b) => b.kind === 'h4') || s.blocks.length >= 6
+          );
+          const narrowIndices = wideFlags
+            .map((isWide, idx) => (isWide ? -1 : idx))
+            .filter((idx) => idx !== -1);
+          // Avoid an orphan single narrow card on the last row of the 2-col grid.
+          if (narrowIndices.length % 2 === 1) {
+            wideFlags[narrowIndices[narrowIndices.length - 1]] = true;
+          }
 
-            <div className="ins-reader__grid">
-              <div className="ins-reader__img-wrap">
-                <img
-                  src={selectedArticle.image}
-                  alt={selectedArticle.title}
-                  className="ins-reader__img"
-                />
+          return (
+            <article className="ins-detail">
+              <div className="ins-reader__top">
+                <Link href="/blogs" className="ins-reader__back">
+                  ← All Blogs
+                </Link>
+                <span className="ins-reader__pill">
+                  {selectedArticle.category} · {selectedArticle.date} · {selectedArticle.readTime}
+                </span>
               </div>
 
-              <div className="ins-reader__content">
-                <div className="ins-reader__body">
-                  {selectedArticle.body.map((para, i) => {
-                    if (para.startsWith('### ')) return <h4 key={i} className="ins-reader__h4">{para.slice(4)}</h4>;
-                    if (para.startsWith('## ')) return <h3 key={i} className="ins-reader__h3">{para.slice(3)}</h3>;
-                    if (para.startsWith('• ')) return <p key={i} className="ins-reader__li">{para.slice(2)}</p>;
-                    return <p key={i}>{para}</p>;
+              <div className="ins-detail__intro-grid">
+                <div className="ins-detail__media">
+                  <img
+                    src={selectedArticle.image}
+                    alt={selectedArticle.title}
+                    className="ins-detail__media-img"
+                  />
+                  <span className="ins-detail__media-tag">
+                    {selectedArticle.category} · {selectedArticle.readTime}
+                  </span>
+                </div>
+
+                <div className="ins-detail__lead-card">
+                  <span className="ins-detail__eyebrow">Article Overview</span>
+                  <h2 className="ins-detail__title">{selectedArticle.title}</h2>
+                  <div className="ins-detail__lead-body">
+                    {renderBlocks(parsed.intro)}
+                  </div>
+                  {parsed.sections.length > 0 && (
+                    <nav className="ins-detail__toc" aria-label="Article sections">
+                      <span className="ins-detail__toc-label">In This Guide</span>
+                      <div className="ins-detail__toc-links">
+                        {parsed.sections.map((sec, idx) => (
+                          <a
+                            key={idx}
+                            href={`#article-sec-${idx}`}
+                            className="ins-detail__toc-link"
+                          >
+                            <span className="ins-detail__toc-num">
+                              {String(idx + 1).padStart(2, '0')}
+                            </span>
+                            <span>{sec.heading}</span>
+                          </a>
+                        ))}
+                      </div>
+                    </nav>
+                  )}
+                </div>
+              </div>
+
+              {parsed.sections.length > 0 && (
+                <div className="ins-detail__sections">
+                  {parsed.sections.map((sec, idx) => {
+                    const isWide = wideFlags[idx];
+                    const { lead, subPoints } = splitSubPoints(sec.blocks);
+                    return (
+                      <section
+                        key={idx}
+                        id={`article-sec-${idx}`}
+                        className={`ins-detail__section-card${isWide ? ' is-wide' : ''}`}
+                      >
+                        <div className="ins-detail__sec-head">
+                          <span className="ins-detail__sec-num">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          <h3 className="ins-detail__sec-title">{sec.heading}</h3>
+                        </div>
+
+                        {subPoints.length > 0 ? (
+                          <>
+                            {lead.length > 0 && (
+                              <div className="ins-reader__body">{renderBlocks(lead)}</div>
+                            )}
+                            <div className="ins-detail__subpoints">
+                              {subPoints.map((sp, spIdx) => (
+                                <div key={spIdx} className="ins-detail__subpoint">
+                                  <h4 className="ins-reader__h4">{sp.title}</h4>
+                                  <div className="ins-reader__body">
+                                    {renderBlocks(sp.blocks)}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </>
+                        ) : (
+                          <div className="ins-reader__body">{renderBlocks(sec.blocks)}</div>
+                        )}
+                      </section>
+                    );
                   })}
                 </div>
+              )}
 
-                <div className="ins-reader__actions">
-                  <Link href="/contact-us" className="ins-reader__btn-primary">
-                    <span>Enquire about a Site Visit</span>
-                    <span className="ins-reader__btn-arrow" aria-hidden="true">
-                      <ArrowRight size={14} strokeWidth={1.7} />
-                    </span>
-                  </Link>
-                  <Link href="/properties" className="ins-reader__btn-secondary">
-                    <span>Explore Projects</span>
-                  </Link>
+              <div className="ins-detail__takeaway">
+                <div className="ins-detail__takeaway-inner">
+                  <span className="ins-detail__takeaway-eyebrow">
+                    {parsed.conclusion ? parsed.conclusion.heading : 'Next Step'}
+                  </span>
+                  {parsed.conclusion && (
+                    <div className="ins-detail__takeaway-body">
+                      {renderBlocks(parsed.conclusion.blocks)}
+                    </div>
+                  )}
+                  <div className="ins-reader__actions ins-reader__actions--dark">
+                    <Link href="/contact-us" className="ins-reader__btn-primary">
+                      <span>Enquire about a Site Visit</span>
+                      <span className="ins-reader__btn-arrow" aria-hidden="true">
+                        <ArrowRight size={14} strokeWidth={1.7} />
+                      </span>
+                    </Link>
+                    <Link href="/properties" className="ins-reader__btn-secondary">
+                      <span>Explore Projects</span>
+                    </Link>
+                  </div>
                 </div>
               </div>
-            </div>
-          </article>
-        )}
+            </article>
+          );
+        })()}
 
         {selectedArticle ? (
           <h2 className="ins-more-heading">More Articles &amp; Market Guides</h2>
