@@ -5,19 +5,19 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import './scroll-hero.css';
 
-const VIDEO_DESKTOP = '/video/hero-scrub.mp4';
-const VIDEO_MOBILE = '/video/hero-scrub-mobile.mp4';
-const POSTER_START = '/video/hero-start.jpg';
+/* The hero film is an image sequence drawn on a canvas (no <video> seeking, so it never freezes). */
+const FRAME_COUNT = 145;
+const FRAMES_DESKTOP = '/video/frames/d/';
+const FRAMES_MOBILE = '/video/frames/m/';
+const frameUrl = (base: string, i: number) => `${base}${String(i + 1).padStart(3, '0')}.webp`;
 const FALLBACK_END = '/video/hero-end.jpg';
 const MOBILE_QUERY = '(max-width: 767px)';
-const TAIL_TRIM_SEC = 0.05;
 const EASE_FACTOR = 0.12;
-const SEEK_THRESHOLD_SEC = 0.02;
 
 /**
  * One project card per building shown in the video. `in` / `out` are
- * [start, end] seconds on the video timeline (the video never plays, its
- * currentTime follows the scroll position). The video shows, in order:
+ * [start, end] seconds on the film timeline (frames follow the scroll
+ * position; 145 frames = 12s). The film shows, in order:
  * Vrinda Villas (0-2.8s), Skylark (3.7-6.3s), Emerald Mall (7.7s-end).
  */
 export interface HeroProjectCard {
@@ -56,7 +56,7 @@ export function ScrollHero({
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const fallbackImgRef = useRef<HTMLImageElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -65,11 +65,12 @@ export function ScrollHero({
   useEffect(() => {
     const wrap = wrapRef.current;
     const stage = stageRef.current;
-    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    const ctx2d = canvas?.getContext('2d') ?? null;
     const fallbackImg = fallbackImgRef.current;
     const content = contentRef.current;
     const hint = hintRef.current;
-    if (!wrap || !stage || !video || !fallbackImg || !content || !hint) return;
+    if (!wrap || !stage || !canvas || !ctx2d || !fallbackImg || !content || !hint) return;
 
     const setFinalContentState = (opacity: number) => {
       const clamped = clamp01(opacity);
@@ -115,12 +116,14 @@ export function ScrollHero({
     let rafId = 0;
     let isFallback = false;
     let isInView = true;
-    let hasMetadata = false;
-    let duration = 0;
-    let smoothedTime = 0;
+    let smoothedFrame = 0;
+    let drawnFrame = -1;
+    let drawnW = 0;
+    let drawnH = 0;
     let lastNow = performance.now();
-    let objectUrl: string | null = null;
-    const abortController = new AbortController();
+    let failed = 0;
+    const base = window.matchMedia(MOBILE_QUERY).matches ? FRAMES_MOBILE : FRAMES_DESKTOP;
+    const frames: (HTMLImageElement | null)[] = new Array(FRAME_COUNT).fill(null);
 
     const activateStaticFallback = () => {
       if (disposed || isFallback) return;
@@ -130,7 +133,7 @@ export function ScrollHero({
         rafId = 0;
       }
       wrap.classList.add('scroll-hero--static');
-      video.style.display = 'none';
+      canvas.style.display = 'none';
       fallbackImg.style.display = 'block';
       cardRefs.current.forEach((el) => {
         if (!el) return;
@@ -162,32 +165,55 @@ export function ScrollHero({
       setFinalContentState(finalOpacity);
     };
 
+    const resizeCanvas = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.round(canvas.clientWidth * dpr);
+      const h = Math.round(canvas.clientHeight * dpr);
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+    };
+
+    /* nearest frame that has finished loading, so scrubbing works while the rest stream in */
+    const nearestLoaded = (target: number) => {
+      for (let d = 0; d < FRAME_COUNT; d++) {
+        const lo = target - d;
+        const hi = target + d;
+        if (lo >= 0 && frames[lo]) return lo;
+        if (hi < FRAME_COUNT && frames[hi]) return hi;
+      }
+      return -1;
+    };
+
+    const draw = (target: number) => {
+      const idx = nearestLoaded(target);
+      if (idx < 0) return;
+      if (idx === drawnFrame && canvas.width === drawnW && canvas.height === drawnH) return;
+      const img = frames[idx]!;
+      const cw = canvas.width;
+      const ch = canvas.height;
+      const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+      const dw = img.naturalWidth * scale;
+      const dh = img.naturalHeight * scale;
+      ctx2d.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      drawnFrame = idx;
+      drawnW = cw;
+      drawnH = ch;
+    };
+
     const tick = (now: number) => {
       if (disposed || isFallback || !isInView) {
         rafId = 0;
         return;
       }
-
-      const rawDt = (now - lastNow) / 16.667;
+      const dt = Math.min(Math.max((now - lastNow) / 16.667, 0.25), 4);
       lastNow = now;
-      const dt = Math.min(Math.max(rawDt, 0.25), 4);
       const factor = 1 - Math.pow(1 - EASE_FACTOR, dt);
-
       const progress = computeProgress();
-      const maxTime = duration > TAIL_TRIM_SEC ? duration - TAIL_TRIM_SEC : Math.max(0, duration);
-      const targetTime = progress * maxTime;
-
-      smoothedTime += (targetTime - smoothedTime) * factor;
-
-      if (
-        hasMetadata &&
-        !video.seeking &&
-        video.readyState >= 1 &&
-        Math.abs(video.currentTime - smoothedTime) > SEEK_THRESHOLD_SEC
-      ) {
-        video.currentTime = Math.min(Math.max(smoothedTime, 0), maxTime);
-      }
-
+      smoothedFrame += (progress * (FRAME_COUNT - 1) - smoothedFrame) * factor;
+      resizeCanvas();
+      draw(Math.round(smoothedFrame));
       updateOverlays(progress);
       rafId = window.requestAnimationFrame(tick);
     };
@@ -205,42 +231,49 @@ export function ScrollHero({
       }
     };
 
-    const onLoadedMetadata = () => {
-      if (disposed || isFallback) return;
-      duration = Number.isFinite(video.duration) ? video.duration : 0;
-      hasMetadata = duration > 0;
-      if (hasMetadata) {
-        const progress = computeProgress();
-        const maxTime = duration > TAIL_TRIM_SEC ? duration - TAIL_TRIM_SEC : duration;
-        const initialTime = progress * maxTime;
-        smoothedTime = initialTime;
-        if (Math.abs(video.currentTime - initialTime) > SEEK_THRESHOLD_SEC) {
-          video.currentTime = initialTime;
+    const loadFrame = (i: number) =>
+      new Promise<void>((resolve) => {
+        if (frames[i] || disposed) return resolve();
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => {
+          const ready = img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+          ready.then(() => {
+            if (!disposed) frames[i] = img;
+            resolve();
+          });
+        };
+        img.onerror = () => {
+          failed += 1;
+          resolve();
+        };
+        img.src = frameUrl(base, i);
+      });
+
+    /* load order: first frame, then a coarse pass (every 8th), then everything else */
+    const order: number[] = [];
+    const seen = new Set<number>();
+    const push = (i: number) => {
+      if (i >= 0 && i < FRAME_COUNT && !seen.has(i)) {
+        seen.add(i);
+        order.push(i);
+      }
+    };
+    push(0);
+    for (const step of [8, 4, 2, 1]) for (let i = 0; i < FRAME_COUNT; i += step) push(i);
+    push(FRAME_COUNT - 1);
+
+    const runQueue = async () => {
+      let next = 0;
+      const worker = async () => {
+        while (!disposed && next < order.length) {
+          const i = order[next++];
+          await loadFrame(i);
         }
-      }
+      };
+      await Promise.all(Array.from({ length: 6 }, worker));
+      if (!disposed && failed > FRAME_COUNT / 2) activateStaticFallback();
     };
-
-    const onVideoError = () => {
-      activateStaticFallback();
-    };
-
-    const onFirstTouch = () => {
-      if (disposed || isFallback) return;
-      const playPromise = video.play();
-      if (playPromise && typeof playPromise.then === 'function') {
-        playPromise
-          .then(() => {
-            if (!disposed) video.pause();
-          })
-          .catch(() => {});
-      } else {
-        video.pause();
-      }
-    };
-
-    video.addEventListener('loadedmetadata', onLoadedMetadata);
-    video.addEventListener('error', onVideoError);
-    window.addEventListener('touchstart', onFirstTouch, { once: true, passive: true });
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -254,44 +287,24 @@ export function ScrollHero({
     );
     observer.observe(wrap);
 
-    // Initialize visual state immediately before video Blob arrives
+    smoothedFrame = computeProgress() * (FRAME_COUNT - 1);
     updateOverlays(computeProgress());
     startLoop();
-
-    const videoUrl = window.matchMedia(MOBILE_QUERY).matches ? VIDEO_MOBILE : VIDEO_DESKTOP;
-    fetch(videoUrl, { signal: abortController.signal })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.blob();
-      })
-      .then((blob) => {
-        if (disposed || isFallback) return;
-        objectUrl = URL.createObjectURL(blob);
-        video.muted = true;
-        video.src = objectUrl;
-        video.load();
-      })
-      .catch((err) => {
-        if (err && typeof err === 'object' && 'name' in err && err.name === 'AbortError') return;
+    loadFrame(0).then(() => {
+      if (disposed) return;
+      if (!frames[0]) {
         activateStaticFallback();
-      });
+        return;
+      }
+      runQueue();
+    });
 
     return () => {
       disposed = true;
-      abortController.abort();
       stopLoop();
       observer.disconnect();
-      video.removeEventListener('loadedmetadata', onLoadedMetadata);
-      video.removeEventListener('error', onVideoError);
-      window.removeEventListener('touchstart', onFirstTouch);
-      video.removeAttribute('src');
-      video.load();
-      if (objectUrl) {
-        URL.revokeObjectURL(objectUrl);
-        objectUrl = null;
-      }
     };
-  }, []);
+  }, [cards]);
 
   const handleScrollHintClick = () => {
     const stageHeight = stageRef.current?.offsetHeight || window.innerHeight;
@@ -302,16 +315,7 @@ export function ScrollHero({
     <div ref={wrapRef} className="scroll-hero">
       <div ref={stageRef} className="scroll-hero__stage">
         <div className="scroll-hero__box">
-          <video
-            ref={videoRef}
-            className="scroll-hero__video"
-            poster={POSTER_START}
-            muted
-            playsInline
-            preload="auto"
-            disablePictureInPicture
-            aria-hidden="true"
-          />
+          <canvas ref={canvasRef} className="scroll-hero__video" aria-hidden="true" />
           <img
             ref={fallbackImgRef}
             src={FALLBACK_END}
