@@ -4,7 +4,7 @@
    ═══════════════════════════════════════════════════════════ */
 
 .about-page-wrapper {
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: #faf8f4;
   width: 100%;
 }

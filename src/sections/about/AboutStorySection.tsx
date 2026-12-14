@@ -44,7 +44,7 @@ export function AboutStorySection() {
         if (!next) return;
         const stickyTop = parseFloat(getComputedStyle(slot).top) || 0;
         const h = card.offsetHeight || 1;
-        const gap = next.getBoundingClientRect().top - (stickyTop + 26);
+        const gap = next.getBoundingClientRect().top - (stickyTop + 22);
         const p = Math.min(1, Math.max(0, 1 - gap / h));
         card.style.setProperty('--stack-scale', String(1 - 0.05 * p));
         card.style.setProperty('--stack-dim', String(0.4 * p));
@@ -97,8 +97,15 @@ export function AboutStorySection() {
 
         <div className="abt-stack" ref={stackRef}>
           {VALUES.map((v, i) => (
-            <div key={v.label} className="abt-stack__slot" style={{ top: `calc(110px + ${i * 26}px)` }}>
+            <div key={v.label} className="abt-stack__slot" style={{ top: `calc(96px + ${i * 22}px)` }}>
               <article className="abt-stack__card">
+                <img
+                  className="abt-stack__bg"
+                  src={VALUE_IMAGES[i % VALUE_IMAGES.length].src}
+                  alt={VALUE_IMAGES[i % VALUE_IMAGES.length].alt}
+                  loading="lazy"
+                />
+                <span className="abt-stack__shade" aria-hidden="true" />
                 <div className="abt-stack__text">
                   <span className="abt-stack__num" aria-hidden="true">
                     {String(i + 1).padStart(2, '0')}
@@ -106,9 +113,6 @@ export function AboutStorySection() {
                   <h3 className="abt-stack__title">{v.label}</h3>
                   <p className="abt-stack__body">{v.text}</p>
                 </div>
-                <figure className="abt-stack__media">
-                  <img src={VALUE_IMAGES[i % VALUE_IMAGES.length].src} alt={VALUE_IMAGES[i % VALUE_IMAGES.length].alt} loading="lazy" />
-                </figure>
                 <span className="abt-stack__dim" aria-hidden="true" />
               </article>
             </div>
