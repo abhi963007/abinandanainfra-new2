@@ -1,8 +1,8 @@
-/* Styling Our Projects cards on the Home Page to match the Saanvi Journal card style */
+/* Styling Our Projects cards on the Home Page to match the journal card style */
 
 /* Active highlight for category filter list tabs */
 .catergories-filter.two .cat-filter-list.w--current {
-  background-color: var(--accent-color, #183860) !important;
+  background-color: var(--accent-color, #1d4f40) !important;
   color: #ffffff !important;
 }
 
@@ -58,7 +58,7 @@
   position: absolute !important;
   top: 14px !important;
   left: 14px !important;
-  background: rgba(24, 56, 96, 0.88) !important;
+  background: rgba(29, 79, 64, 0.88) !important;
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   color: #ffffff !important;
@@ -203,7 +203,7 @@
 }
 
 .home-properties-section .property-box:hover .property-name {
-  color: var(--primary-color, #183860) !important;
+  color: var(--primary-color, #1d4f40) !important;
 }
 
 .home-properties-section .property-price-box {
@@ -213,7 +213,7 @@
 .home-properties-section .property-price {
   font-size: 1.25rem !important;
   font-weight: 700 !important;
-  color: var(--primary-color, #183860) !important;
+  color: var(--primary-color, #1d4f40) !important;
   margin-bottom: 0 !important;
 }
 
@@ -225,7 +225,7 @@
 .home-properties-section .property-box--text-only {
   padding: 12px !important;
   background-color: #ffffff !important;
-  border-top: 3px solid var(--primary-color, #183860) !important;
+  border-top: 3px solid var(--primary-color, #1d4f40) !important;
 }
 
 .home-properties-section .property-text-card {
@@ -241,7 +241,7 @@
   padding: 16px;
   border-radius: 14px;
   background: linear-gradient(180deg, #faf7f2 0%, #faf8f4 100%);
-  border: 1px solid rgba(24, 56, 96, 0.08);
+  border: 1px solid rgba(29, 79, 64, 0.08);
 }
 
 .home-properties-section .property-text-card__header .property-name {
@@ -322,7 +322,7 @@
 .home-properties-section .property-text-card__highlights li svg {
   flex-shrink: 0;
   margin-top: 2px;
-  color: var(--primary-color, #183860);
+  color: var(--primary-color, #1d4f40);
 }
 
 .home-properties-section .property-text-card__footer {
@@ -363,7 +363,7 @@
 }
 
 .home-properties-section .primary-button.card:hover {
-  background-color: var(--primary-color, #183860) !important;
+  background-color: var(--primary-color, #1d4f40) !important;
   color: #ffffff !important;
 }
 
@@ -421,9 +421,9 @@
   width: 46px;
   height: 46px;
   border-radius: 999px;
-  border: 1px solid rgba(24, 56, 96, 0.22);
+  border: 1px solid rgba(29, 79, 64, 0.22);
   background: #ffffff;
-  color: #183860;
+  color: #1d4f40;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -433,7 +433,7 @@
 }
 
 .home-projects-slider__arrow:hover:not(:disabled) {
-  background: #183860;
+  background: #1d4f40;
   color: #ffffff;
   transform: scale(1.06);
 }
@@ -462,7 +462,7 @@
   }
 }
 
-/* Prominent New Launch badge for Saanvi's Lakshmi Homes */
+/* Prominent New Launch badge for ongoing projects */
 .property-badge--new-launch {
   background: linear-gradient(135deg, #b8862d 0%, #d4a446 100%) !important;
   color: #16140f !important;
@@ -960,7 +960,7 @@
     padding: 12px !important;
     background-color: #ffffff !important;
     border: 1px solid rgba(28, 28, 26, 0.08) !important;
-    border-top: 3px solid var(--primary-color, #183860) !important;
+    border-top: 3px solid var(--primary-color, #1d4f40) !important;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
     justify-content: flex-start !important;
   }
@@ -984,7 +984,7 @@
   }
 
   .home-properties-section .property-box.property-box--text-only .property-price {
-    color: var(--primary-color, #183860) !important;
+    color: var(--primary-color, #1d4f40) !important;
   }
 
   .home-properties-section .property-box.property-box--text-only .property-price-info {
@@ -1013,8 +1013,8 @@
   padding: 10px 20px;
   border-radius: 999px;
   background: #ffffff;
-  border: 1px solid rgba(24, 56, 96, 0.14);
-  color: #183860;
+  border: 1px solid rgba(29, 79, 64, 0.14);
+  color: #1d4f40;
   font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif);
   font-size: 14px;
   font-weight: 600;
@@ -1024,14 +1024,14 @@
 
 .home-proj-filter-pill:hover {
   border-color: #b88848;
-  color: #183860;
+  color: #1d4f40;
 }
 
 .home-proj-filter-pill.is-active {
-  background: #183860;
-  border-color: #183860;
+  background: #1d4f40;
+  border-color: #1d4f40;
   color: #ffffff;
-  box-shadow: 0 8px 20px rgba(24, 56, 96, 0.18);
+  box-shadow: 0 8px 20px rgba(29, 79, 64, 0.18);
 }
 
 .home-proj-filter-count {
@@ -1043,7 +1043,7 @@
   padding: 0 6px;
   border-radius: 999px;
   font-size: 11px;
-  background: rgba(24, 56, 96, 0.08);
+  background: rgba(29, 79, 64, 0.08);
   color: inherit;
 }
 
@@ -1058,7 +1058,7 @@
   gap: 10px;
   margin-top: 32px;
   padding-top: 24px;
-  border-top: 1px solid rgba(24, 56, 96, 0.1);
+  border-top: 1px solid rgba(29, 79, 64, 0.1);
 }
 
 .home-proj-logo-badge {
@@ -1070,7 +1070,7 @@
   padding: 14px 12px 12px;
   border-radius: 22px;
   background: #ffffff;
-  border: 1px solid rgba(24, 56, 96, 0.08);
+  border: 1px solid rgba(29, 79, 64, 0.08);
   text-decoration: none !important;
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -1078,7 +1078,7 @@
 .home-proj-logo-badge:hover {
   transform: translateY(-2px);
   border-color: #b88848;
-  box-shadow: 0 8px 20px rgba(24, 56, 96, 0.08);
+  box-shadow: 0 8px 20px rgba(29, 79, 64, 0.08);
 }
 
 .home-proj-logo-slot {
@@ -1095,7 +1095,7 @@
   font-size: 11px;
   font-weight: var(--heading-weight);
   line-height: 1.3;
-  color: #183860;
+  color: #1d4f40;
   text-transform: var(--heading-transform);
   letter-spacing: var(--heading-tracking);
   overflow-wrap: anywhere;
@@ -1119,7 +1119,7 @@
   overflow-wrap: anywhere;
   letter-spacing: var(--heading-tracking);
   font-weight: var(--heading-weight);
-  color: #183860;
+  color: #1d4f40;
   line-height: 1.25;
   text-transform: var(--heading-transform);
   -webkit-text-stroke: var(--heading-stroke) currentColor;
@@ -1189,7 +1189,7 @@
     font-size: 15.5px !important;
     font-weight: 600 !important;
     line-height: 1.35 !important;
-    color: #0f2744 !important;
+    color: #123a2e !important;
   }
   .projects-listing .property-box:not(.property-box--text-only) .property-card-tags {
     grid-column: 2;
@@ -1363,12 +1363,12 @@
     padding: 12px 16px;
     border-radius: 14px;
     background: #ffffff;
-    border: 1px solid rgba(24, 56, 96, 0.16);
-    color: #183860;
+    border: 1px solid rgba(29, 79, 64, 0.16);
+    color: #1d4f40;
     font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif);
     font-size: 15px;
     font-weight: 600;
-    box-shadow: 0 6px 18px rgba(24, 56, 96, 0.08);
+    box-shadow: 0 6px 18px rgba(29, 79, 64, 0.08);
     cursor: pointer;
   }
   .home-proj-dd__label {
@@ -1390,7 +1390,7 @@
     padding: 6px;
     list-style: none;
     background: #ffffff;
-    border: 1px solid rgba(24, 56, 96, 0.12);
+    border: 1px solid rgba(29, 79, 64, 0.12);
     border-radius: 14px;
     box-shadow: 0 16px 36px rgba(15, 34, 56, 0.18);
   }
@@ -1403,14 +1403,14 @@
     border: 0;
     border-radius: 10px;
     background: transparent;
-    color: #183860;
+    color: #1d4f40;
     font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif);
     font-size: 14.5px;
     font-weight: 500;
     cursor: pointer;
   }
   .home-proj-dd__option.is-selected {
-    background: rgba(24, 56, 96, 0.07);
+    background: rgba(29, 79, 64, 0.07);
     font-weight: 700;
   }
   .home-proj-dd__right {
@@ -1455,11 +1455,11 @@
     font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif);
     font-size: 15px;
     font-weight: 700;
-    color: #183860;
+    color: #1d4f40;
     letter-spacing: 0.04em;
   }
   .home-projects-counter span {
     font-weight: 500;
-    color: rgba(24, 56, 96, 0.55);
+    color: rgba(29, 79, 64, 0.55);
   }
 }

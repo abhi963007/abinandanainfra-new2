@@ -4,7 +4,7 @@ import { AboutPage } from '@/views/AboutPage';
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Saanvi Infra Properties has been building homes in Kokapet, Narsingi and Manchirevula since 2012.',
+    'Abinandana Infra has been building villas, apartments and commercial spaces in Hyderabad since 2005.',
   alternates: { canonical: '/about-us' },
 };
 

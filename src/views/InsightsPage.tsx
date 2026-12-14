@@ -24,11 +24,11 @@ export function InsightsPage() {
     : undefined;
   const bannerSubtitle = selectedArticle
     ? selectedArticle.summary
-    : 'Insights, Real Estate Trends & Kokapet–Narsingi Market Analysis';
+    : 'Hyderabad real estate insights, locality guides and buying advice from Abinandana Infra';
   const bannerImage = selectedArticle ? selectedArticle.image : undefined;
   const docTitle = selectedArticle
-    ? `${selectedArticle.title} - Saanvi Infra Properties`
-    : 'Blogs - Saanvi Infra Properties - Kokapet & Narsingi, Hyderabad';
+    ? `${selectedArticle.title} - Abinandana Infra`
+    : 'Blogs - Abinandana Infra - Hyderabad';
 
   useWebflowPage(PAGE_META.insights.wfPage, docTitle);
 

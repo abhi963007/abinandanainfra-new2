@@ -1,0 +1,63 @@
+.cx-section { background: var(--color-cream, #faf8f4); padding: clamp(3rem, 6vw, 6rem) 0; }
+.cx-wrap { width: min(1200px, 100% - 3rem); margin: 0 auto; display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+.cx-kicker { margin: 0; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-gold); font-weight: 700; }
+.cx-title { margin: 0.5rem 0 1rem; font-family: var(--font-heading); text-transform: uppercase; font-size: clamp(1.6rem, 1.1rem + 2vw, 2.6rem); line-height: 1.15; color: var(--color-navy); max-width: 26ch; }
+.cx-lead { margin: 0; max-width: 70ch; font-size: 1.05rem; line-height: 1.7; color: var(--color-body); }
+.cx-h3 { margin: 1rem 0 0; font-family: var(--font-heading); text-transform: uppercase; font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem); color: var(--color-navy); }
+.cx-muted { margin: 0.4rem 0 0; color: var(--color-body); line-height: 1.6; }
+.cx-muted a, .cx-apply a { color: var(--color-gold-hover); text-decoration: underline; }
+.cx-roles-head { margin-top: 1rem; }
+.cx-jobs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.cx-job { background: #fff; border: 1px solid rgba(29, 79, 64, 0.12); border-radius: 1.5rem; overflow: hidden; }
+.cx-job-head { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.25rem; padding: 1.5rem 1.75rem; background: none; border: 0; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+.cx-job-num { font-family: var(--font-heading); font-size: 1.5rem; color: var(--color-gold); }
+.cx-job-main { display: grid; gap: 0.25rem; }
+.cx-job-title { font-family: var(--font-heading); text-transform: uppercase; font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem); color: var(--color-navy); }
+.cx-job-meta { font-size: 0.875rem; color: var(--color-body); }
+.cx-job-chev { transition: transform 0.35s ease; color: var(--color-navy); }
+.cx-job.is-open .cx-job-chev { transform: rotate(180deg); }
+.cx-job-body { padding: 0 1.75rem 1.75rem 4.5rem; display: grid; gap: 1.25rem; color: var(--color-body); line-height: 1.65; }
+.cx-job-body p { margin: 0; }
+.cx-job-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; }
+.cx-job-groups h4 { margin: 0 0 0.6rem; font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-navy); }
+.cx-job-groups ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; font-size: 0.9375rem; }
+.cx-btn { display: inline-flex; align-items: center; gap: 0.75rem; justify-self: start; padding: 0.95rem 1.6rem; border-radius: 999px; border: 0; background: var(--color-navy); color: #fff; font: inherit; font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+.cx-btn:hover { background: var(--color-navy-deep); }
+.cx-btn--light { background: #fff; color: var(--color-navy); }
+.cx-btn--light:hover { background: var(--color-cream); }
+.cx-apply { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: 1.5rem; padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: 2rem; background: #fff; border: 1px solid rgba(29, 79, 64, 0.12); }
+.cx-form { display: grid; gap: 1rem; }
+.cx-form label { display: grid; gap: 0.4rem; font-size: 0.8125rem; font-weight: 600; color: var(--color-navy); }
+.cx-form input:not([type='checkbox']), .cx-form select, .cx-form textarea { width: 100%; padding: 0.85rem 1rem; border-radius: 0.9rem; border: 1px solid rgba(29, 79, 64, 0.2); background: var(--color-cream); font: inherit; font-weight: 400; color: var(--color-ink); }
+.cx-form input:focus, .cx-form select:focus, .cx-form textarea:focus { outline: 2px solid var(--color-gold); outline-offset: 1px; }
+.cx-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.cx-consent { display: flex !important; grid-template-columns: none; align-items: flex-start; gap: 0.6rem; font-weight: 400 !important; }
+.cx-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.cx-error { margin: 0; color: #b42318; font-size: 0.9rem; }
+.cx-ok { margin: 0; color: var(--color-navy); font-weight: 600; }
+.cx-grid { display: grid; gap: 1rem; }
+.cx-grid--4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.cx-grid--3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.cx-card { padding: 1.75rem; border-radius: 1.5rem; background: var(--color-navy); color: #fff; display: grid; gap: 0.6rem; align-content: start; }
+.cx-card--light { background: #fff; color: var(--color-body); border: 1px solid rgba(29, 79, 64, 0.12); }
+.cx-card h4 { margin: 0; font-family: var(--font-heading); text-transform: uppercase; font-size: 1.05rem; line-height: 1.2; }
+.cx-card--light h4 { color: var(--color-navy); }
+.cx-card p { margin: 0; line-height: 1.6; font-size: 0.9375rem; opacity: 0.92; }
+.cx-card-num { font-family: var(--font-heading); font-size: 1.1rem; color: var(--color-gold); }
+.cx-band { margin-top: 1rem; padding: clamp(2rem, 4vw, 3.5rem); border-radius: 2rem; background: var(--color-navy-deep); color: #fff; display: grid; gap: 1rem; justify-items: start; }
+.cx-band h3 { margin: 0; font-family: var(--font-heading); text-transform: uppercase; font-size: clamp(1.3rem, 1rem + 1.2vw, 2rem); line-height: 1.15; max-width: 24ch; }
+.cx-band p { margin: 0; max-width: 60ch; line-height: 1.65; opacity: 0.9; }
+.cx-featured { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.cx-featured li { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; padding: 1.1rem 1.5rem; border-radius: 1.25rem; background: #fff; border: 1px solid rgba(29, 79, 64, 0.12); }
+.cx-featured strong { color: var(--color-navy); }
+.cx-featured span { color: var(--color-body); }
+@media (max-width: 860px) { .cx-apply { grid-template-columns: 1fr; } .cx-job-body { padding-left: 1.75rem; } .cx-row { grid-template-columns: 1fr; } }
+
+.cx-section .cx-card h4 { color: #fff; }
+.cx-section .cx-card p { color: rgba(255, 255, 255, 0.9); opacity: 1; }
+.cx-section .cx-card--light h4 { color: var(--color-navy); }
+.cx-section .cx-card--light p { color: var(--color-body); }
+.cx-section .cx-band h3 { color: #fff; }
+.cx-section .cx-band p { color: rgba(255, 255, 255, 0.9); opacity: 1; }
+.cx-section .cx-btn { color: #fff; }
+.cx-section .cx-btn--light { color: var(--color-navy); }

@@ -9,45 +9,26 @@ interface PageBannerSectionProps {
 }
 
 const DEFAULT_SUBTITLES: Record<string, string> = {
-  'About Us': 'Trust, It’s What We Build — 14+ Years Across West Hyderabad',
-  Properties: 'Explore TG-RERA & HMDA registered luxury residences across Kokapet, Narsingi & Manchirevula.',
-  'Projects':
-    'Explore ongoing, upcoming, and 20+ delivered residential projects across Kokapet, Narsingi & Manchirevula.',
-  Gallery: 'Explore architectural elevations, amenity decks, and completed landmarks across Kokapet & Narsingi.',
-  Insights: 'Market perspectives, TG-RERA checklists, and architectural notes across Kokapet & Narsingi.',
-  Blogs: 'Insights, Real Estate Trends & Kokapet–Narsingi Market Analysis.',
-  'Contact Us': 'Visit our Kokapet headquarters or connect directly with our advisory team.',
-  'Channel Partner': 'Register as a Saanvi Infra Properties channel partner and grow with our West Hyderabad portfolio.',
-  Disclaimer: 'Important legal disclosures, project representation terms, and TG-RERA compliance notices.',
-  'Privacy Policy': 'How Saanvi Infra Properties collects, safeguards, and uses your inquiry information.',
+  'About Us': 'Building better lives in Hyderabad since 2005',
+  Properties: 'Villas, apartments and commercial spaces across Velimela, Kollur and Manikonda.',
+  Projects: 'Explore our ongoing projects and 20 delivered communities across Hyderabad.',
+  Careers: 'Join the team that is building Hyderabad’s next landmark communities.',
+  NRI: 'Own a home in Hyderabad from anywhere in the world.',
+  Insights: 'Hyderabad real estate insights, locality guides and buying advice.',
+  Blogs: 'Hyderabad real estate insights, locality guides and buying advice.',
+  'Contact Us': 'Visit our Manikonda office or talk directly to the Abinandana Infra team.',
 };
 
 const PAGE_HERO_IMAGES: Record<string, string> = {
   'About Us': '/images/heroes/about-hero.webp',
   Properties: '/images/heroes/projects-hero.webp',
-  'Projects': '/images/heroes/projects-hero.webp',
-  Gallery: '/images/heroes/gallery-hero.webp',
+  Projects: '/images/heroes/projects-hero.webp',
+  Careers: '/images/heroes/careers-hero.webp',
+  NRI: '/images/heroes/nri-hero.webp',
   Insights: '/images/heroes/blogs-hero.webp',
   Blogs: '/images/heroes/blogs-hero.webp',
   'Contact Us': '/images/heroes/contact-hero.webp',
-  'Channel Partner': '/images/heroes/contact-hero.webp',
-  Disclaimer: '/images/heroes/about-hero.webp',
-  'Privacy Policy': '/images/heroes/contact-hero.webp',
 };
-
-const PAGE_HERO_VIDEOS: Record<string, string> = {
-  'About Us': '/video/about-hero.mp4',
-  Properties: '/video/project-hero.mp4',
-  Projects: '/video/project-hero.mp4',
-  Gallery: '/video/gallery-hero.mp4',
-  Insights: '/video/blog-hero.mp4',
-  Blogs: '/video/blog-hero.mp4',
-  'Contact Us': '/video/contact-hero.mp4',
-  Disclaimer: '/video/about-hero.mp4',
-  'Privacy Policy': '/video/contact-hero.mp4',
-};
-
-const FALLBACK_VIDEO = '/video/project-hero.mp4';
 
 const FALLBACK_POSTER = '/images/heroes/projects-hero.webp';
 
@@ -60,8 +41,7 @@ export function PageBannerSection({
 }: PageBannerSectionProps) {
   const resolvedSubtitle = subtitle ?? DEFAULT_SUBTITLES[title] ?? '';
   const resolvedImage = image || PAGE_HERO_IMAGES[title] || FALLBACK_POSTER;
-  // Pages with their own image (single property / article) keep the still photo.
-  const resolvedVideo = image ? undefined : PAGE_HERO_VIDEOS[title] || FALLBACK_VIDEO;
+  const resolvedVideo: string | undefined = undefined;
   const isWideWrap = singleLine || title.length > 18;
   const titleModifierClass = singleLine
     ? ' page-hero__title--single'

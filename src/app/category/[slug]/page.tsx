@@ -6,12 +6,9 @@ type Props = { params: Promise<{ slug: string }> };
 
 const CATEGORIES: Record<string, string> = {
   ongoing: 'Ongoing',
-  upcoming: 'Upcoming',
   completed: 'Completed',
   'villas-ongoing': 'Ongoing',
   apartments: 'Ongoing',
-  'villas-upcoming': 'Upcoming',
-  'plots-coming-soon': 'Upcoming',
   'villas-completed': 'Completed',
 };
 

@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowRight, ChevronDown, ChevronRight, X } from 'lucide-react';
-import { NAV_LINKS, PROJECTS_DROPDOWN_GROUPS, SAANVI_CONTACT, isRouteActive } from '../types/site';
-import { SaanviLogo } from './SaanviLogo';
+import { NAV_LINKS, PROJECTS_DROPDOWN_GROUPS, SITE_CONTACT, isRouteActive } from '../types/site';
+import { BrandLogo } from './BrandLogo';
 import './navbar-menu.css';
 
 export function Navbar() {
@@ -259,7 +259,7 @@ export function Navbar() {
               ))}
             </div>
             <div className="nav-dropdown-footer">
-              <span className="nav-dropdown-hint">Kokapet · Narsingi · Manchirevula</span>
+              <span className="nav-dropdown-hint">Velimela · Kollur · Manikonda</span>
               <Link
                 href="/properties"
                 className="nav-dropdown-all"
@@ -300,10 +300,10 @@ export function Navbar() {
             <Link
               href="/"
               aria-current={isHome ? 'page' : undefined}
-              aria-label="Saanvi Infra Properties Home"
+              aria-label="Abinandana Infra Home"
               className={`lp-logo-pill${isHome ? ' w--current' : ''}`}
             >
-              <SaanviLogo variant="dark" compact />
+              <BrandLogo variant="dark" compact />
             </Link>
 
             <div className="lp-nav-group lp-nav-group--right">
@@ -314,10 +314,10 @@ export function Navbar() {
           <Link
             href="/"
             aria-current={isHome ? 'page' : undefined}
-            aria-label="Saanvi Infra Properties Home"
+            aria-label="Abinandana Infra Home"
             className={`lp-mobile-logo${isHome ? ' w--current' : ''}`}
           >
-            <SaanviLogo variant="dark" compact />
+            <BrandLogo variant="dark" compact />
           </Link>
 
           <div className="header-btn-box">
@@ -467,34 +467,34 @@ export function Navbar() {
             </ul>
           </nav>
 
-          {/* Bottom Zone: Saanvi Infra Properties Contact Card */}
+          {/* Bottom Zone: Abinandana Infra Contact Card */}
           <div className="drawer-contact-block">
             <div className="drawer-contact-card">
               <div className="drawer-contact-top-row">
                 <div className="drawer-contact-brand">
-                  <span className="drawer-contact-eyebrow">{SAANVI_CONTACT.brandName}</span>
-                  <a href={SAANVI_CONTACT.phonePrimaryHref} className="drawer-contact-phone">
-                    {SAANVI_CONTACT.phonePrimary}
+                  <span className="drawer-contact-eyebrow">{SITE_CONTACT.brandName}</span>
+                  <a href={SITE_CONTACT.phonePrimaryHref} className="drawer-contact-phone">
+                    {SITE_CONTACT.phonePrimary}
                   </a>
-                  <a href={`mailto:${SAANVI_CONTACT.email}`} className="drawer-contact-email">
-                    {SAANVI_CONTACT.email}
+                  <a href={`mailto:${SITE_CONTACT.email}`} className="drawer-contact-email">
+                    {SITE_CONTACT.email}
                   </a>
                 </div>
 
                 <div className="drawer-contact-meta">
                   <a
-                    href={SAANVI_CONTACT.mapsUrl}
+                    href={SITE_CONTACT.mapsUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="drawer-maps-link"
                   >
-                    <span>Kokapet HQ — Maps</span>
+                    <span>Manikonda office — Maps</span>
                     <ArrowRight size={12} strokeWidth={2} aria-hidden="true" />
                   </a>
 
                   <div className="drawer-social-row">
                     <a
-                      href={SAANVI_CONTACT.social.facebook}
+                      href={SITE_CONTACT.social.facebook}
                       target="_blank"
                       rel="noreferrer"
                       className="drawer-social-btn"
@@ -508,7 +508,7 @@ export function Navbar() {
                       />
                     </a>
                     <a
-                      href={SAANVI_CONTACT.social.instagram}
+                      href={SITE_CONTACT.social.instagram}
                       target="_blank"
                       rel="noreferrer"
                       className="drawer-social-btn"
@@ -522,7 +522,7 @@ export function Navbar() {
                       />
                     </a>
                     <a
-                      href={SAANVI_CONTACT.social.youtube}
+                      href={SITE_CONTACT.social.youtube}
                       target="_blank"
                       rel="noreferrer"
                       className="drawer-social-btn"
@@ -532,14 +532,14 @@ export function Navbar() {
                         className="drawer-social-icon"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="#0f2238"
+                        stroke="#0e2a22"
                         strokeWidth="1.8"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         aria-hidden="true"
                       >
                         <rect x="2" y="5" width="20" height="14" rx="4" />
-                        <polygon points="10 9 16 12 10 15 10 9" fill="#0f2238" stroke="none" />
+                        <polygon points="10 9 16 12 10 15 10 9" fill="#0e2a22" stroke="none" />
                       </svg>
                     </a>
                   </div>

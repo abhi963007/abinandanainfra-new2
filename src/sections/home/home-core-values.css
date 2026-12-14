@@ -1,7 +1,7 @@
 /* Home › Core Values — zoom-in reveal, then rows sliding in from both sides */
 .cv-section {
   position: relative;
-  background: #0f2744;
+  background: #123a2e;
   color: #fff;
 }
 
@@ -29,7 +29,7 @@
   height: 56vh;
   border-radius: 20px;
   overflow: hidden;
-  background: #183860;
+  background: #1d4f40;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -175,7 +175,7 @@
 }
 
 .cv-media {
-  background: #183860;
+  background: #1d4f40;
   min-height: 420px;
 }
 .cv-media-img {
@@ -198,7 +198,7 @@
   padding: clamp(28px, 3.6vw, 56px);
   background:
     radial-gradient(120% 90% at 100% 0%, rgba(184, 136, 72, 0.14) 0%, rgba(184, 136, 72, 0) 55%),
-    #183860;
+    #1d4f40;
   border: 1px solid rgba(250, 248, 244, 0.12);
   border-radius: 20px;
 }

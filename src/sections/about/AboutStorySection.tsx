@@ -1,48 +1,18 @@
+import { ABOUT_INTRO, ABOUT_VALUES as VALUES } from '../../data/about';
 import './about-story-redesign.css';
 
 const STATS = [
-  {
-    num: '14',
-    suffix: '+',
-    unit: 'Years',
-    label: 'Building HMDA & TG-RERA compliant homes since 2012',
-  },
-  {
-    num: '500',
-    suffix: '+',
-    unit: 'Families',
-    label: 'Homeowners across Kokapet, Narsingi & Manchirevula',
-  },
-  {
-    num: '600',
-    suffix: 'K+',
-    unit: 'Sq. Ft. Delivered',
-    label: 'Across 20+ delivered residential projects',
-  },
-  {
-    num: '150',
-    suffix: 'K+',
-    unit: 'Sq. Ft. Underway',
-    label: 'Led by Saanvi Altius, Avigna & Altrix',
-  },
+  { num: '2005', suffix: '', unit: 'Since', label: 'Building homes and commercial spaces in Hyderabad' },
+  { num: '40', suffix: '+', unit: 'Projects', label: 'Residential and commercial projects delivered' },
+  { num: '20', suffix: '', unit: 'Completed', label: 'Delivered communities listed on this website' },
+  { num: '3', suffix: '', unit: 'Ongoing', label: 'Vrinda Villas, Skylark-1 and Emerald Mall' },
 ];
 
 const IMAGES = [
   {
-    src: '/images/saanvi/projects/saanvi-sri-nilayam/saanvi-sri-nilayam-elevation-scaled.webp',
-    alt: 'Saanvi Sri Nilayam beside Allu Studios, Kokapet — front elevation',
+    src: '/images/about/about-story-arch.webp',
+    alt: 'Abinandana Infra residential project',
     tall: true,
-  },
-];
-
-const VALUES = [
-  {
-    label: 'Our Vision',
-    text: 'To be a reputed developer known for sustainable, affordable homes built to high construction standards, creating responsible and inclusive communities.',
-  },
-  {
-    label: 'Our Mission',
-    text: 'To deliver homes on time, with quality construction at fair prices: functional, refined spaces that enrich everyday life.',
   },
 ];
 
@@ -56,29 +26,15 @@ export function AboutStorySection() {
               <div className="abt-story__pill-dot">
                 <img src="/images/6ac4a1873c3838069f5e8736_icon.svg" alt="" />
               </div>
-              <p className="abt-story__pill-text">About Saanvi</p>
+              <p className="abt-story__pill-text">About Abinandana</p>
             </div>
 
             <h2 id="abt-story-heading" className="abt-story__heading">
-              Building inspiring spaces with quality &amp; on-time commitment
+              Building better lives in Hyderabad since 2005
             </h2>
 
-            <p className="abt-story__lead">
-              Since 2012, Saanvi Infra Properties has earned a trusted name across West Hyderabad.
-            </p>
-            <p className="abt-story__body">
-              Every community we plan and build follows strict HMDA and TG-RERA statutory norms,
-              combining thoughtful architecture, Karimnagar red-brick RCC craftsmanship, and
-              punctual handovers. Across Kokapet, Narsingi, Manchirevula, Appa Junction, Puppalguda,
-              Manikonda, and Alkapur Township, each home is planned for natural daylight, cross-ventilation, and lasting
-              structural integrity.
-            </p>
-            <p className="abt-story__body">
-              From boutique neighbourhoods like Saanvi Sri Nilayam and Saanvi Anvaya Homes to our
-              flagship gated community Saanvi Altius in Kokapet, we work alongside leading
-              architectural partners with transparent documentation, clean legal titles, and
-              hands-on supervision from foundation to possession.
-            </p>
+            <p className="abt-story__lead">{ABOUT_INTRO[0]}</p>
+            <p className="abt-story__body">{ABOUT_INTRO[1]}</p>
           </div>
 
           <div className={`abt-story__collage${IMAGES.length === 1 ? ' abt-story__collage--single' : ''}`}>

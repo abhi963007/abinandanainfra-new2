@@ -3,11 +3,11 @@
 @theme {
   --color-cream: #faf8f4;
   --color-sand: #efece4;
-  --color-navy: #183860;
-  --color-navy-deep: #0f2744;
+  --color-navy: #1d4f40;
+  --color-navy-deep: #123a2e;
   --color-gold: #b88848;
   --color-gold-hover: #9e7136;
-  --color-ink: #10243e;
+  --color-ink: #12302a;
   --color-body: #444444;
   --font-sans: "Lato", "Inter Tight", sans-serif;
   /* Keep in sync with --font-heading in :root below (Tailwind `font-display` = heading font). */
@@ -23,7 +23,7 @@
   --_font-weight---regular: 400;
   /*
    * Shared heading typography (single source of truth).
-   * Matches the small "INFRA PROPERTIES" lettering in the Saanvi logo: an extended
+   * Matches the small "INFRA PROPERTIES" lettering in the logo: an extended
    * (very wide), uppercase sans with squared-round bowls. Michroma (SIL OFL, Google
    * Fonts) is the closest open-licence match found — an APPROXIMATION, not a verified
    * original. Michroma ships one weight, so a hairline text-stroke adds the logo's
@@ -59,7 +59,7 @@
   --_layout---spacing--8: .5rem;
   --accent-color: #b88848;
   --light: white;
-  --primary-color: #183860;
+  --primary-color: #1d4f40;
   --_font-size---small-paragraph: 16px;
   --_font-size---xsmall-paragraph: 14px;
   --_layout---spacing--64: 4rem;

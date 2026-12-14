@@ -11,12 +11,12 @@ interface Destination {
 }
 
 const DESTINATIONS: Destination[] = [
-  { name: 'Kokapet Neopolis & SEZ', route: 'Beside Allu Studios & Kokapet Core', distance: '2 – 4 km', commute: '5 – 8 min' },
-  { name: 'ORR Exit 1 & 2', route: 'Outer Ring Road access', distance: '3 – 5 km', commute: '5 – 8 min' },
-  { name: 'Narsingi & Manchirevula', route: 'via Osman Sagar Road', distance: '3 – 6 km', commute: '6 – 10 min' },
-  { name: 'Financial District', route: 'via Kokapet – Nanakramguda', distance: '7 – 9 km', commute: '12 – 15 min' },
-  { name: 'HITEC City & Mindspace', route: 'Direct IT corridor drive', distance: '12 – 14 km', commute: '20 – 25 min' },
-  { name: 'Rajiv Gandhi Intl. Airport', route: 'Seamless ORR express drive', distance: '24 – 26 km', commute: '25 – 30 min' },
+  { name: 'Outer Ring Road', route: 'Velimela – Kollur', distance: 'Direct access', commute: 'Vrinda Villas & Skylark-1' },
+  { name: 'Financial District, Gachibowli & HITEC City', route: 'via ORR from Vrinda Villas', distance: '25 min', commute: 'IT & business hubs' },
+  { name: 'Financial District', route: 'from Skylark-1, Velimela', distance: '10 min', commute: 'Near Kollur' },
+  { name: 'Manikonda hub', route: 'Emerald Mall, 3 km from ORR', distance: '10 – 15 min', commute: 'to Financial District & HITEC City' },
+  { name: 'Rajiv Gandhi Intl. Airport', route: 'via the Outer Ring Road', distance: 'Easy access', commute: 'From Kollur' },
+  { name: 'Miyapur, Narsingi, Kokapet & Tellapur', route: 'Neighbouring western hubs', distance: 'Close by', commute: 'From Kollur' },
 ];
 
 export function HomeLocationAdvantageSection() {
@@ -84,10 +84,10 @@ export function HomeLocationAdvantageSection() {
                 className="subtitle-icon-img"
               />
             </div>
-            <p className="section-subtitle">Kokapet Highlight</p>
+            <p className="section-subtitle">Location Highlight</p>
           </div>
           <h2 id="home-location-heading" className="section-title lm-title">
-            Kokapet – Narsingi – Manchirevula <em>Corridor</em>
+            Velimela – Kollur – Manikonda <em>Corridor</em>
           </h2>
         </header>
 
@@ -95,7 +95,7 @@ export function HomeLocationAdvantageSection() {
           <div className="lm-orbit-ring" aria-hidden="true" />
 
           <div className="lm-hub">
-            <p className="lm-hub-title">Kokapet</p>
+            <p className="lm-hub-title">Kollur</p>
           </div>
 
           <ol ref={listRef} className={`lm-grid${seen ? ' is-seen' : ''}`}>
@@ -117,7 +117,7 @@ export function HomeLocationAdvantageSection() {
           </ol>
         </div>
 
-        <p className="lm-note">Distances and drive times measured from Saanvi HQ, Kokapet.</p>
+        <p className="lm-note">Drive times as stated for each Abinandana Infra project.</p>
       </div>
     </section>
   );

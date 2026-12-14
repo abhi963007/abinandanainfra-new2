@@ -1,12 +1,12 @@
 /* Minimal architectural Footer styling matching warm-sand & forest-green site palette */
 .main-footer {
   background-color: #faf5ea !important;
-  color: #0f2744 !important;
+  color: #123a2e !important;
   border-top: 1px solid rgba(184, 136, 72, 0.4) !important;
 }
 
 .main-footer .footer-title {
-  color: #0f2744 !important;
+  color: #123a2e !important;
 }
 
 .main-footer .footer-widgets {
@@ -42,7 +42,7 @@
   width: 44px;
   height: 44px;
   border-radius: 11px;
-  background-color: #0f2744;
+  background-color: #123a2e;
   border: 1px solid rgba(255, 255, 255, 0.16);
   display: flex;
   align-items: center;
@@ -71,7 +71,7 @@
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: #0f2744;
+  color: #123a2e;
   line-height: 1;
 }
 
@@ -80,7 +80,7 @@
   font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.28em;
-  color: rgba(15, 39, 68, 0.86);
+  color: rgba(18, 58, 46, 0.86);
   line-height: 1;
   padding-left: 1px;
 }
@@ -91,7 +91,7 @@
   font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif);
   font-size: 0.9rem;
   line-height: 1.5;
-  color: rgba(15, 39, 68, 0.68);
+  color: rgba(18, 58, 46, 0.68);
 }
 
 .main-footer .footer-title-two {
@@ -101,7 +101,7 @@
   font-weight: 600 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
-  color: rgba(15, 39, 68, 0.62) !important;
+  color: rgba(18, 58, 46, 0.62) !important;
 }
 
 .main-footer .newsletter-form-block {
@@ -119,8 +119,8 @@
   box-sizing: border-box !important;
   padding: 5px 5px 5px 18px !important;
   border-radius: 999px !important;
-  background: rgba(15, 39, 68, 0.05) !important;
-  border: 1px solid rgba(15, 39, 68, 0.18) !important;
+  background: rgba(18, 58, 46, 0.05) !important;
+  border: 1px solid rgba(18, 58, 46, 0.18) !important;
 }
 
 .main-footer .newsletter-input {
@@ -136,13 +136,13 @@
   -webkit-backdrop-filter: none !important;
   box-shadow: none !important;
   outline: none !important;
-  color: #0f2744 !important;
+  color: #123a2e !important;
   font-size: 0.9rem !important;
   margin: 0 !important;
 }
 
 .main-footer .newsletter-input::placeholder {
-  color: rgba(15, 39, 68, 0.52) !important;
+  color: rgba(18, 58, 46, 0.52) !important;
 }
 
 .main-footer .primary-button.newsletter {
@@ -155,7 +155,7 @@
   height: 38px !important;
   padding: 0 22px !important;
   border-radius: 999px !important;
-  background: #0f2744 !important;
+  background: #123a2e !important;
   color: #faf5ea !important;
   font-size: 0.88rem !important;
   font-weight: 500 !important;
@@ -165,7 +165,7 @@
 }
 
 .main-footer .primary-button.newsletter:hover {
-  background: #183860 !important;
+  background: #1d4f40 !important;
   transform: translateY(-1px);
 }
 
@@ -183,7 +183,7 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 4px 0 4px 32px;
-  border-left: 1px solid rgba(15, 39, 68, 0.11);
+  border-left: 1px solid rgba(18, 58, 46, 0.11);
 }
 
 .main-footer .footer-col-label {
@@ -193,7 +193,7 @@
   font-weight: 600 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
-  color: rgba(15, 39, 68, 0.55) !important;
+  color: rgba(18, 58, 46, 0.55) !important;
 }
 
 .main-footer .footer-col-items {
@@ -209,14 +209,14 @@
   font-size: 0.94rem !important;
   font-weight: 400 !important;
   line-height: 1.4 !important;
-  color: rgba(15, 39, 68, 0.88) !important;
+  color: rgba(18, 58, 46, 0.88) !important;
   white-space: nowrap;
   transition: color 0.2s ease, transform 0.2s ease !important;
 }
 
 .main-footer .footer-col-items .footer-link:hover,
 .main-footer .footer-col-items .footer-link.w--current {
-  color: #0f2744 !important;
+  color: #123a2e !important;
   text-decoration: underline !important;
   text-underline-offset: 4px !important;
 }
@@ -250,19 +250,19 @@
 }
 
 .main-footer .footer-col-items--social .social-two-icon--svg {
-  color: rgba(15, 39, 68, 0.92);
+  color: rgba(18, 58, 46, 0.92);
 }
 
 .main-footer .footer-col-items--social .social-two-text {
   margin: 0 !important;
   font-size: 0.94rem !important;
-  color: rgba(15, 39, 68, 0.88) !important;
+  color: rgba(18, 58, 46, 0.88) !important;
 }
 
 /* Consolidated minimal bottom bar with legal links */
 .main-footer .footer-bottom {
   padding: 20px 0 !important;
-  border-top: 1px solid rgba(15, 39, 68, 0.12) !important;
+  border-top: 1px solid rgba(18, 58, 46, 0.12) !important;
 }
 
 .main-footer .copyright-box {
@@ -277,12 +277,12 @@
 .main-footer .copyright-text {
   margin: 0 !important;
   font-size: 0.84rem !important;
-  color: rgba(15, 39, 68, 0.72) !important;
+  color: rgba(18, 58, 46, 0.72) !important;
   text-align: center !important;
 }
 
 .main-footer .copyright-link {
-  color: #0f2744 !important;
+  color: #123a2e !important;
   font-weight: 500 !important;
   text-decoration: none !important;
 }
@@ -300,19 +300,19 @@
 
 .main-footer .footer-legal-link {
   font-size: 0.84rem;
-  color: rgba(15, 39, 68, 0.82);
+  color: rgba(18, 58, 46, 0.82);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .main-footer .footer-legal-link:hover {
-  color: #0f2744;
+  color: #123a2e;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .main-footer .footer-legal-sep {
-  color: rgba(15, 39, 68, 0.45);
+  color: rgba(18, 58, 46, 0.45);
   font-size: 0.84rem;
 }
 
@@ -334,7 +334,7 @@
     row-gap: 8px !important;
     align-items: start !important;
     padding-bottom: 24px !important;
-    border-bottom: 1px solid rgba(15, 39, 68, 0.11) !important;
+    border-bottom: 1px solid rgba(18, 58, 46, 0.11) !important;
   }
 
   .main-footer .footer-brand-link {
@@ -495,7 +495,7 @@
     align-items: center;
     justify-content: space-between;
     padding-top: 16px;
-    border-top: 1px solid rgba(15, 39, 68, 0.1);
+    border-top: 1px solid rgba(18, 58, 46, 0.1);
   }
 
   .main-footer .footer-col-group:last-child .footer-col-label {
@@ -512,15 +512,15 @@
     width: 34px;
     height: 34px;
     border-radius: 50% !important;
-    background: rgba(15, 39, 68, 0.05) !important;
-    border: 1px solid rgba(15, 39, 68, 0.15) !important;
+    background: rgba(18, 58, 46, 0.05) !important;
+    border: 1px solid rgba(18, 58, 46, 0.15) !important;
     justify-content: center;
     padding: 0 !important;
   }
 
   .main-footer .footer-col-items--social .social-box-two:hover {
     transform: none;
-    background: rgba(15, 39, 68, 0.1) !important;
+    background: rgba(18, 58, 46, 0.1) !important;
   }
 
   .main-footer .footer-col-items--social .social-two-icon {
@@ -572,7 +572,7 @@
   margin: 4px 0 0;
   font-size: 0.86rem;
   line-height: 1.6;
-  color: rgba(15, 39, 68, 0.6);
+  color: rgba(18, 58, 46, 0.6);
 }
 .main-footer .footer-col-items--contact .footer-link {
   white-space: nowrap;

@@ -6,30 +6,27 @@ import { Check, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PROPERTIES_DATA, PropertyCard } from '../properties/PropertiesListingSection';
 import './home-properties.css';
 
-type HomeFilterKey = 'all' | 'ongoing' | 'upcoming' | 'completed';
+type HomeFilterKey = 'all' | 'ongoing' | 'completed';
 
 const HOME_FILTERS: { key: HomeFilterKey; label: string }[] = [
   { key: 'all', label: 'All Projects' },
   { key: 'ongoing', label: 'Ongoing' },
-  { key: 'upcoming', label: 'Upcoming' },
   { key: 'completed', label: 'Completed' },
 ];
 
-const LOGO_DIR = '/images/saanvi/project-logos';
-
-/** `logo` = the project's own logo, taken from its brochure. Projects without one keep a text mark. */
+/** Featured communities shown as a text mark strip below the cards. */
 const FEATURED_CORRIDOR_MARKS: {
   name: string;
   micro: string;
   href: string;
   logo?: string;
 }[] = [
-  { name: 'Saanvi Altius', micro: 'Kokapet · Flagship', href: '/property/saanvi-altius', logo: `${LOGO_DIR}/saanvi-altius-logo.png` },
-  { name: 'Saanvi Avigna', micro: 'Manchirevula', href: '/property/saanvi-avigna-homes' },
-  { name: 'Saanvi Altrix', micro: 'Narsingi Belt', href: '/property/saanvi-altrix-homes', logo: `${LOGO_DIR}/saanvi-altrix-logo.png` },
-  { name: 'Saanvi Anvaya', micro: 'Kokapet', href: '/property/saanvi-anvaya-homes' },
-  { name: 'Saanvi Antalya', micro: 'Kokapet · Narsingi', href: '/property/saanvi-antalya-homes', logo: `${LOGO_DIR}/saanvi-antalya-logo.png` },
-  { name: 'Saanvi Sri Nilayam', micro: 'Kokapet HQ', href: '/property/saanvi-sri-nilayam', logo: `${LOGO_DIR}/saanvi-sri-nilayam-logo.png` },
+  { name: 'Vrinda Villas', micro: 'Velimela · Kollur', href: '/property/vrinda-villas' },
+  { name: 'Skylark-1', micro: 'Velimela', href: '/property/skylark' },
+  { name: 'Emerald Mall', micro: 'Manikonda', href: '/property/emerald-mall' },
+  { name: 'Flora Apartments', micro: 'Puppalaguda', href: '/property/flora-apartments' },
+  { name: 'Aster 1', micro: 'Puppalaguda', href: '/property/aster-1' },
+  { name: 'Golden Heights', micro: 'Manikonda', href: '/property/golden-heights' },
 ];
 
 export function HomePropertiesSection() {
@@ -108,7 +105,7 @@ export function HomePropertiesSection() {
             <p className="section-subtitle">Explore Our Projects</p>
           </div>
           <h2 className="section-title">
-            Signature Residences in<span className="sectitle-br"> </span>West Hyderabad
+            Signature Residences in<span className="sectitle-br"> </span>Hyderabad
           </h2>
         </div>
 
@@ -223,7 +220,7 @@ export function HomePropertiesSection() {
         </p>
 
         {/* Flagship project identity strip beneath cards */}
-        <div className="home-proj-logos-strip" aria-label="Featured Saanvi Communities">
+        <div className="home-proj-logos-strip" aria-label="Featured Abinandana communities">
           {FEATURED_CORRIDOR_MARKS.map((mark) => (
             <Link key={mark.href} href={mark.href} className="home-proj-logo-badge">
               <span className="home-proj-logo-slot">

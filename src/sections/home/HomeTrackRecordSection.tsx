@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Building2, HardHat, Ruler, Star, Users, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Building2, HardHat, Ruler, Users, type LucideIcon } from 'lucide-react';
 import './home-track-record.css';
 
 interface StatCardConfig {
@@ -17,47 +17,39 @@ interface StatCardConfig {
   from: { x: number; y: number; rot: number };
 }
 
-const AUTHOR_AVATARS = [
-  { src: '/images/saanvi/pages/naresh-testimonial.jpeg' },
-  { src: '/images/saanvi/pages/ramaraju-testimonial.jpg' },
-  { src: '/images/69e9e6a9e0392815c0a32cca_3.avif' },
-  { src: '/images/69e9e6a6782c6deb7cb4d09d_4.avif' },
-  { src: '/images/69e9e6a7f57e9021ae28555e_5.avif' },
-];
-
 const STAT_CARDS: StatCardConfig[] = [
   {
-    target: 14,
+    target: 40,
     suffix: '+',
-    label: 'Years Experience',
-    description: 'Delivering quality homes in Hyderabad since 2012.',
+    label: 'Projects Delivered',
+    description: 'Residential and commercial projects handed over across Hyderabad.',
     icon: Building2,
     variant: 'light',
     from: { x: -34, y: -32, rot: -13 },
   },
   {
-    target: 500,
+    target: 20,
     suffix: '+',
-    label: 'Happy Customers',
-    description: 'Families across Kokapet, Narsingi & Alkapur Township.',
+    label: 'Years of Experience',
+    description: 'Building trusted homes and landmarks in Hyderabad since 2005.',
     icon: Users,
     variant: 'light',
     from: { x: 30, y: -38, rot: 11 },
   },
   {
-    target: 600,
-    suffix: 'K+',
-    label: 'Sq. Ft. Developed',
-    description: 'Boutique and gated homes handed over on schedule.',
+    target: 3,
+    suffix: '',
+    label: 'Ongoing Projects',
+    description: 'Vrinda Villas, Skylark-1 and Emerald Mall.',
     icon: Ruler,
     variant: 'light',
     from: { x: -30, y: 36, rot: 9 },
   },
   {
-    target: 150,
-    suffix: 'K+',
-    label: 'Sq. Ft. Underway',
-    description: 'Saanvi Altius, Avigna & Altrix.',
+    target: 20,
+    suffix: '+',
+    label: 'Acres Underway',
+    description: 'Across our three ongoing communities in Velimela and Manikonda.',
     icon: HardHat,
     variant: 'dark',
     badge: 'Ongoing',
@@ -175,7 +167,7 @@ export function HomeTrackRecordSection() {
       <div className="tr-stack">
         <div className="tr-stage">
           <div className="tr-mark" aria-hidden="true">
-            2012
+            2005
           </div>
 
           <div className="page-wide tr-inner">
@@ -188,44 +180,28 @@ export function HomeTrackRecordSection() {
               <h2 id="track-record-heading" className="tr-heading">
                 <span className="tr-line-mask">
                   <span className="tr-line" style={{ transitionDelay: '0.05s' }}>
-                    Building Inspiring Spaces
+                    Building Better Lives
                   </span>
                 </span>
                 <span className="tr-line-mask tr-gold">
                   <span className="tr-line" style={{ transitionDelay: '0.2s' }}>
-                    Since 2012
+                    Since 2005
                   </span>
                 </span>
               </h2>
 
               <p className="tr-text tr-fade" style={{ transitionDelay: '0.4s' }}>
-                20+ delivered projects across Kokapet, Narsingi, Manchirevula, Appa Junction, Puppalguda, Manikonda and Alkapur Township.
+                40+ projects delivered across Hyderabad, from Puppalaguda and Manikonda to Velimela and Kollur.
               </p>
 
               <Link
-                href="/projects"
+                href="/properties"
                 className="tr-cta tr-fade"
                 style={{ transitionDelay: '0.55s' }}
               >
                 <span>View Our Projects</span>
                 <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />
               </Link>
-
-              <div className="tr-trust tr-fade" style={{ transitionDelay: '0.7s' }}>
-                <div className="tr-avatars" aria-hidden="true">
-                  {AUTHOR_AVATARS.map((avatar, i) => (
-                    <img key={i} src={avatar.src} loading="lazy" alt="" />
-                  ))}
-                </div>
-                <div className="tr-trust-copy">
-                  <div className="tr-stars" aria-label="5 out of 5 stars">
-                    {[0, 1, 2, 3, 4].map((i) => (
-                      <Star key={i} size={14} aria-hidden="true" />
-                    ))}
-                  </div>
-                  <p>Trusted by 500+ families</p>
-                </div>
-              </div>
             </div>
 
             <div className="tr-grid">

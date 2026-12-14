@@ -1,18 +1,17 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
-import { ArrowRight, Building2, Check, ChevronDown, MapPin } from 'lucide-react';
-import { PAGE_META } from '../../types/site';
+import { ArrowRight, Building2, Check, ChevronDown } from 'lucide-react';
+import { PAGE_META, SITE_CONTACT } from '../../types/site';
 import './contact-cards.css';
 
 const PROPERTY_INTERESTS = [
-  'Saanvi Altius — Kokapet / Narsingi (New Launch · 3 BHK)',
-  'Saanvi Avigna Homes — Kokapet / Narsingi (3 BHK)',
-  'Saanvi Altrix Homes — Osman Sagar Rd, Manchirevula (3 BHK)',
-  'Saanvi Anvaya Homes — Kokapet (3 BHK)',
-  'Saanvi Antalya Homes — Kokapet / Narsingi (3 BHK)',
-  'Saanvi Arena Homes — Osman Sagar Rd, Narsingi (3 BHK)',
-  'Upcoming Projects — The Niravana / Manchirevula',
+  'Vrinda Villas — Velimela, Kollur (4 BHK Villas)',
+  'Skylark-1 Apartments — Velimela (3 BHK)',
+  'Emerald Mall — Manikonda (Commercial)',
+  'Completed projects — resale & enquiries',
+  'NRI investment enquiry',
+  'General enquiry',
 ] as const;
 
 type FieldErrors = Partial<
@@ -265,54 +264,45 @@ export function ContactFormSection() {
                 Tell Us What You&apos;re Looking For
               </h2>
               <p className="contact-aside-desc">
-                Share your preferred community, home configuration, or timeline. Our advisory desk at Kokapet responds promptly with brochures, floor plans, and guided site tour slots.
+                Share your preferred community, home configuration, or timeline. The Abinandana Infra team will get back to you with project details and site visit options.
               </p>
             </div>
 
             <div className="contact-aside-highlights">
               <div className="contact-aside-item">
-                <span className="contact-aside-kicker">Direct Sales Desk</span>
+                <span className="contact-aside-kicker">Call Us</span>
                 <div className="contact-aside-links">
-                  <a href="tel:+919000111485" className="contact-aside-link">
-                    +91 90001 11485
+                  <a href={SITE_CONTACT.phonePrimaryHref} className="contact-aside-link">
+                    {SITE_CONTACT.phonePrimary}
                   </a>
                   <span style={{ color: 'rgba(255,255,255,0.35)' }} aria-hidden="true">/</span>
-                  <a href="tel:+919908480222" className="contact-aside-link">
-                    +91 99084 80222
+                  <a href={SITE_CONTACT.phoneSecondaryHref} className="contact-aside-link">
+                    {SITE_CONTACT.phoneSecondary}
                   </a>
                 </div>
               </div>
 
               <div className="contact-aside-item">
-                <span className="contact-aside-kicker">Email &amp; Instant Chat</span>
+                <span className="contact-aside-kicker">Email</span>
                 <div className="contact-aside-links">
-                  <a href="mailto:saanviinfrasales@gmail.com" className="contact-aside-link">
-                    saanviinfrasales@gmail.com
-                  </a>
-                  <a
-                    href="https://wa.link/c321dg"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="contact-aside-wa"
-                  >
-                    <span>Chat on WhatsApp</span>
-                    <ArrowIcon />
+                  <a href={`mailto:${SITE_CONTACT.email}`} className="contact-aside-link">
+                    {SITE_CONTACT.email}
                   </a>
                 </div>
               </div>
 
               <div className="contact-aside-item">
-                <span className="contact-aside-kicker">Site Visits · Open Daily</span>
+                <span className="contact-aside-kicker">Site Visits</span>
                 <p className="contact-aside-note">
-                  Saanvi Altius · Avigna · Altrix · Anvaya · Antalya · Kokapet &amp; Narsingi
+                  Vrinda Villas · Skylark-1 · Emerald Mall · Velimela, Kollur &amp; Manikonda
                 </p>
               </div>
 
               <div className="contact-aside-item">
-                <span className="contact-aside-kicker">Channel Partners</span>
+                <span className="contact-aside-kicker">NRI Investors</span>
                 <div className="contact-aside-links">
-                  <a href="/channel-partner" className="contact-aside-link">
-                    Register as a Channel Partner →
+                  <a href="/nri" className="contact-aside-link">
+                    Buying from abroad? Read more →
                   </a>
                 </div>
               </div>
@@ -510,7 +500,7 @@ export function ContactFormSection() {
                       }}
                     />
                     <span className="checkbox-label w-form-label">
-                      I agree to let Saanvi Infra Properties contact me regarding this inquiry.
+                      I agree to let Abinandana Infra contact me regarding this inquiry.
                     </span>
                   </label>
                   {errors.consent && (
@@ -546,7 +536,7 @@ export function ContactFormSection() {
               style={{ display: status === 'error' ? 'block' : undefined }}
             >
               <div className="text-block">
-                Oops! Something went wrong while submitting the form. Please call +91 99084 80222.
+                Oops! Something went wrong while submitting the form. Please call +91 91541 56848.
               </div>
             </div>
           </div>
@@ -560,13 +550,13 @@ export function ContactFormSection() {
           <div className="contact-map-header">
             <div className="contact-map-heading-wrap">
               <span className="contact-map-eyebrow">Location &amp; Directions</span>
-              <h3 className="contact-map-title">Visit Saanvi Srinilayam, Kokapet</h3>
+              <h3 className="contact-map-title">Visit our Manikonda office</h3>
               <p className="contact-map-subtitle">
-                Beside Allu Studios, Kokapet · 5 min from Outer Ring Road &amp; Financial District
+                Above Alanati Restaurant, Sai Gowtham Colony, Puppalaguda, Manikonda
               </p>
             </div>
             <a
-              href="https://maps.google.com/?q=Saanvi+Srinilayam+Beside+Allu+Studios+Kokapet+Hyderabad"
+              href="https://maps.google.com/?q=Abinandana+Infra+Above+Alanati+Restaurant+Puppalaguda+Manikonda+Hyderabad+500089"
               target="_blank"
               rel="noreferrer"
               className="contact-map-cta"
@@ -577,8 +567,8 @@ export function ContactFormSection() {
           </div>
           <div className="contact-map-iframe-wrap">
             <iframe
-              title="Saanvi Infra Properties Kokapet Location Map"
-              src="https://www.google.com/maps?q=Saanvi+Srinilayam+Beside+Allu+Studios+Kokapet+Hyderabad+500075&z=15&output=embed"
+              title="Abinandana Infra office location map"
+              src="https://www.google.com/maps?q=Abinandana+Infra+Above+Alanati+Restaurant+Puppalaguda+Manikonda+Hyderabad+500089&z=15&output=embed"
               className="contact-map-iframe"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -601,22 +591,13 @@ export function ContactFormSection() {
                 className="contact-directory-icon-img"
               />
             </div>
-            <span className="contact-directory-kicker">Phone &amp; WhatsApp</span>
+            <span className="contact-directory-kicker">Phone</span>
             <div className="contact-directory-body">
-              <a href="tel:+919000111485" className="contact-directory-primary">
-                +91 90001 11485
+              <a href={SITE_CONTACT.phonePrimaryHref} className="contact-directory-primary">
+                {SITE_CONTACT.phonePrimary}
               </a>
-              <a href="tel:+919908480222" className="contact-directory-secondary">
-                +91 99084 80222
-              </a>
-              <a
-                href="https://wa.link/c321dg"
-                target="_blank"
-                rel="noreferrer"
-                className="contact-directory-action"
-              >
-                <span>WhatsApp Advisory Desk</span>
-                <ArrowIcon />
+              <a href={SITE_CONTACT.phoneSecondaryHref} className="contact-directory-secondary">
+                {SITE_CONTACT.phoneSecondary}
               </a>
             </div>
           </div>
@@ -630,16 +611,13 @@ export function ContactFormSection() {
                 className="contact-directory-icon-img"
               />
             </div>
-            <span className="contact-directory-kicker">Email &amp; Online Desk</span>
+            <span className="contact-directory-kicker">Email</span>
             <div className="contact-directory-body">
-              <a href="mailto:saanviinfrasales@gmail.com" className="contact-directory-primary">
-                saanviinfrasales@gmail.com
-              </a>
-              <a href="mailto:saanviinfrasales@gmail.com" className="contact-directory-secondary">
-                saanviinfrasales@gmail.com
+              <a href={`mailto:${SITE_CONTACT.email}`} className="contact-directory-primary">
+                {SITE_CONTACT.email}
               </a>
               <p className="contact-directory-note">
-                Request project brochures, floor plans &amp; TG-RERA documentation.
+                Write to us for project details, floor plans and RERA information.
               </p>
             </div>
           </div>
@@ -653,19 +631,19 @@ export function ContactFormSection() {
                 className="contact-directory-icon-img"
               />
             </div>
-            <span className="contact-directory-kicker">Site Visits &amp; Timings</span>
+            <span className="contact-directory-kicker">Site Visits</span>
             <div className="contact-directory-body">
-              <p className="contact-directory-primary">Open Daily · 9:30 AM – 7:00 PM</p>
+              <p className="contact-directory-primary">By appointment</p>
               <p className="contact-directory-note">
-                Guided walkthroughs across Kokapet, Narsingi &amp; Manchirevula communities.
+                Call us to arrange a visit to Vrinda Villas, Skylark-1 or Emerald Mall.
               </p>
               <a
-                href="https://maps.google.com/?q=Saanvi+Srinilayam+Beside+Allu+Studios+Kokapet+Hyderabad"
+                href="https://maps.google.com/?q=Abinandana+Infra+Above+Alanati+Restaurant+Puppalaguda+Manikonda+Hyderabad+500089"
                 target="_blank"
                 rel="noreferrer"
                 className="contact-directory-action"
               >
-                <span>Beside Allu Studios, Kokapet</span>
+                <span>Puppalaguda, Manikonda</span>
                 <ArrowIcon />
               </a>
             </div>
@@ -684,45 +662,14 @@ export function ContactFormSection() {
                 <Building2 size={20} color="#ffffff" strokeWidth={1.8} />
               </div>
               <div>
-                <span className="contact-directory-kicker">Headquarters</span>
-                <h3 className="contact-office-title">Kokapet Head Office</h3>
+                <span className="contact-directory-kicker">Head Office</span>
+                <h3 className="contact-office-title">Manikonda Office</h3>
               </div>
             </div>
-            <p className="contact-office-address">
-              Flat No. 601, Saanvi Srinilayam, Beside Allu Studios, Kokapet, Ranga Reddy, Telangana – 500075
-            </p>
-            <p className="contact-office-status">
-              Leadership, approvals, and project advisory desk open Monday to Sunday.
-            </p>
-            <a href="tel:+919908480222" className="contact-directory-action">
+            <p className="contact-office-address">{SITE_CONTACT.hqAddress}</p>
+            <p className="contact-office-status">{SITE_CONTACT.legalName}</p>
+            <a href={SITE_CONTACT.phonePrimaryHref} className="contact-directory-action">
               <span>Schedule an Appointment</span>
-              <ArrowIcon />
-            </a>
-          </article>
-
-          <article className="contact-office-card">
-            <div className="contact-office-head">
-              <div className="contact-directory-icon" aria-hidden="true">
-                <MapPin size={20} color="#ffffff" strokeWidth={1.8} />
-              </div>
-              <div>
-                <span className="contact-directory-kicker">Flagship Site Desk</span>
-                <h3 className="contact-office-title">Saanvi Altius Experience Center</h3>
-              </div>
-            </div>
-            <p className="contact-office-address">
-              Kokapet / Narsingi Corridor (40 ft &amp; 60 ft Corner Plot), West Hyderabad — minutes from Financial District &amp; ORR.
-            </p>
-            <p className="contact-office-status">
-              Book private walkthroughs for Altius, Avigna, Altrix, Anvaya &amp; Antalya Homes.
-            </p>
-            <a
-              href="https://wa.link/c321dg"
-              target="_blank"
-              rel="noreferrer"
-              className="contact-directory-action"
-            >
-              <span>Message Sales Desk on WhatsApp</span>
               <ArrowIcon />
             </a>
           </article>

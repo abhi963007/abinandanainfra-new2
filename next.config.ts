@@ -4,6 +4,13 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    // Old Abinandana URLs keep working.
+    return [
+      { source: '/projects/:slug', destination: '/property/:slug', permanent: true },
+      { source: '/completed-projects/:slug', destination: '/property/:slug', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

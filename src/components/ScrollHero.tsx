@@ -47,7 +47,7 @@ function computeCaptionVisual(progress: number, start: number, end: number) {
 
 /**
  * Scroll-scrubbed architectural reveal hero running from the living room
- * out through the balcony to the full Saanvi Altius residential tower.
+ * into the Abinandana Infra villa and its grounds.
  */
 export function ScrollHero({ children }: { children: ReactNode }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -305,7 +305,7 @@ export function ScrollHero({ children }: { children: ReactNode }) {
           <img
             ref={fallbackImgRef}
             src={FALLBACK_END}
-            alt="Saanvi Altius — Luxury Gated 3 BHK Residences in Kokapet"
+            alt="Abinandana Infra — luxury villas and apartments in Hyderabad"
             className="scroll-hero__fallback-img"
           />
           <div className="scroll-hero__shade" aria-hidden="true" />

@@ -67,7 +67,7 @@
   font-size: clamp(28.5px, 3.3vw, 51px);
   line-height: 1.04;
   letter-spacing: var(--heading-tracking);
-  color: #0f2744;
+  color: #123a2e;
   text-wrap: balance;
   text-transform: var(--heading-transform);
   -webkit-text-stroke: var(--heading-stroke) currentColor;
@@ -106,7 +106,7 @@
 }
 .fqx-row.is-open {
   background: #fff;
-  box-shadow: 0 18px 44px rgba(15, 39, 68, 0.08);
+  box-shadow: 0 18px 44px rgba(18, 58, 46, 0.08);
   border-radius: 22px;
   border-bottom-color: transparent;
   z-index: 1;
@@ -156,7 +156,7 @@
   font-weight: var(--heading-weight);
   line-height: 1.22;
   letter-spacing: var(--heading-tracking);
-  color: #0f2744;
+  color: #123a2e;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
   text-transform: var(--heading-transform);
   -webkit-text-stroke: var(--heading-stroke) currentColor;
@@ -174,7 +174,7 @@
   border-radius: 50%;
   border: 1px solid #d9cfba;
   background: #fff;
-  color: #183860;
+  color: #1d4f40;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease,
     color 0.3s ease, border-color 0.3s ease;
 }
@@ -183,8 +183,8 @@
 }
 .fqx-row.is-open .fqx-toggle {
   transform: rotate(135deg);
-  background: #0f2744;
-  border-color: #0f2744;
+  background: #123a2e;
+  border-color: #123a2e;
   color: #fff;
 }
 
@@ -247,7 +247,7 @@
   font-family: "Lato", "Inter Tight", sans-serif;
   font-size: 12.5px;
   font-weight: 600;
-  color: #183860;
+  color: #1d4f40;
 }
 
 /* rows rise in when scrolled to (only once JS has attached) */

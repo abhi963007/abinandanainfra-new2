@@ -6,34 +6,31 @@ import './globals.css';
 import './page-width.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://saanviproperties.com'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://abinandanainfra.com'),
   title: {
-    default: 'Saanvi Infra Properties — Luxury Residential Spaces in Kokapet & Narsingi',
-    template: '%s | Saanvi Infra Properties',
+    default: 'Abinandana Infra | Top Builders in Hyderabad',
+    template: '%s | Abinandana Infra',
   },
   description:
-    'Saanvi Infra Properties — Trust, It’s What We Build. 14+ years, 20+ delivered residential projects, and ongoing signature apartments led by Saanvi Altius in Kokapet, Narsingi & Manchirevula, West Hyderabad.',
+    'Abinandana Infra — residential and commercial real estate developers in Hyderabad. Sunshine your dreams: 40+ projects delivered since 2005, with villas, apartments and commercial spaces at Velimela, Kollur and Manikonda.',
   keywords:
-    'Saanvi Infra Properties, Saanvi Altius, 3 BHK Apartments in Kokapet, Luxury Apartments in Narsingi, Saanvi Avigna, Saanvi Altrix, Saanvi Anvaya, Saanvi Antalya, Saanvi Arena, Hyderabad Real Estate',
+    'Abinandana Infra, Abinandana Infra Reality, Vrinda Villas, Skylark-1 Apartments, Emerald Mall Manikonda, villas in Kollur, apartments in Velimela, builders in Hyderabad',
   openGraph: {
-    title: 'Saanvi Infra Properties — Luxury Residential Spaces in Kokapet & Narsingi',
+    title: 'Abinandana Infra | Top Builders in Hyderabad',
     description:
-      'Explore TG-RERA registered luxury 3 BHK apartments in Kokapet, Narsingi & Manchirevula by Saanvi Infra Properties.',
-    images: ['/images/saanvi/brand/saanvi-properties-web-logo.jpg'],
+      'Residential and commercial developers in Hyderabad: villas, apartments and commercial spaces by Abinandana Infra.',
+    images: ['/images/brand/og-image.jpg'],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Saanvi Infra Properties — Luxury Residential Spaces in Kokapet & Narsingi',
+    title: 'Abinandana Infra | Top Builders in Hyderabad',
     description:
-      'Explore TG-RERA registered luxury 3 BHK apartments in Kokapet, Narsingi & Manchirevula by Saanvi Infra Properties.',
+      'Residential and commercial developers in Hyderabad: villas, apartments and commercial spaces by Abinandana Infra.',
   },
   icons: {
-    icon: [
-      { url: '/images/saanvi/brand/saanvi-favicon.svg', type: 'image/svg+xml' },
-      { url: '/images/saanvi/brand/cropped-fav-icon.png', type: 'image/png', sizes: '192x192' },
-    ],
-    apple: [{ url: '/images/saanvi/brand/cropped-fav-icon.png', sizes: '180x180' }],
+    icon: [{ url: '/images/brand/favicon.svg', type: 'image/svg+xml' }],
+    apple: [{ url: '/images/brand/favicon.svg' }],
   },
 };
 

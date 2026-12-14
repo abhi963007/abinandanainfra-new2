@@ -26,7 +26,7 @@
 
 .hww-step-card:hover {
   transform: translateY(-5px) !important;
-  box-shadow: 0 16px 36px rgba(24, 56, 96, 0.1), 0 4px 10px rgba(0, 0, 0, 0.04) !important;
+  box-shadow: 0 16px 36px rgba(29, 79, 64, 0.1), 0 4px 10px rgba(0, 0, 0, 0.04) !important;
 }
 
 /* Step Header: number + icon side by side */
@@ -42,7 +42,7 @@
   font-size: 2.4rem !important;
   font-weight: 700 !important;
   line-height: 1 !important;
-  color: rgba(24, 56, 96, 0.12) !important;
+  color: rgba(29, 79, 64, 0.12) !important;
   letter-spacing: -0.04em !important;
   user-select: none !important;
 }
@@ -55,13 +55,13 @@
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  color: #183860 !important;
+  color: #1d4f40 !important;
   flex-shrink: 0 !important;
   transition: background 0.3s ease !important;
 }
 
 .hww-step-card:hover .hww-step-icon {
-  background: #183860 !important;
+  background: #1d4f40 !important;
   color: #ffffff !important;
 }
 
@@ -80,7 +80,7 @@
 }
 
 .hww-step-card:hover .hww-step-title {
-  color: #183860 !important;
+  color: #1d4f40 !important;
 }
 
 /* Step Description */
@@ -132,8 +132,8 @@
   border-radius: 28px !important;
   background: linear-gradient(
     160deg,
-    rgba(24, 56, 96, 0.04) 0%,
-    rgba(24, 56, 96, 0.0) 60%
+    rgba(29, 79, 64, 0.04) 0%,
+    rgba(29, 79, 64, 0.0) 60%
   ) !important;
   pointer-events: none !important;
   z-index: 1 !important;

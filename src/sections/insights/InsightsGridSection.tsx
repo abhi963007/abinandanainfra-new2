@@ -14,8 +14,8 @@ const BLOG_CATEGORIES: BlogCategory[] = [
   'All',
   'Market Trends',
   'Buyer Guide',
-  'Architecture & Specs',
-  'Delivered Landmarks',
+  'Locations',
+  'Landmarks',
 ];
 
 const ARTICLES_PER_PAGE = 3;
@@ -181,14 +181,17 @@ export function InsightsGridSection() {
 
               <div className="ins-reader__content">
                 <div className="ins-reader__body">
-                  {selectedArticle.body.map((para, i) => (
-                    <p key={i}>{para}</p>
-                  ))}
+                  {selectedArticle.body.map((para, i) => {
+                    if (para.startsWith('### ')) return <h4 key={i} className="ins-reader__h4">{para.slice(4)}</h4>;
+                    if (para.startsWith('## ')) return <h3 key={i} className="ins-reader__h3">{para.slice(3)}</h3>;
+                    if (para.startsWith('• ')) return <p key={i} className="ins-reader__li">{para.slice(2)}</p>;
+                    return <p key={i}>{para}</p>;
+                  })}
                 </div>
 
                 <div className="ins-reader__actions">
                   <Link href="/contact-us" className="ins-reader__btn-primary">
-                    <span>Schedule a Site Visit</span>
+                    <span>Enquire about a Site Visit</span>
                     <span className="ins-reader__btn-arrow" aria-hidden="true">
                       <ArrowRight size={14} strokeWidth={1.7} />
                     </span>
@@ -290,7 +293,7 @@ export function InsightsGridSection() {
                 type="search"
                 className="ins-search-input"
                 aria-label="Search blogs"
-                placeholder="Search blogs (Kokapet, RERA, Altius...)"
+                placeholder="Search blogs (Velimela, villas, Manikonda...)"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />

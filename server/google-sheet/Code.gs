@@ -1,6 +1,6 @@
-// Saanvi Infra: receives website leads, adds them to this Sheet and emails an alert.
+// Abinandana Infra: receives website leads, adds them to this Sheet and emails an alert.
 // Setup steps: see SETUP.md in this folder.
-const NOTIFY_EMAIL = 'saanviinfrasales@gmail.com';
+const NOTIFY_EMAIL = 'info@abinandanainfra.com';
 
 function doPost(e) {
   const lock = LockService.getScriptLock();

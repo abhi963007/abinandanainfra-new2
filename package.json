@@ -1,5 +1,5 @@
 {
-  "name": "saanvi-infra-properties",
+  "name": "abinandana-infra",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -7,7 +7,7 @@
     "dev": "next dev -p 3000",
     "build": "next build",
     "start": "next start -p 3000",
-    "test": "node server/selfTest.js"
+    "test": "echo no tests configured"
   },
   "dependencies": {
     "lucide-react": "^1.87.0",

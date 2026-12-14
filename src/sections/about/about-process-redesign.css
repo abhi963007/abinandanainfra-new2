@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
    ABOUT PROCESS — Luxury Edge-to-Edge Architectural Design
-   Matches Saanvi Infra Properties' brand aesthetic:
+   Matches Abinandana Infra's brand aesthetic:
    Warm cream backdrop, crisp white cards, deep forest green accents,
    high-contrast iconography, and balanced typography.
    ═══════════════════════════════════════════════════════════ */
@@ -38,8 +38,8 @@
   gap: 8px !important;
   padding: 6px 14px 6px 8px !important;
   border-radius: 999px !important;
-  background: rgba(24, 56, 96, 0.08) !important;
-  border: 1px solid rgba(24, 56, 96, 0.14) !important;
+  background: rgba(29, 79, 64, 0.08) !important;
+  border: 1px solid rgba(29, 79, 64, 0.14) !important;
   width: fit-content !important;
   margin: 0 auto !important;
 }
@@ -48,7 +48,7 @@
   width: 20px !important;
   height: 20px !important;
   border-radius: 50% !important;
-  background: #183860 !important;
+  background: #1d4f40 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -66,7 +66,7 @@
   font-weight: 600 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
-  color: #183860 !important;
+  color: #1d4f40 !important;
   margin: 0 !important;
 }
 
@@ -114,7 +114,7 @@
   font-size: 0.82rem !important;
   font-weight: 700 !important;
   color: #ffffff !important;
-  background: #183860 !important;
+  background: #1d4f40 !important;
   padding: 2px 8px !important;
   border-radius: 6px !important;
 }
@@ -122,14 +122,14 @@
 .abt-process__node-label {
   font-size: 0.84rem !important;
   font-weight: 500 !important;
-  color: #183860 !important;
+  color: #1d4f40 !important;
   letter-spacing: 0.02em !important;
 }
 
 .abt-process__progress-bar {
   flex: 1 !important;
   height: 2px !important;
-  background: rgba(24, 56, 96, 0.12) !important;
+  background: rgba(29, 79, 64, 0.12) !important;
   margin: 0 16px !important;
   position: relative !important;
 }
@@ -142,7 +142,7 @@
   width: 8px !important;
   height: 8px !important;
   border-radius: 50% !important;
-  background: rgba(24, 56, 96, 0.25) !important;
+  background: rgba(29, 79, 64, 0.25) !important;
 }
 
 /* ── Step Cards Grid ── */
@@ -161,7 +161,7 @@
   flex-direction: column !important;
   justify-content: space-between !important;
   min-height: 340px !important;
-  border: 1px solid rgba(24, 56, 96, 0.1) !important;
+  border: 1px solid rgba(29, 79, 64, 0.1) !important;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04) !important;
   transition:
     transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
@@ -174,9 +174,9 @@
 .abt-process__card:hover {
   transform: translateY(-6px) !important;
   box-shadow:
-    0 22px 48px rgba(24, 56, 96, 0.12),
+    0 22px 48px rgba(29, 79, 64, 0.12),
     0 6px 16px rgba(0, 0, 0, 0.04) !important;
-  border-color: rgba(24, 56, 96, 0.25) !important;
+  border-color: rgba(29, 79, 64, 0.25) !important;
 }
 
 /* Card Top: Step Badge + Solid High-Contrast Icon Ring */
@@ -199,9 +199,9 @@
   font-weight: 600 !important;
   letter-spacing: 0.06em !important;
   text-transform: uppercase !important;
-  color: #183860 !important;
-  background: rgba(24, 56, 96, 0.07) !important;
-  border: 1px solid rgba(24, 56, 96, 0.14) !important;
+  color: #1d4f40 !important;
+  background: rgba(29, 79, 64, 0.07) !important;
+  border: 1px solid rgba(29, 79, 64, 0.14) !important;
   padding: 6px 14px !important;
   border-radius: 999px !important;
   line-height: 1 !important;
@@ -211,7 +211,7 @@
   font-family: Rubik, sans-serif !important;
   font-size: 1.6rem !important;
   font-weight: 300 !important;
-  color: rgba(24, 56, 96, 0.18) !important;
+  color: rgba(29, 79, 64, 0.18) !important;
   letter-spacing: -0.04em !important;
 }
 
@@ -220,14 +220,14 @@
   width: 50px !important;
   height: 50px !important;
   border-radius: 50% !important;
-  background: #183860 !important;
-  border: 1px solid #183860 !important;
+  background: #1d4f40 !important;
+  border: 1px solid #1d4f40 !important;
   color: #ffffff !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   flex-shrink: 0 !important;
-  box-shadow: 0 6px 16px rgba(24, 56, 96, 0.22) !important;
+  box-shadow: 0 6px 16px rgba(29, 79, 64, 0.22) !important;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease !important;
 }
 
@@ -244,8 +244,8 @@
 
 .abt-process__card:hover .abt-process__icon-ring {
   transform: scale(1.08) !important;
-  background: #0f2238 !important;
-  box-shadow: 0 8px 22px rgba(24, 56, 96, 0.32) !important;
+  background: #0e2a22 !important;
+  box-shadow: 0 8px 22px rgba(29, 79, 64, 0.32) !important;
 }
 
 /* Card Body */
@@ -284,13 +284,13 @@
   margin-top: 6px !important;
   padding: 5px 12px !important;
   border-radius: 8px !important;
-  background: rgba(24, 56, 96, 0.05) !important;
-  border: 1px solid rgba(24, 56, 96, 0.08) !important;
+  background: rgba(29, 79, 64, 0.05) !important;
+  border: 1px solid rgba(29, 79, 64, 0.08) !important;
   width: fit-content !important;
   font-family: "Inter Tight", sans-serif !important;
   font-size: 0.78rem !important;
   font-weight: 600 !important;
-  color: #183860 !important;
+  color: #1d4f40 !important;
 }
 
 /* Card Footer: Interactive Link & Arrow Circle */
@@ -312,7 +312,7 @@
   font-family: "Inter Tight", sans-serif !important;
   font-size: 0.88rem !important;
   font-weight: 600 !important;
-  color: #183860 !important;
+  color: #1d4f40 !important;
   letter-spacing: 0.02em !important;
   transition: color 0.25s ease !important;
 }
@@ -322,7 +322,7 @@
   height: 38px !important;
   border-radius: 50% !important;
   background: #faf8f4 !important;
-  border: 1px solid rgba(24, 56, 96, 0.14) !important;
+  border: 1px solid rgba(29, 79, 64, 0.14) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -332,19 +332,19 @@
 .abt-process__arrow-circle svg {
   width: 14px !important;
   height: 14px !important;
-  stroke: #183860 !important;
+  stroke: #1d4f40 !important;
   stroke-width: 2 !important;
   fill: none !important;
   transition: transform 0.25s ease, stroke 0.25s ease !important;
 }
 
 .abt-process__card:hover .abt-process__card-link {
-  color: #183860 !important;
+  color: #1d4f40 !important;
 }
 
 .abt-process__card:hover .abt-process__arrow-circle {
-  background: #183860 !important;
-  border-color: #183860 !important;
+  background: #1d4f40 !important;
+  border-color: #1d4f40 !important;
   transform: translateX(4px) !important;
 }
 

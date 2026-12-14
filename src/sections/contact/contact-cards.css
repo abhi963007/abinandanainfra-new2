@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════
    CONTACT SECTION — Refined Luxury Architecture UI/UX
    Cohesive with site tokens: --gray (#faf8f4), --light (#ffffff),
-   --primary-color (#183860), --accent-color (#b88848), --dark-two (#1c1c1a)
+   --primary-color (#1d4f40), --accent-color (#b88848), --dark-two (#1c1c1a)
    ═══════════════════════════════════════════════════════════ */
 
 .contact-page-section {
@@ -43,7 +43,7 @@
   gap: 20px !important;
   padding: 20px !important;
   background-color: var(--light, #ffffff) !important;
-  border: 1px solid rgba(24, 56, 96, 0.1) !important;
+  border: 1px solid rgba(29, 79, 64, 0.1) !important;
   border-radius: 24px !important;
   box-shadow: 0 18px 48px rgba(28, 28, 26, 0.05) !important;
   box-sizing: border-box !important;
@@ -51,7 +51,7 @@
 
 /* ── Left Dark-Forest Architectural Concierge Panel ── */
 .contact-page-section .contact-aside {
-  background: linear-gradient(160deg, #183860 0%, #0f2238 100%) !important;
+  background: linear-gradient(160deg, #1d4f40 0%, #0e2a22 100%) !important;
   color: #ffffff !important;
   border-radius: 18px !important;
   padding: clamp(28px, 3.2vw, 40px) !important;
@@ -226,7 +226,7 @@
   padding: 12px 16px !important;
   margin: 0 !important;
   border-radius: 12px !important;
-  border: 1px solid rgba(24, 56, 96, 0.16) !important;
+  border: 1px solid rgba(29, 79, 64, 0.16) !important;
   background-color: #faf8f4 !important;
   font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif) !important;
   font-size: 15px !important;
@@ -244,9 +244,9 @@
 }
 
 .contact-page-section .contact-input:focus {
-  border-color: var(--primary-color, #183860) !important;
+  border-color: var(--primary-color, #1d4f40) !important;
   background-color: #ffffff !important;
-  box-shadow: 0 0 0 4px rgba(24, 56, 96, 0.08) !important;
+  box-shadow: 0 0 0 4px rgba(29, 79, 64, 0.08) !important;
 }
 
 .contact-page-section .contact-input.is-error {
@@ -288,7 +288,7 @@
 
 .contact-page-section .contact-select-chevron {
   flex-shrink: 0 !important;
-  color: var(--primary-color, #183860) !important;
+  color: var(--primary-color, #1d4f40) !important;
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease !important;
 }
 
@@ -307,7 +307,7 @@
   padding: 6px !important;
   list-style: none !important;
   background-color: #ffffff !important;
-  border: 1px solid rgba(24, 56, 96, 0.16) !important;
+  border: 1px solid rgba(29, 79, 64, 0.16) !important;
   border-radius: 14px !important;
   box-shadow:
     0 18px 40px rgba(15, 23, 42, 0.14),
@@ -335,7 +335,7 @@
   font-size: 14px !important;
   font-weight: 500 !important;
   line-height: 1.4 !important;
-  color: #0f2238 !important;
+  color: #0e2a22 !important;
   cursor: pointer !important;
   transition: background-color 0.16s ease, color 0.16s ease !important;
 }
@@ -396,7 +396,7 @@
   height: 18px !important;
   margin: 0 !important;
   border-radius: 5px !important;
-  accent-color: var(--primary-color, #183860) !important;
+  accent-color: var(--primary-color, #1d4f40) !important;
   cursor: pointer !important;
   flex-shrink: 0 !important;
 }
@@ -418,13 +418,13 @@
   padding: 0 28px !important;
   border: none !important;
   border-radius: 999px !important;
-  background-color: var(--primary-color, #183860) !important;
+  background-color: var(--primary-color, #1d4f40) !important;
   color: var(--light, #ffffff) !important;
   font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif) !important;
   font-size: 15px !important;
   font-weight: 500 !important;
   cursor: pointer !important;
-  box-shadow: 0 8px 20px rgba(24, 56, 96, 0.2) !important;
+  box-shadow: 0 8px 20px rgba(29, 79, 64, 0.2) !important;
   transition:
     background-color 180ms ease,
     transform 180ms ease,
@@ -432,9 +432,9 @@
 }
 
 .contact-page-section .contact-submit-btn:hover:not(:disabled) {
-  background-color: #0f2238 !important;
+  background-color: #0e2a22 !important;
   transform: translateY(-1px) !important;
-  box-shadow: 0 12px 24px rgba(24, 56, 96, 0.26) !important;
+  box-shadow: 0 12px 24px rgba(29, 79, 64, 0.26) !important;
 }
 
 .contact-page-section .contact-submit-btn:disabled {
@@ -463,7 +463,7 @@
 .contact-page-section .contact-map-card {
   margin-top: 32px !important;
   background-color: var(--light, #ffffff) !important;
-  border: 1px solid rgba(24, 56, 96, 0.1) !important;
+  border: 1px solid rgba(29, 79, 64, 0.1) !important;
   border-radius: 24px !important;
   box-shadow: 0 12px 36px rgba(28, 28, 26, 0.04) !important;
   overflow: hidden !important;
@@ -476,7 +476,7 @@
   justify-content: space-between !important;
   gap: 16px 24px !important;
   padding: 24px 32px !important;
-  border-bottom: 1px solid rgba(24, 56, 96, 0.09) !important;
+  border-bottom: 1px solid rgba(29, 79, 64, 0.09) !important;
 }
 
 .contact-page-section .contact-map-eyebrow {
@@ -515,8 +515,8 @@
   padding: 11px 20px !important;
   border-radius: 999px !important;
   background-color: #faf8f4 !important;
-  border: 1px solid rgba(24, 56, 96, 0.16) !important;
-  color: var(--primary-color, #183860) !important;
+  border: 1px solid rgba(29, 79, 64, 0.16) !important;
+  color: var(--primary-color, #1d4f40) !important;
   font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif) !important;
   font-size: 14px !important;
   font-weight: 600 !important;
@@ -527,7 +527,7 @@
 }
 
 .contact-page-section .contact-map-cta:hover {
-  background-color: var(--primary-color, #183860) !important;
+  background-color: var(--primary-color, #1d4f40) !important;
   color: #ffffff !important;
 }
 
@@ -560,7 +560,7 @@
   flex-direction: column !important;
   padding: 32px !important;
   background-color: var(--light, #ffffff) !important;
-  border: 1px solid rgba(24, 56, 96, 0.1) !important;
+  border: 1px solid rgba(29, 79, 64, 0.1) !important;
   border-radius: 22px !important;
   box-shadow: 0 8px 28px rgba(28, 28, 26, 0.04) !important;
   transition:
@@ -572,14 +572,14 @@
 .contact-page-section .contact-directory-card:hover {
   transform: translateY(-3px) !important;
   box-shadow: 0 16px 36px rgba(28, 28, 26, 0.08) !important;
-  border-color: rgba(24, 56, 96, 0.24) !important;
+  border-color: rgba(29, 79, 64, 0.24) !important;
 }
 
 .contact-page-section .contact-directory-icon {
   width: 46px !important;
   height: 46px !important;
   border-radius: 12px !important;
-  background-color: var(--primary-color, #183860) !important;
+  background-color: var(--primary-color, #1d4f40) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -620,7 +620,7 @@
 }
 
 .contact-page-section .contact-directory-primary:hover {
-  color: var(--primary-color, #183860) !important;
+  color: var(--primary-color, #1d4f40) !important;
 }
 
 .contact-page-section .contact-directory-secondary {
@@ -633,7 +633,7 @@
 }
 
 .contact-page-section .contact-directory-secondary:hover {
-  color: var(--primary-color, #183860) !important;
+  color: var(--primary-color, #1d4f40) !important;
 }
 
 .contact-page-section .contact-directory-office-title {
@@ -661,14 +661,14 @@
   font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif) !important;
   font-size: 14.5px !important;
   font-weight: 600 !important;
-  color: var(--primary-color, #183860) !important;
+  color: var(--primary-color, #1d4f40) !important;
   text-decoration: none !important;
   transition: gap 180ms ease, color 180ms ease !important;
 }
 
 .contact-page-section .contact-directory-action:hover {
   gap: 10px !important;
-  color: #0f2238 !important;
+  color: #0e2a22 !important;
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -688,7 +688,7 @@
   gap: 12px !important;
   padding: 28px 32px !important;
   background-color: var(--light, #ffffff) !important;
-  border: 1px solid rgba(24, 56, 96, 0.1) !important;
+  border: 1px solid rgba(29, 79, 64, 0.1) !important;
   border-radius: 22px !important;
   box-shadow: 0 8px 28px rgba(28, 28, 26, 0.04) !important;
 }
@@ -1032,7 +1032,7 @@
   /* The form becomes its own clean white card */
   .contact-page-section .contact-form-panel {
     background: #ffffff !important;
-    border: 1px solid rgba(24, 56, 96, 0.1) !important;
+    border: 1px solid rgba(29, 79, 64, 0.1) !important;
     border-radius: 18px !important;
     box-shadow: 0 10px 28px rgba(28, 28, 26, 0.05) !important;
     padding: 20px 16px 18px !important;

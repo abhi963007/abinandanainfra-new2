@@ -3,7 +3,6 @@
 import { FaqSection } from '../components/FaqSection';
 import { Footer } from '../components/Footer';
 import { Navbar } from '../components/Navbar';
-import { PartnerLogosSection } from '../components/PartnerLogosSection';
 import { useWebflowPage } from '../hooks/useWebflowPage';
 import { HomeCoreValuesSection } from '../sections/home/HomeCoreValuesSection';
 import { HomeHeroAndCategoriesSection } from '../sections/home/HomeHeroAndCategoriesSection';
@@ -20,7 +19,7 @@ export function HomePage() {
   return (
     <>
       <Navbar />
-      {/* 1. Hero Section: Saanvi Altius (cloud-reveal video opening) */}
+      {/* 1. Hero Section: scroll-scrubbed Abinandana hero video */}
       <HomeHeroAndCategoriesSection />
       {/* 2. Why Choose Us Section */}
       <HomeWhyChooseSection />
@@ -28,11 +27,9 @@ export function HomePage() {
       <HomePropertiesSection />
       {/* 4. Statistics Section */}
       <HomeTrackRecordSection />
-      {/* 5. Core Values (4-Portion Motion Graphic) & Kokapet Highlight */}
+      {/* 5. Core Values (4-Portion Motion Graphic) & Vision / Mission / Goal */}
       <HomeCoreValuesSection />
       <HomeLocationAdvantageSection />
-      {/* 6. Associated Brands Section */}
-      <PartnerLogosSection pZero={false} />
       {/* 7. Blogs Section (directly before FAQs) */}
       <HomeInsightsAndFooterSection showFooter={false} />
       {/* 8. FAQs Section (final section above Footer) */}

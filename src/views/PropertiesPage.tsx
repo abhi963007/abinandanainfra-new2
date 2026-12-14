@@ -5,7 +5,7 @@ import { useParams, usePathname } from 'next/navigation';
 import { Footer } from '../components/Footer';
 import { Navbar } from '../components/Navbar';
 import { PageBannerSection } from '../components/PageBannerSection';
-import { findPropertyBySlug } from '../data/saanviProjects';
+import { findPropertyBySlug } from '../data/projects';
 import { useWebflowPage } from '../hooks/useWebflowPage';
 import { PropertiesListingSection } from '../sections/properties/PropertiesListingSection';
 import { PAGE_META } from '../types/site';
@@ -13,18 +13,11 @@ import { PAGE_META } from '../types/site';
 const CATEGORY_BANNER_META: Record<string, { title: string; subtitle: string }> = {
   ongoing: {
     title: 'Ongoing Projects',
-    subtitle:
-      'Active 3 BHK gated & boutique communities led by flagship Saanvi Altius across Kokapet, Narsingi & Manchirevula.',
-  },
-  upcoming: {
-    title: 'Upcoming Projects',
-    subtitle:
-      'Next-generation residential enclaves launching across Bandlaguda Jagir, Manchirevula & West Hyderabad.',
+    subtitle: 'Vrinda Villas, Skylark-1 Apartments and Emerald Mall at Velimela, Kollur and Manikonda.',
   },
   completed: {
     title: 'Completed Projects',
-    subtitle:
-      '20+ delivered and occupied residential projects crafted by Saanvi Infra Properties since 2012.',
+    subtitle: '20 delivered communities crafted by Abinandana Infra across Hyderabad.',
   },
 };
 
@@ -60,7 +53,7 @@ export function PropertiesPage() {
   const bannerEyebrow = selectedProperty
     ? [selectedProperty.location, selectedProperty.rooms].filter(Boolean).join(' · ')
     : categoryMeta
-      ? 'Saanvi Portfolio'
+      ? 'Abinandana Portfolio'
       : undefined;
 
   const bannerSubtitle = selectedProperty
@@ -70,13 +63,13 @@ export function PropertiesPage() {
   const bannerImage = selectedProperty
     ? selectedProperty.slides[0]?.src
     : categoryMeta
-      ? '/images/saanvi/pages/projects-page-bg.webp'
+      ? '/images/heroes/projects-hero.webp'
       : undefined;
 
   const docTitle = selectedProperty
-    ? `${selectedProperty.name} - Saanvi Infra Properties`
+    ? `${selectedProperty.name} - Abinandana Infra`
     : routeCategoryMeta
-      ? `${routeCategoryMeta.title} - Saanvi Infra Properties`
+      ? `${routeCategoryMeta.title} - Abinandana Infra`
       : PAGE_META.properties.title;
 
   useWebflowPage(PAGE_META.properties.wfPage, docTitle);

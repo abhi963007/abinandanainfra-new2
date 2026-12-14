@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
    FOUNDER & LEADERSHIP SPOTLIGHT SECTION
-   Tokens: --gray (#faf8f4), --light (#ffffff), --navy (#0f2744), --gold (#b88848)
+   Tokens: --gray (#faf8f4), --light (#ffffff), --navy (#123a2e), --gold (#b88848)
    ═══════════════════════════════════════════════════════════ */
 
 .abt-founder {
@@ -22,9 +22,9 @@
   align-items: stretch;
   padding: clamp(24px, 3vw, 40px);
   background: #ffffff;
-  border: 1px solid rgba(15, 39, 68, 0.1);
+  border: 1px solid rgba(18, 58, 46, 0.1);
   border-radius: 24px;
-  box-shadow: 0 18px 46px rgba(15, 39, 68, 0.06);
+  box-shadow: 0 18px 46px rgba(18, 58, 46, 0.06);
 }
 
 /* ── Left: Photo + Brand Badge ── */
@@ -44,7 +44,7 @@
   border-radius: 20px;
   overflow: hidden;
   background: #ede6dc;
-  border: 1px solid rgba(15, 39, 68, 0.12);
+  border: 1px solid rgba(18, 58, 46, 0.12);
 }
 
 .abt-founder__photo {
@@ -75,7 +75,7 @@
   justify-content: center;
   padding: 5px 14px;
   border-radius: 999px;
-  background: #0f2744;
+  background: #123a2e;
   color: #ffffff;
   font-family: "Lato", "Inter Tight", sans-serif;
   font-size: 11px;
@@ -108,7 +108,7 @@
   font-weight: var(--heading-weight) !important;
   letter-spacing: var(--heading-tracking) !important;
   line-height: 1.1 !important;
-  color: #0f2744 !important;
+  color: #123a2e !important;
   margin: 4px 0 0 !important;
   text-transform: var(--heading-transform);
   -webkit-text-stroke: var(--heading-stroke) currentColor;
@@ -144,7 +144,7 @@
   gap: 10px;
   margin-top: 4px;
   padding-top: 14px;
-  border-top: 1px solid rgba(15, 39, 68, 0.1);
+  border-top: 1px solid rgba(18, 58, 46, 0.1);
 }
 
 .abt-founder__expertise-header {
@@ -167,7 +167,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #0f2744;
+  color: #123a2e;
   margin: 0;
 }
 
@@ -190,9 +190,9 @@
   border-radius: 14px;
   border-left: 3px solid #b88848;
   background: #faf8f4;
-  border-top: 1px solid rgba(15, 39, 68, 0.1);
-  border-right: 1px solid rgba(15, 39, 68, 0.1);
-  border-bottom: 1px solid rgba(15, 39, 68, 0.1);
+  border-top: 1px solid rgba(18, 58, 46, 0.1);
+  border-right: 1px solid rgba(18, 58, 46, 0.1);
+  border-bottom: 1px solid rgba(18, 58, 46, 0.1);
   color: #1c1c1a;
   transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
 }
@@ -208,7 +208,7 @@
   font-size: 22px;
   font-weight: 600;
   line-height: 1.1;
-  color: #0f2744;
+  color: #123a2e;
 }
 
 .abt-founder__expertise-text {
@@ -242,23 +242,23 @@
 }
 
 .abt-founder__btn-primary {
-  background: #0f2744;
+  background: #123a2e;
   color: #ffffff;
 }
 
 .abt-founder__btn-primary:hover {
-  background: #183860;
+  background: #1d4f40;
   transform: translateY(-1px);
 }
 
 .abt-founder__btn-secondary {
   background: #faf8f4;
-  color: #0f2744;
-  border: 1px solid rgba(15, 39, 68, 0.2);
+  color: #123a2e;
+  border: 1px solid rgba(18, 58, 46, 0.2);
 }
 
 .abt-founder__btn-secondary:hover {
-  background: rgba(15, 39, 68, 0.08);
+  background: rgba(18, 58, 46, 0.08);
 }
 
 @media screen and (max-width: 1120px) {

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import './home-why-choose.css';
 
-const IMG = '/images/saanvi/projects/saanvi-altius';
+const IMG = '/images/projects';
 
 const PILLARS: {
   num: string;
@@ -20,38 +20,38 @@ const PILLARS: {
   {
     num: '01',
     title: 'Strategic Location',
-    text: 'Thoughtfully chosen addresses in Kokapet, Narsingi, Manchirevula & Alkapur Township with swift links to the Financial District & ORR.',
-    image: `${IMG}/landscape-aerial-view.webp`,
-    alt: 'Aerial view of a Saanvi community with landscaped gardens and play area',
+    text: 'Our communities at Velimela–Kollur and Manikonda have direct access to the Outer Ring Road, and are 10 to 25 minutes from the Financial District, Gachibowli and HITEC City.',
+    image: `${IMG}/vrinda-site.webp`,
+    alt: 'Aerial view of Vrinda Villas under construction near Kollur',
     cta: 'View Projects',
     href: '/properties',
   },
   {
     num: '02',
-    title: 'Experience & Affordability',
-    text: 'Over 14 years since 2012 delivering luxury 3 BHK residences at transparent, competitive pricing with lasting asset value.',
-    image: `${IMG}/front-view-night-wide.webp`,
-    alt: 'Saanvi Altius towers glowing at dusk',
+    title: 'Experience Since 2005',
+    text: 'More than 40 projects delivered across Hyderabad since 2005, built on trust, integrity and long-term relationships with our buyers.',
+    image: `${IMG}/developments.webp`,
+    alt: 'Residential towers delivered by Abinandana Infra at sunset',
     cta: 'Our Story',
-    href: '/about',
+    href: '/about-us',
   },
   {
     num: '03',
-    title: 'Modern Living',
-    text: '100% Vaastu-compliant layouts designed for maximum natural light, cross-ventilation, privacy, and contemporary family life.',
-    image: `${IMG}/balcony-view.webp`,
-    alt: 'Sunlit balconies with timber screens at Saanvi Altius',
+    title: 'Gated Community Living',
+    text: 'Villas and apartments with clubhouses, pools, parks and wellness spaces, planned so that families get comfort, security and a real sense of community.',
+    image: `${IMG}/vrinda-villas.webp`,
+    alt: 'Vrinda Villas luxury villa elevation',
     cta: 'Explore Homes',
     href: '/properties',
   },
   {
     num: '04',
-    title: 'Uncompromising Quality',
-    text: 'HMDA & TG-RERA compliant engineering using RCC frames, Karimnagar red brick, TMT steel, and trusted architectural finishes.',
-    image: `${IMG}/elevation-view_1.webp`,
-    alt: 'Elevation of Saanvi Altius against a clear sky',
-    cta: 'See Gallery',
-    href: '/gallery',
+    title: 'Value You Can Trust',
+    text: 'We believe everyone deserves a better life, so our projects are built to give exceptional living experiences, security and lasting value, delivered on time.',
+    image: `${IMG}/skylark-hero.webp`,
+    alt: 'Skylark-1 residential towers at Velimela',
+    cta: 'Talk to Us',
+    href: '/contact-us',
   },
 ];
 
@@ -99,7 +99,7 @@ export function HomeWhyChooseSection() {
   return (
     <section className="home-why-section" aria-labelledby="home-why-heading">
       <h2 id="home-why-heading" className="home-why-sr">
-        Why Choose Saanvi Infra Properties
+        Why Choose Abinandana Infra
       </h2>
       <div ref={stackRef} className="home-why-stack">
         <div className="home-why-sticky">

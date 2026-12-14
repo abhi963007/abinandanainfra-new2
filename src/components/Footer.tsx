@@ -3,8 +3,8 @@
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FOOTER_CATEGORY_LINKS, FOOTER_LINKS, SAANVI_CONTACT, isRouteActive } from '../types/site';
-import { SaanviLogo } from './SaanviLogo';
+import { FOOTER_CATEGORY_LINKS, FOOTER_LINKS, SITE_CONTACT, isRouteActive } from '../types/site';
+import { BrandLogo } from './BrandLogo';
 import './footer-custom.css';
 
 interface FooterProps {
@@ -60,13 +60,13 @@ export function Footer({ variant = 'base', wfPageId }: FooterProps) {
               <Link
                 href="/"
                 aria-current={isHome ? 'page' : undefined}
-                aria-label="Saanvi Infra Properties Home"
+                aria-label="Abinandana Infra Home"
                 className={`footer-brand-link w-inline-block${isHome ? ' w--current' : ''}`}
               >
-                <SaanviLogo variant="dark" compact height={52} />
+                <BrandLogo variant="dark" compact height={52} />
               </Link>
               <p className="footer-tagline">
-                Trust, It&apos;s What We Build — Boutique &amp; Gated 3 BHK Communities across Kokapet, Narsingi &amp; Manchirevula.
+                Sunshine your dreams — villas, apartments and commercial spaces by Hyderabad&apos;s trusted builders since 2005.
               </p>
               <p className="footer-title-two">Property Alerts</p>
               <div className="newsletter-form-block w-form">
@@ -107,13 +107,13 @@ export function Footer({ variant = 'base', wfPageId }: FooterProps) {
                   className="form-success w-form-done"
                   style={{ display: status === 'success' ? 'block' : undefined }}
                 >
-                  <div>Thanks! You&apos;re subscribed to Saanvi Infra Properties updates.</div>
+                  <div>Thanks! You&apos;re subscribed to Abinandana Infra updates.</div>
                 </div>
                 <div
                   className="form-error w-form-fail"
                   style={{ display: status === 'error' ? 'block' : undefined }}
                 >
-                  <div>We could not subscribe you right now. Please email saanviinfrasales@gmail.com.</div>
+                  <div>We could not subscribe you right now. Please email info@abinandanainfra.com.</div>
                 </div>
               </div>
             </div>
@@ -157,24 +157,23 @@ export function Footer({ variant = 'base', wfPageId }: FooterProps) {
               <div className="footer-col-group">
                 <p className="footer-title footer-col-label">Get in touch</p>
                 <div className="footer-col-items footer-col-items--contact">
-                  <a href={SAANVI_CONTACT.phonePrimaryHref} className="footer-link">
-                    {SAANVI_CONTACT.phonePrimary}
+                  <a href={SITE_CONTACT.phonePrimaryHref} className="footer-link">
+                    {SITE_CONTACT.phonePrimary}
                   </a>
-                  <a href={`mailto:${SAANVI_CONTACT.salesEmail}`} className="footer-link">
-                    {SAANVI_CONTACT.salesEmail}
+                  <a href={`mailto:${SITE_CONTACT.salesEmail}`} className="footer-link">
+                    {SITE_CONTACT.salesEmail}
                   </a>
-                  <p className="footer-contact-note">
-                    Beside Allu Studios, Kokapet
-                    <br />
-                    {SAANVI_CONTACT.hours}
-                  </p>
+                  <a href={SITE_CONTACT.phoneSecondaryHref} className="footer-link">
+                    {SITE_CONTACT.phoneSecondary}
+                  </a>
+                  <p className="footer-contact-note">{SITE_CONTACT.hqAddress}</p>
                 </div>
               </div>
               <div className="footer-col-group">
                 <p className="footer-title footer-col-label">Follow us</p>
                 <div className="footer-col-items footer-col-items--social">
                   <a
-                    href={SAANVI_CONTACT.social.facebook}
+                    href={SITE_CONTACT.social.facebook}
                     target="_blank"
                     rel="noreferrer"
                     className="social-box-two w-inline-block"
@@ -188,7 +187,7 @@ export function Footer({ variant = 'base', wfPageId }: FooterProps) {
                     <p className="social-two-text">Facebook</p>
                   </a>
                   <a
-                    href={SAANVI_CONTACT.social.instagram}
+                    href={SITE_CONTACT.social.instagram}
                     target="_blank"
                     rel="noreferrer"
                     className="social-box-two w-inline-block"
@@ -202,7 +201,7 @@ export function Footer({ variant = 'base', wfPageId }: FooterProps) {
                     <p className="social-two-text">Instagram</p>
                   </a>
                   <a
-                    href={SAANVI_CONTACT.social.youtube}
+                    href={SITE_CONTACT.social.youtube}
                     target="_blank"
                     rel="noreferrer"
                     className="social-box-two w-inline-block"
@@ -222,6 +221,27 @@ export function Footer({ variant = 'base', wfPageId }: FooterProps) {
                     </svg>
                     <p className="social-two-text">YouTube</p>
                   </a>
+                  <a
+                    href={SITE_CONTACT.social.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="social-box-two w-inline-block"
+                  >
+                    <svg
+                      className="social-two-icon social-two-icon--svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="3" />
+                      <path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" />
+                    </svg>
+                    <p className="social-two-text">LinkedIn</p>
+                  </a>
                 </div>
               </div>
             </div>
@@ -239,21 +259,10 @@ export function Footer({ variant = 'base', wfPageId }: FooterProps) {
                 aria-current={isHome ? 'page' : undefined}
                 className={`copyright-link${isHome ? ' w--current' : ''}`}
               >
-                Saanvi Infra Properties
+                Abinandana Infra
               </Link>
               . All Rights Reserved.
             </p>
-            <nav className="footer-legal-links" aria-label="Legal">
-              <Link href="/disclaimer" className="footer-legal-link">
-                Disclaimer
-              </Link>
-              <span className="footer-legal-sep" aria-hidden="true">
-                ·
-              </span>
-              <Link href="/privacy-policy" className="footer-legal-link">
-                Privacy Policy
-              </Link>
-            </nav>
           </div>
         </div>
       </div>

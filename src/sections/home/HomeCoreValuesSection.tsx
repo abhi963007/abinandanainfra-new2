@@ -3,48 +3,38 @@
 import { useEffect, useRef } from 'react';
 import './home-core-values.css';
 
-const IMG = '/images/saanvi/core-values';
+const IMG = '/images/about';
 
 const CORE_VALUES = [
   {
     num: '01',
-    lines: ['Safety & Quality'],
-    label: 'Safety & Quality',
-    desc: 'Uncompromising RCC structural engineering, certified materials, and strict site safety benchmarks across every slab.',
-    big: `${IMG}/safety-big.webp`,
-    bigAlt: 'Saanvi Aurelia apartments in warm afternoon light',
-    small: `${IMG}/safety-small.webp`,
-    smallAlt: 'Saanvi Altius tower elevation against a clear sky',
+    lines: ['Our Vision'],
+    label: 'Our Vision',
+    desc: 'To help build a new India by striving to transform lives, landscapes and living habitats of people.',
+    big: `${IMG}/about-vision.webp`,
+    bigAlt: 'Abinandana Infra building at sunset',
+    small: `${IMG}/hyderabad-skyline.webp`,
+    smallAlt: 'Hyderabad skyline',
   },
   {
     num: '02',
-    lines: ['Integrity & Honesty'],
-    label: 'Integrity & Honesty',
-    desc: 'Transparent TG-RERA disclosures, zero hidden costs, and clear legal titles that homeowners and partners can trust.',
-    big: `${IMG}/integrity-big.webp`,
-    bigAlt: 'Welcoming entrance lobby approach at Saanvi Altius',
-    small: `${IMG}/integrity-small.webp`,
-    smallAlt: 'Aerial view of Saanvi Aurelia and its access road',
+    lines: ['Our Mission'],
+    label: 'Our Mission',
+    desc: 'To deliver world-class gated communities by embracing new technologies and applying new work concepts, build long-term relationships and become a brand synonymous with trust, integrity and growth.',
+    big: `${IMG}/mission.webp`,
+    bigAlt: 'Abinandana Infra gated community boulevard',
+    small: `${IMG}/vrinda-site-fields.webp`,
+    smallAlt: 'Vrinda Villas taking shape among green fields',
   },
   {
     num: '03',
-    lines: ['Teamwork'],
-    label: 'Teamwork',
-    desc: 'Architects, structural engineers, and site teams collaborating seamlessly to deliver every milestone on schedule.',
-    big: `${IMG}/teamwork-big.webp`,
-    bigAlt: 'Families and children enjoying the play area at Saanvi Altius',
-    small: `${IMG}/teamwork-small.webp`,
-    smallAlt: 'Landscaped community play space with residents',
-  },
-  {
-    num: '04',
-    lines: ['Respect'],
-    label: 'Respect',
-    desc: 'Respecting our buyers’ hard-earned investments, neighbourhood ecosystems, and long-term resident relationships.',
-    big: `${IMG}/respect-big.webp`,
-    bigAlt: 'Residents walking along the lawn at Saanvi Altius',
-    small: `${IMG}/respect-small.webp`,
-    smallAlt: 'Saanvi Aurelia glowing at dusk',
+    lines: ['Our Goal'],
+    label: 'Our Goal',
+    desc: 'The purpose of our existence is to express and demonstrate our sincere and wholehearted commitment towards our society and the nation, to deliver happiness.',
+    big: `${IMG}/happy-customers.webp`,
+    bigAlt: 'Happy Abinandana Infra home owners',
+    small: `${IMG}/handover-keys.webp`,
+    smallAlt: 'Keys being handed over to a new home owner',
   },
 ];
 
@@ -143,8 +133,8 @@ export function HomeCoreValuesSection() {
           <div className="cv-card">
             <img
               className="cv-card-img"
-              src={`${IMG}/hero.webp`}
-              alt="Saanvi Altius entrance glowing at night"
+              src={`${IMG}/about-hero.webp`}
+              alt="Abinandana Infra building at sunrise"
               loading="lazy"
               decoding="async"
             />
@@ -157,23 +147,23 @@ export function HomeCoreValuesSection() {
                   className="cv-eyebrow-icon"
                   loading="lazy"
                 />
-                <span>Our Core Values</span>
+                <span>Who We Are</span>
               </div>
               <h2 id="home-core-values-heading" className="cv-title">
                 <span className="cv-line-mask">
                   <span className="cv-line" style={{ transitionDelay: '0.05s' }}>
-                    Trust, It&apos;s
+                    Sunshine
                   </span>
                 </span>
                 <span className="cv-line-mask">
                   <span className="cv-line" style={{ transitionDelay: '0.2s' }}>
-                    What We Build
+                    Your Dreams
                   </span>
                 </span>
               </h2>
               <p className="cv-lead">
-                Four foundational principles guiding every Saanvi residence from architectural
-                sketch to family handover.
+                Our vision, mission and goal guide every Abinandana home, from the first sketch to
+                the day we hand over the keys.
               </p>
             </div>
           </div>

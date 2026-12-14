@@ -1,22 +1,19 @@
 import type { MetadataRoute } from 'next';
 import { INSIGHT_ARTICLES } from '@/data/insights';
-import { PROPERTIES_DATA } from '@/data/saanviProjects';
+import { PROPERTIES_DATA } from '@/data/projects';
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL || 'https://saanviproperties.com';
+const BASE = process.env.NEXT_PUBLIC_SITE_URL || 'https://abinandanainfra.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     '/',
     '/about-us',
     '/properties',
-    '/gallery',
+    '/careers',
     '/blogs',
     '/contact-us',
-    '/channel-partner',
-    '/disclaimer',
-    '/privacy-policy',
+    '/nri',
     '/category/ongoing',
-    '/category/upcoming',
     '/category/completed',
     ...PROPERTIES_DATA.map((p) => `/property/${p.slug}`),
     ...INSIGHT_ARTICLES.map((a) => `/blogs/${a.slug}`),

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { findPropertyBySlug } from '@/data/saanviProjects';
+import { findPropertyBySlug } from '@/data/projects';
 import { PropertiesPage } from '@/views/PropertiesPage';
 
 type Props = { params: Promise<{ slug: string }> };

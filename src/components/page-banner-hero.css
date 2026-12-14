@@ -6,7 +6,7 @@
   min-height: 100svh;
   padding: 0;
   box-sizing: border-box;
-  background-color: #0f2744;
+  background-color: #123a2e;
   display: flex;
   flex-direction: column;
 }
@@ -19,7 +19,7 @@
   min-height: 100svh;
   overflow: hidden;
   border-radius: 0;
-  background: #0f2744;
+  background: #123a2e;
   display: flex;
   align-items: flex-end;
 }
@@ -91,7 +91,7 @@
   margin: 0 0 18px;
   padding: 6px 16px;
   border-radius: 999px;
-  background: rgba(15, 39, 68, 0.55);
+  background: rgba(18, 58, 46, 0.55);
   border: 1px solid rgba(184, 136, 72, 0.45);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);

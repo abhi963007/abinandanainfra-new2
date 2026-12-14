@@ -18,7 +18,7 @@ import {
   PROPERTIES_DATA,
   findPropertyBySlug,
   type PropertyItem,
-} from '../../data/saanviProjects';
+} from '../../data/projects';
 import '../home/home-properties.css';
 import './property-detail-panel.css';
 
@@ -27,8 +27,6 @@ export { PROPERTIES_DATA, type PropertyItem };
 const LEGACY_CATEGORY_MAP: Record<string, string> = {
   'villas-ongoing': 'ongoing',
   apartments: 'ongoing',
-  'villas-upcoming': 'upcoming',
-  'plots-coming-soon': 'upcoming',
   'villas-completed': 'completed',
 };
 
@@ -533,10 +531,12 @@ export function PropertiesListingSection({
                       <span className="prop-detail__spec-val">{selectedProperty.sqft}</span>
                     </div>
                   )}
-                  <div>
-                    <span className="prop-detail__spec-label">Project Scale</span>
-                    <span className="prop-detail__spec-val">{selectedProperty.scale}</span>
-                  </div>
+                  {selectedProperty.scale && (
+                    <div>
+                      <span className="prop-detail__spec-label">Project Scale</span>
+                      <span className="prop-detail__spec-val">{selectedProperty.scale}</span>
+                    </div>
+                  )}
                   <div>
                     <span className="prop-detail__spec-label">Approvals / Handover</span>
                     <span className="prop-detail__spec-val">
@@ -570,6 +570,32 @@ export function PropertiesListingSection({
                 </div>
               </div>
             </div>
+
+            {(selectedProperty.amenities || (selectedProperty.locationPoints && selectedProperty.locationPoints.length > 0)) && (
+              <div className="prop-detail__extra">
+                {selectedProperty.amenities && (
+                  <section className="prop-detail__extra-card">
+                    <h3>Project Amenities</h3>
+                    <ul className="prop-detail__amenity-list">
+                      {selectedProperty.amenities.split(',').map((a) => (
+                        <li key={a.trim()}>{a.trim()}</li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                {selectedProperty.locationPoints && selectedProperty.locationPoints.length > 0 && (
+                  <section className="prop-detail__extra-card">
+                    <h3>Location Advantage</h3>
+                    {selectedProperty.areaIntro && <p className="prop-detail__extra-intro">{selectedProperty.areaIntro}</p>}
+                    <ul className="prop-detail__point-list">
+                      {selectedProperty.locationPoints.map((pt) => (
+                        <li key={pt}>{pt}</li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+              </div>
+            )}
 
             {selectedProperty.floorPlans && selectedProperty.floorPlans.length > 0 && (
               <div className="prop-detail__plans">
@@ -621,7 +647,7 @@ export function PropertiesListingSection({
             <div className="prop-carousel__header">
               <div>
                 <p className="prop-detail__loc">Continue Exploring</p>
-                <h3 className="prop-carousel__title">Other Saanvi Communities</h3>
+                <h3 className="prop-carousel__title">Other Abinandana Communities</h3>
               </div>
               <div className="prop-carousel__arrows">
                 <button
@@ -852,7 +878,7 @@ export function PropertiesListingSection({
               <div className="prop-search-empty" role="status" aria-live="polite">
                 <p className="prop-search-empty__title">No projects found</p>
                 <p className="prop-search-empty__text">
-                  Try a project name or a location such as Kokapet, Narsingi or Manchirevula.
+                  Try a project name or a location such as Velimela, Kollur or Manikonda.
                 </p>
                 <button type="button" className="prop-search-empty__btn" onClick={() => setQuery('')}>
                   Clear search
@@ -862,14 +888,14 @@ export function PropertiesListingSection({
               (() => {
                 const comingSoon = {
                   status: 'Upcoming · Coming Soon',
-                  eyebrow: 'Saanvi Infra Properties',
+                  eyebrow: 'Abinandana Infra',
                   title: 'New Community Launching Soon',
                   description:
                     'Architectural master plans for this community are currently underway. Connect with our advisory team for pre-launch details or explore our active gated enclaves.',
-                  image: '/images/saanvi/pages/get-a-quote.jpg',
+                  image: '/images/heroes/projects-hero.webp',
                   specs: [
-                    { label: 'Location', value: 'Kokapet · Narsingi · Manchirevula' },
-                    { label: 'Standards', value: 'HMDA & TG-RERA Compliant' },
+                    { label: 'Location', value: 'Velimela · Kollur · Manikonda' },
+                    { label: 'Standards', value: 'RERA registered projects' },
                     { label: 'Status', value: 'Pre-Launch · Coming Soon' },
                     { label: 'Advisory', value: 'Early Access Open' },
                   ],

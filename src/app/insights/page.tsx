@@ -4,7 +4,7 @@ import { InsightsPage } from '@/views/InsightsPage';
 export const metadata: Metadata = {
   title: 'Blogs & Real Estate Articles',
   description:
-    'Articles on Kokapet and Narsingi real estate, TG-RERA checks and Saanvi projects.',
+    'Hyderabad real estate insights, locality guides and buying advice from Abinandana Infra.',
   alternates: { canonical: '/blogs' },
 };
 

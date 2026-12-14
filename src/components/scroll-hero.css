@@ -27,7 +27,7 @@
   overflow: hidden;
   container-type: size;
   border-radius: 0;
-  background: #0f2744 url('/video/hero-start.jpg') center center / cover no-repeat;
+  background: #123a2e url('/video/hero-start.jpg') center center / cover no-repeat;
 }
 
 .scroll-hero__video {
@@ -52,7 +52,7 @@
   pointer-events: none;
 }
 
-/* Soft dark gradient scrim behind all video captions & final Altius content */
+/* Soft dark gradient scrim behind all video captions & final end-card content */
 .scroll-hero__shade {
   position: absolute;
   inset: 0;

@@ -17,26 +17,26 @@ interface FaqItem {
 
 const FAQ_ITEMS: FaqItem[] = [
   {
-    q: 'Where is Saanvi Altius located and what configurations does it offer?',
-    a: 'Saanvi Altius is our flagship gated 3 BHK residential community located in Kokapet (Puppalaguda / Narsingi border), Hyderabad. Spread across 4,547 sq. yards (11 Floors), it offers 88 East & West facing 3 BHK apartments ranging from 2,440 Sft to 2,800 Sft.',
-    chips: [
-      '4,547 Sq. Yards',
-      '11 Floors',
-      '88 Flats',
-      '3 BHK · 2,440–2,800 Sft',
-    ],
+    q: 'Where are Abinandana Infra’s ongoing projects located?',
+    a: 'Vrinda Villas and Skylark-1 Apartments are at Velimela, near Kollur, Hyderabad, with direct access to the Outer Ring Road. Emerald Mall, the first mall in Manikonda, is on an 80 ft road just 3 km from the Outer Ring Road.',
+    chips: ['Vrinda Villas · Kollur', 'Skylark-1 · Velimela', 'Emerald Mall · Manikonda'],
   },
   {
-    q: 'Are Saanvi Infra Properties projects HMDA and TG-RERA approved?',
-    a: 'Yes. Every ongoing and delivered community adheres strictly to HMDA & TG-RERA statutory norms—including Saanvi Altius (P02400010511), Saanvi Avigna Homes (P02400010424), Saanvi Altrix Homes (P02400010399 / P02400010435), Saanvi Anvaya Homes (P02400009258), and Saanvi Antalya Homes (P02400007820).',
+    q: 'What types of homes do you build?',
+    a: 'Vrinda Villas offers 4 BHK triplex villas of 3,200 to 5,200 sq. ft. across 16.5 acres. Skylark-1 offers 3 BHK apartments of 1,420 to 2,485 sq. ft. in a gated community. We have also delivered many 2 and 3 BHK apartment communities and commercial spaces across Hyderabad.',
+    chips: ['4 BHK triplex villas', '3 BHK apartments', 'Commercial spaces'],
   },
   {
-    q: 'What construction materials and specifications are used in Saanvi homes?',
-    a: 'All Saanvi residences feature RCC framed structures with Karimnagar red brick masonry, Radha/Shree TMT steel, UltraTech/Bharathi/Penna cement, 800x1600mm Varmora vitrified tiles, Grohe/Duravit bathroom fittings, Finolex wiring, Legrand switchgear, Schindler/KONE lifts, solar fencing, and generator backup.',
+    q: 'Are your projects RERA registered?',
+    a: 'Yes. Vrinda Villas is registered under RERA No. P01100010002 and Skylark-1 under RERA No. P01100007181. Please contact our team for the registration details of any other project.',
   },
   {
-    q: 'How can I schedule a site visit or connect with Saanvi Infra Properties?',
-    a: 'You can submit an enquiry through our Contact page, call +91 99084 80222 / +91 90001 11485, or visit our Kokapet Headquarters at Flat No. 601, Saanvi Srinilayam, Beside Allu Studios, Kokapet, Hyderabad – 500075 (9:30 AM – 7:00 PM).',
+    q: 'What amenities do the communities offer?',
+    a: 'Vrinda Villas has a 50,000 sq. ft. clubhouse with a swimming pool, spa, gym, kids play area, indoor games, yoga hall, banquet halls and more. Skylark-1 has a 28,600 sq. ft. clubhouse with a gym, spa, meditation hall, multipurpose hall, super market, guest rooms and more.',
+  },
+  {
+    q: 'How can I schedule a site visit or contact Abinandana Infra?',
+    a: 'Send an enquiry through our Contact page, call +91 91541 56848 or +91 91541 56849, or visit our office at Above Alanati Restaurant, 4th Floor, Sai Gowtham Colony, Puppalaguda, Manikonda, Hyderabad 500089.',
   },
 ];
 
@@ -104,8 +104,8 @@ export function FaqSection({ variant: _variant = 'home', ptZero = false }: FaqSe
         </h2>
 
         <p className="fqx-lead">
-          Clear answers on Kokapet &amp; Narsingi connectivity, TG-RERA approvals, construction
-          specs, and Saanvi Altius bookings.
+          Clear answers on our project locations, home types, RERA registrations, amenities and
+          site visits.
         </p>
       </div>
 

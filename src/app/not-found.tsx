@@ -15,7 +15,7 @@ export default function NotFound() {
         gap: 18,
         padding: 24,
         textAlign: 'center',
-        background: '#0f2744',
+        background: '#123a2e',
         color: '#faf8f4',
       }}
     >

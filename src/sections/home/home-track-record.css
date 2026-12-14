@@ -2,7 +2,7 @@
 .tr-section {
   position: relative;
   background: #faf8f4;
-  color: #0f2744;
+  color: #123a2e;
 }
 
 .tr-stack {
@@ -89,7 +89,7 @@
   font-size: clamp(27px, 3.15vw, 48px);
   line-height: 1.08;
   letter-spacing: var(--heading-tracking);
-  color: #0f2744;
+  color: #123a2e;
   text-transform: var(--heading-transform);
   -webkit-text-stroke: var(--heading-stroke) currentColor;
 }
@@ -121,13 +121,13 @@
   gap: 10px;
   padding: 14px 28px;
   border-radius: 999px;
-  background: #0f2744;
+  background: #123a2e;
   color: #fff;
   font-family: "Lato", "Inter Tight", sans-serif;
   font-size: 15px;
   font-weight: 500;
   text-decoration: none;
-  box-shadow: 0 6px 18px rgba(15, 39, 68, 0.16);
+  box-shadow: 0 6px 18px rgba(18, 58, 46, 0.16);
   transition: background-color 0.2s ease, transform 0.2s ease, opacity 0.8s ease,
     translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -136,7 +136,7 @@
   transition: transform 0.2s ease;
 }
 .tr-cta:hover {
-  background: #183860;
+  background: #1d4f40;
 }
 .tr-cta:hover svg {
   transform: translateX(4px);
@@ -180,7 +180,7 @@
   font-family: "Lato", "Inter Tight", sans-serif;
   font-size: 14px;
   font-weight: 500;
-  color: #10243e;
+  color: #12302a;
 }
 
 /* intro reveal (only once JS is running, so no-JS stays visible) */
@@ -232,18 +232,18 @@
   border-radius: 20px;
   background: #fff;
   border: 1px solid #e7e1d6;
-  box-shadow: 0 4px 20px rgba(15, 39, 68, 0.05);
+  box-shadow: 0 4px 20px rgba(18, 58, 46, 0.05);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .tr-card:hover {
   transform: translateY(-4px);
   border-color: #b88848;
-  box-shadow: 0 14px 32px rgba(15, 39, 68, 0.1);
+  box-shadow: 0 14px 32px rgba(18, 58, 46, 0.1);
 }
 .tr-card--dark {
-  background: #0f2744;
+  background: #123a2e;
   border-color: #1e3f6b;
-  box-shadow: 0 10px 28px rgba(15, 39, 68, 0.18);
+  box-shadow: 0 10px 28px rgba(18, 58, 46, 0.18);
 }
 
 .tr-card-top {
@@ -297,7 +297,7 @@
   font-weight: 500;
   font-size: clamp(46px, 6.6vh, 68px);
   line-height: 1;
-  color: #0f2744;
+  color: #123a2e;
   white-space: nowrap;
 }
 .tr-card--dark .tr-number {

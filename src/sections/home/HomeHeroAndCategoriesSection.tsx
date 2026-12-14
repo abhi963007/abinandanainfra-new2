@@ -70,10 +70,10 @@ export function HomeHeroAndCategoriesSection({ afterHero }: { afterHero?: ReactN
           lastName,
           email: trimmedEmail,
           phone: trimmedPhone,
-          interest: 'Saanvi Altius — Kokapet (Flagship 3 BHK)',
+          interest: 'Website enquiry — Abinandana Infra',
           message:
             message.trim() ||
-            'Interested in Saanvi Altius gated 3 BHK luxury apartments in Kokapet.',
+            'Interested in Abinandana Infra projects.',
           consent: true,
           website,
         }),
@@ -102,37 +102,37 @@ export function HomeHeroAndCategoriesSection({ afterHero }: { afterHero?: ReactN
       <ScrollHero>
         <div className="hero-end-wrap">
           <Link
-            href="/property/saanvi-altius"
+            href="/properties"
             className="hero-luxury-overlay hero-luxury-overlay--link"
-            aria-label="Explore Saanvi Altius in Kokapet"
+            aria-label="Explore Abinandana Infra projects"
           >
             <span className="hero-luxury-eyebrow">
               <span className="hero-luxury-rule" aria-hidden="true" />
-              Flagship Launch · Kokapet
+              Builders since 2005 · Hyderabad
             </span>
             <span className="hero-luxury-rera">
               <span className="hero-end-dot" aria-hidden="true" />
-              TG-RERA P02400010511
+              40+ projects delivered
             </span>
             <span className="hero-luxury-desc">
-              Gated 3 BHK Luxury Residences · 2,440 – 2,800 Sft
+              Villas · Apartments · Commercial
             </span>
             <span className="hero-luxury-headline">
-              <span>Saanvi</span>
-              <span className="hero-luxury-headline-accent">Altius</span>
+              <span>Abinandana</span>
+              <span className="hero-luxury-headline-accent">Infra</span>
             </span>
           </Link>
           <div className="hero-end-card">
             <div className="hero-end-info">
               <h1 className="hero-end-title">
-                <Link href="/property/saanvi-altius" className="hero-end-title-link">
-                  Saanvi Altius
+                <Link href="/properties" className="hero-end-title-link">
+                  Abinandana Infra
                 </Link>
               </h1>
             </div>
             <div className="hero-end-actions">
-              <Link href="/property/saanvi-altius" className="hero-end-btn">
-                <span>Explore Project</span>
+              <Link href="/properties" className="hero-end-btn">
+                <span>Explore Projects</span>
                 <span className="hero-end-btn-circle" aria-hidden="true">
                   <ArrowRight size={14} strokeWidth={1.7} />
                 </span>
@@ -172,13 +172,13 @@ export function HomeHeroAndCategoriesSection({ afterHero }: { afterHero?: ReactN
               <div className="hero-lead-header">
                 <div className="hero-end-eyebrow">
                   <span className="hero-end-dot" aria-hidden="true" />
-                  <span>Flagship Launch · Kokapet</span>
+                  <span>Builders since 2005 · Hyderabad</span>
                 </div>
                 <h2 id="hero-lead-modal-title" className="hero-lead-title">
-                  Saanvi Altius
+                  Enquire now
                 </h2>
                 <p className="hero-lead-subtitle">
-                  Register your interest for Saanvi Altius 3 BHK gated residences in Kokapet (2,440 – 2,800 Sft).
+                  Tell us what you are looking for and the Abinandana Infra team will get back to you.
                 </p>
               </div>
 
@@ -186,7 +186,7 @@ export function HomeHeroAndCategoriesSection({ afterHero }: { afterHero?: ReactN
                 <div className="hero-lead-success" role="status">
                   <h3>Thank You!</h3>
                   <p>
-                    Your inquiry for Saanvi Altius has been received. Our Kokapet advisory team will reach out shortly.
+                    Your enquiry has been received. The Abinandana Infra team will reach out shortly.
                   </p>
                   <button
                     type="button"
@@ -217,7 +217,7 @@ export function HomeHeroAndCategoriesSection({ afterHero }: { afterHero?: ReactN
                       <input
                         id="hero-lead-phone"
                         type="tel"
-                        placeholder="+91 99084 80222"
+                        placeholder="+91 91541 56848"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         required
@@ -240,7 +240,7 @@ export function HomeHeroAndCategoriesSection({ afterHero }: { afterHero?: ReactN
                     <textarea
                       id="hero-lead-msg"
                       rows={3}
-                      placeholder="Preferred flat size (2440–2800 Sft) or site visit time..."
+                      placeholder="Preferred project, home size or site visit time..."
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                     />
@@ -251,7 +251,7 @@ export function HomeHeroAndCategoriesSection({ afterHero }: { afterHero?: ReactN
                       checked={consent}
                       onChange={(e) => setConsent(e.target.checked)}
                     />
-                    <span>I authorize Saanvi Infra Properties to contact me regarding Saanvi Altius.</span>
+                    <span>I authorize Abinandana Infra to contact me regarding my enquiry.</span>
                   </label>
                   {status === 'error' && errorMsg && (
                     <p className="hero-lead-error" role="alert">
