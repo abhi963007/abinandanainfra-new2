@@ -1100,3 +1100,41 @@
     line-height: 1.55 !important;
   }
 }
+
+/* Head office card: full width, content centred, appointment as a centred button */
+.contact-page-section .contact-offices {
+  grid-template-columns: 1fr !important;
+}
+.contact-page-section .contact-office-card {
+  align-items: center !important;
+  text-align: center !important;
+  gap: 14px !important;
+  padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 40px) !important;
+}
+.contact-page-section .contact-office-head {
+  flex-direction: column !important;
+  gap: 14px !important;
+  text-align: center !important;
+}
+.contact-page-section .contact-office-address,
+.contact-page-section .contact-office-status {
+  text-align: center !important;
+  max-width: 62ch;
+}
+.contact-page-section .contact-office-card .contact-directory-action {
+  align-self: center !important;
+  margin-top: 10px !important;
+  padding: 14px 30px !important;
+  border-radius: 999px !important;
+  background: var(--color-navy, #1d4f40) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em;
+  gap: 12px !important;
+  transition: background 0.3s, transform 0.3s;
+}
+.contact-page-section .contact-office-card .contact-directory-action:hover {
+  background: var(--color-navy-deep, #123a2e) !important;
+  transform: translateY(-2px);
+}
+.contact-page-section .contact-office-card .contact-directory-action svg { stroke: currentColor; }
