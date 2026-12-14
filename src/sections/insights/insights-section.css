@@ -822,6 +822,22 @@
   color: rgba(255, 255, 255, 0.92);
 }
 
+.ins-detail__takeaway-body .ins-reader__list {
+  width: fit-content;
+  max-width: 100%;
+  margin: 4px auto;
+  text-align: left;
+}
+
+.ins-detail__takeaway-body .ins-reader__li,
+.ins-detail__takeaway-body .ins-reader__h4 {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ins-detail__takeaway-body .ins-reader__li::before {
+  background: #e2b878;
+}
+
 @media screen and (max-width: 991px) {
   .ins-detail__intro-grid {
     grid-template-columns: 1fr;
