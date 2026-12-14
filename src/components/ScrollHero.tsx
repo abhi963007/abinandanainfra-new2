@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import './scroll-hero.css';
 
 const VIDEO_DESKTOP = '/video/hero-scrub.mp4';
@@ -12,49 +14,51 @@ const TAIL_TRIM_SEC = 0.05;
 const EASE_FACTOR = 0.12;
 const SEEK_THRESHOLD_SEC = 0.02;
 
-interface CaptionStage {
-  text: string;
-  start: number;
-  end: number;
+/**
+ * One project card per building shown in the video. `in` / `out` are
+ * [start, end] seconds on the video timeline (the video never plays, its
+ * currentTime follows the scroll position). The video shows, in order:
+ * Vrinda Villas (0-2.8s), Skylark (3.7-6.3s), Emerald Mall (7.7s-end).
+ */
+export interface HeroProjectCard {
+  slug: string;
+  name: string;
+  location: string;
+  type: string;
+  in: [number, number];
+  out: [number, number];
 }
 
-const SCROLL_CAPTIONS: CaptionStage[] = [
-  { text: 'Live in light', start: 0.05, end: 0.2 },
-  { text: 'Gather together', start: 0.22, end: 0.4 },
-  { text: 'Step outside', start: 0.45, end: 0.7 },
-];
+/** Length of the scrubbed timeline in seconds (video duration minus tail trim). */
+const VIDEO_SPAN_SEC = 11.99;
 
 const clamp01 = (v: number) => Math.min(Math.max(v, 0), 1);
 
-function computeCaptionVisual(progress: number, start: number, end: number) {
-  if (progress <= start || progress >= end) {
-    return { opacity: 0, translateY: progress < start ? 22 : -18, visible: false };
-  }
-  const u = (progress - start) / (end - start);
-  if (u < 0.28) {
-    const t = u / 0.28;
-    const eased = 1 - Math.pow(1 - t, 2.5);
-    return { opacity: eased, translateY: (1 - eased) * 24, visible: true };
-  }
-  if (u <= 0.72) {
-    const holdT = (u - 0.28) / 0.44;
-    return { opacity: 1, translateY: -holdT * 6, visible: true };
-  }
-  const t = (u - 0.72) / 0.28;
-  const eased = t * t;
-  return { opacity: 1 - eased, translateY: -6 - eased * 14, visible: true };
+function cardOpacity(progress: number, c: HeroProjectCard) {
+  const t = progress * VIDEO_SPAN_SEC;
+  const fadeIn = clamp01((t - c.in[0]) / (c.in[1] - c.in[0]));
+  const fadeOut = clamp01((t - c.out[0]) / (c.out[1] - c.out[0]));
+  return fadeIn * (1 - fadeOut);
 }
 
 /**
  * Scroll-scrubbed architectural reveal hero running from the living room
  * into the Abinandana Infra villa and its grounds.
  */
-export function ScrollHero({ children }: { children: ReactNode }) {
+export function ScrollHero({
+  children,
+  cards = [],
+  onEnquire,
+}: {
+  children: ReactNode;
+  cards?: HeroProjectCard[];
+  onEnquire?: () => void;
+}) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const fallbackImgRef = useRef<HTMLImageElement>(null);
-  const captionRefs = useRef<(HTMLParagraphElement | null)[]>([]);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const contentRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLButtonElement>(null);
 
@@ -91,14 +95,19 @@ export function ScrollHero({ children }: { children: ReactNode }) {
       hint.tabIndex = interactive ? 0 : -1;
     };
 
-    const updateCaptions = (progress: number) => {
-      SCROLL_CAPTIONS.forEach((item, idx) => {
-        const el = captionRefs.current[idx];
-        if (!el) return;
-        const { opacity, translateY, visible } = computeCaptionVisual(progress, item.start, item.end);
-        el.style.opacity = String(opacity);
-        el.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0)`;
-        el.style.visibility = visible && opacity > 0.01 ? 'visible' : 'hidden';
+    const setCard = (el: HTMLDivElement, opacity: number) => {
+      const o = clamp01(opacity);
+      el.style.opacity = String(o);
+      el.style.transform = `translate3d(0, ${((1 - o) * 36).toFixed(2)}px, 0)`;
+      el.style.visibility = o > 0.01 ? 'visible' : 'hidden';
+      el.style.pointerEvents = o > 0.5 ? 'auto' : 'none';
+      (el as HTMLDivElement & { inert: boolean }).inert = o <= 0.5;
+    };
+
+    const updateCards = (progress: number) => {
+      cards.forEach((card, idx) => {
+        const el = cardRefs.current[idx];
+        if (el) setCard(el, cardOpacity(progress, card));
       });
     };
 
@@ -123,10 +132,11 @@ export function ScrollHero({ children }: { children: ReactNode }) {
       wrap.classList.add('scroll-hero--static');
       video.style.display = 'none';
       fallbackImg.style.display = 'block';
-      captionRefs.current.forEach((el) => {
+      cardRefs.current.forEach((el) => {
         if (!el) return;
         el.style.opacity = '0';
         el.style.visibility = 'hidden';
+        (el as HTMLDivElement & { inert: boolean }).inert = true;
       });
       setFinalContentState(1);
       setHintOpacity(0);
@@ -146,7 +156,7 @@ export function ScrollHero({ children }: { children: ReactNode }) {
     };
 
     const updateOverlays = (progress: number) => {
-      updateCaptions(progress);
+      updateCards(progress);
       setHintOpacity(1 - progress / 0.03);
       const finalOpacity = progress >= 0.8 ? clamp01((progress - 0.8) / 0.14) : 0;
       setFinalContentState(finalOpacity);
@@ -310,17 +320,35 @@ export function ScrollHero({ children }: { children: ReactNode }) {
           />
           <div className="scroll-hero__shade" aria-hidden="true" />
 
-          <div className="scroll-hero__captions" aria-hidden="true">
-            {SCROLL_CAPTIONS.map((item, idx) => (
-              <p
-                key={item.text}
+          <div className="scroll-hero__cards">
+            {cards.map((card, idx) => (
+              <div
+                key={card.slug}
                 ref={(el) => {
-                  captionRefs.current[idx] = el;
+                  cardRefs.current[idx] = el;
                 }}
-                className="scroll-hero__caption"
+                className="scroll-hero__card"
               >
-                {item.text}
-              </p>
+                <div className="scroll-hero__card-text">
+                  <p className="scroll-hero__card-eyebrow">
+                    <span className="scroll-hero__card-dot" aria-hidden="true" />
+                    Ongoing · {card.type}
+                  </p>
+                  <h2 className="scroll-hero__card-title">{card.name}</h2>
+                  <p className="scroll-hero__card-loc">{card.location}</p>
+                </div>
+                <div className="scroll-hero__card-actions">
+                  <Link href={`/property/${card.slug}`} className="scroll-hero__card-btn is-primary">
+                    <span>View Project</span>
+                    <span className="scroll-hero__card-arrow" aria-hidden="true">
+                      <ArrowRight size={14} strokeWidth={1.8} />
+                    </span>
+                  </Link>
+                  <button type="button" className="scroll-hero__card-btn is-secondary" onClick={onEnquire}>
+                    Enquire Now
+                  </button>
+                </div>
+              </div>
             ))}
           </div>
 

@@ -1,12 +1,12 @@
 /* Scroll-scrubbed hero - scoped to ScrollHero & static HeroSlider layout. */
 .scroll-hero {
   position: relative;
-  height: 350vh;
+  height: 450vh;
 }
 
 @media (min-width: 768px) {
   .scroll-hero {
-    height: 450vh;
+    height: 600vh;
   }
 }
 
@@ -73,37 +73,160 @@
     );
 }
 
-/* Story captions revealed sequentially on scroll (5–20%, 22–40%, 45–70%) */
-.scroll-hero__captions {
+/* Project cards: one per building in the video, bottom-left, fading in and out with the scroll */
+.scroll-hero__cards {
   position: absolute;
   inset: 0;
   z-index: 4;
   pointer-events: none;
+  display: grid;
+  align-items: end;
+  justify-items: start;
+  padding: 0 clamp(16px, 3vw, 44px) clamp(28px, 6vh, 64px);
+  box-sizing: border-box;
 }
 
-.scroll-hero__caption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: clamp(72px, 12vh, 132px);
-  margin: 0 auto;
-  padding: 12px 24px;
-  max-width: min(92vw, 760px);
-  text-align: center;
-  font-family: var(--font-heading);
-  font-size: clamp(24px, 3.6vw, 48px);
-  font-weight: var(--heading-weight);
-  line-height: 1.1;
-  letter-spacing: var(--heading-tracking);
-  text-transform: var(--heading-transform);
-  color: #ffffff;
-  text-shadow:
-    0 2px 18px rgba(8, 16, 28, 0.72),
-    0 6px 32px rgba(8, 16, 28, 0.52);
+.scroll-hero__card {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(18px, 2.4vw, 36px);
+  box-sizing: border-box;
+  width: min(580px, 100%);
+  padding: 20px 20px 20px 28px;
+  border-radius: 22px;
+  background: rgba(250, 248, 244, 0.82);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 18px 50px rgba(8, 16, 28, 0.28);
+  color: #1c1a16;
   opacity: 0;
   visibility: hidden;
   will-change: opacity, transform;
+}
+
+.scroll-hero__card-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-family: var(--font-ui, "Figtree Variable", sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #4a463e;
+}
+
+.scroll-hero__card-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b88848;
+  flex: none;
+}
+
+.scroll-hero__card-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: var(--heading-weight);
+  line-height: 1.08;
+  letter-spacing: var(--heading-tracking);
+  color: var(--color-navy-deep, #123a2e);
   -webkit-text-stroke: var(--heading-stroke) currentColor;
+}
+
+.scroll-hero__card-loc {
+  margin: 8px 0 0;
+  font-family: var(--font-ui, "Figtree Variable", sans-serif);
+  font-size: 14px;
+  color: #5a554c;
+}
+
+.scroll-hero__card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 164px;
+  flex: none;
+}
+
+.scroll-hero__card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 0;
+  font-family: var(--font-ui, "Figtree Variable", sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.scroll-hero__card-btn:hover {
+  transform: translateY(-1px);
+}
+
+.scroll-hero__card-btn.is-primary {
+  justify-content: space-between;
+  padding: 0 8px 0 22px;
+  background: var(--color-navy, #1d4f40);
+  color: #fffdf8;
+}
+
+.scroll-hero__card-arrow {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.scroll-hero__card-btn.is-secondary {
+  background: rgba(255, 255, 255, 0.7);
+  color: #1c1a16;
+  border: 1px solid rgba(28, 26, 22, 0.12);
+}
+
+@media (max-width: 767px) {
+  .scroll-hero__cards {
+    padding-bottom: 20px;
+  }
+  .scroll-hero__card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    padding: 18px;
+    border-radius: 18px;
+  }
+  .scroll-hero__card-actions {
+    flex-direction: row;
+    min-width: 0;
+  }
+  .scroll-hero__card-btn {
+    flex: 1;
+    height: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .scroll-hero__card-btn.is-primary {
+    justify-content: center;
+    padding: 0 14px;
+  }
+  .scroll-hero__card-arrow {
+    display: none;
+  }
 }
 
 .scroll-hero__content {
@@ -202,7 +325,7 @@
   pointer-events: auto !important;
 }
 
-.scroll-hero--static .scroll-hero__captions,
+.scroll-hero--static .scroll-hero__cards,
 .scroll-hero--static .scroll-hero__hint {
   display: none !important;
 }

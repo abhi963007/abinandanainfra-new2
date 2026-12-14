@@ -4,8 +4,24 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { ArrowRight, X } from 'lucide-react';
-import { ScrollHero } from '../../components/ScrollHero';
+import { ScrollHero, type HeroProjectCard } from '../../components/ScrollHero';
+import { findPropertyBySlug } from '../../data/projects';
 import './home-portfolio.css';
+
+/* The hero video shows three ongoing projects one after another; each gets a card while it is on screen.
+   Times are seconds on the video timeline: [fade-in start, end] and [fade-out start, end]. */
+const HERO_VIDEO_PROJECTS = [
+  { slug: 'vrinda-villas', type: 'Villas', in: [0.4, 0.9], out: [2.3, 2.8] },
+  { slug: 'skylark', type: 'Apartments', in: [4.0, 4.5], out: [6.0, 6.5] },
+  { slug: 'emerald-mall', type: 'Commercial', in: [8.0, 8.5], out: [9.4, 9.9] },
+] as const;
+
+const HERO_CARDS: HeroProjectCard[] = HERO_VIDEO_PROJECTS.flatMap((p) => {
+  const item = findPropertyBySlug(p.slug);
+  return item
+    ? [{ slug: p.slug, name: item.name, location: item.location, type: p.type, in: [...p.in], out: [...p.out] } as HeroProjectCard]
+    : [];
+});
 
 export function HomeHeroAndCategoriesSection({ afterHero }: { afterHero?: ReactNode }) {
   const [modalOpen, setModalOpen] = useState(false);
@@ -99,7 +115,7 @@ export function HomeHeroAndCategoriesSection({ afterHero }: { afterHero?: ReactN
 
   return (
     <div className="section-wrap">
-      <ScrollHero>
+      <ScrollHero cards={HERO_CARDS} onEnquire={openModal}>
         <div className="hero-end-wrap">
           <Link
             href="/properties"
