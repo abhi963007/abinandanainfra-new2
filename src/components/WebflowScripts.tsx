@@ -176,9 +176,8 @@ export function WebflowScripts() {
             'Cinzel Decorative:400,700',
             'Cormorant Garamond:500,600',
             'Cormorant SC:300,400,500,600',
-            'Lato:300,400,700',
-            'Montserrat:400,500',
-            'Michroma:400',
+            'Figtree:300,400,500,700',
+            'Italiana:400',
           ],
         },
       });

@@ -48,7 +48,7 @@
   filter: invert(1) brightness(2);
 }
 .abt-story__pill-text {
-  font-family: "Lato", "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -82,7 +82,7 @@
 .abt-story__body {
   margin: 0;
   max-width: 62ch;
-  font-family: "Lato", "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 16.5px;
   line-height: 1.75;
   color: #4a4a48;
@@ -160,7 +160,7 @@
 }
 .abt-story__value-text {
   margin: 0;
-  font-family: "Lato", "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 16px;
   line-height: 1.7;
   color: #4a4a48;
@@ -191,7 +191,7 @@
 }
 .abt-story__stat-unit {
   order: 2;
-  font-family: "Lato", "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -211,7 +211,7 @@
 }
 .abt-story__stat-label {
   order: 3;
-  font-family: "Lato", "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 14px;
   line-height: 1.55;
   color: rgba(255, 255, 255, 0.72);

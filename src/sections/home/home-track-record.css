@@ -69,7 +69,7 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 16px;
-  font-family: "Lato", "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -109,7 +109,7 @@
 .tr-text {
   margin: 0 0 24px;
   max-width: 420px;
-  font-family: "Lato", "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 16px;
   line-height: 1.6;
   color: #4a5568;
@@ -123,7 +123,7 @@
   border-radius: 999px;
   background: #123a2e;
   color: #fff;
-  font-family: "Lato", "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 15px;
   font-weight: 500;
   text-decoration: none;
@@ -177,7 +177,7 @@
 }
 .tr-trust-copy p {
   margin: 2px 0 0;
-  font-family: "Lato", "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 14px;
   font-weight: 500;
   color: #12302a;
@@ -275,7 +275,7 @@
   border-radius: 999px;
   background: rgba(184, 136, 72, 0.2);
   border: 1px solid rgba(184, 136, 72, 0.4);
-  font-family: "Lato", "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -323,7 +323,7 @@
 
 .tr-label {
   margin: 0 0 8px;
-  font-family: "Lato", "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -336,7 +336,7 @@
 }
 .tr-desc {
   margin: 0;
-  font-family: "Lato", "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 15px;
   line-height: 1.55;
   color: #5a6472;

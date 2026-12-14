@@ -85,7 +85,7 @@
 
 /* Step Description */
 .hww-step-text {
-  font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif) !important;
+  font-family: var(--_font-family---secondary-font, "Figtree Variable", "Figtree", sans-serif) !important;
   font-size: 0.925rem !important;
   font-weight: 400 !important;
   line-height: 1.65 !important;

@@ -67,7 +67,7 @@
 }
 
 .main-footer .footer-brand-name {
-  font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif);
+  font-family: var(--_font-family---secondary-font, "Figtree Variable", "Figtree", sans-serif);
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -76,7 +76,7 @@
 }
 
 .main-footer .footer-brand-sub {
-  font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif);
+  font-family: var(--_font-family---secondary-font, "Figtree Variable", "Figtree", sans-serif);
   font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.28em;
@@ -88,7 +88,7 @@
 .main-footer .footer-tagline {
   margin: 14px 0 0;
   max-width: 340px;
-  font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif);
+  font-family: var(--_font-family---secondary-font, "Figtree Variable", "Figtree", sans-serif);
   font-size: 0.9rem;
   line-height: 1.5;
   color: rgba(18, 58, 46, 0.68);
@@ -96,7 +96,7 @@
 
 .main-footer .footer-title-two {
   margin: 26px 0 10px !important;
-  font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif) !important;
+  font-family: var(--_font-family---secondary-font, "Figtree Variable", "Figtree", sans-serif) !important;
   font-size: 0.8rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.08em !important;
@@ -188,7 +188,7 @@
 
 .main-footer .footer-col-label {
   margin: 0 0 16px !important;
-  font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif) !important;
+  font-family: var(--_font-family---secondary-font, "Figtree Variable", "Figtree", sans-serif) !important;
   font-size: 0.78rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.08em !important;
@@ -655,7 +655,7 @@
 /* ── Heading font (Michroma) for footer labels & links; contact data stays in body font ── */
 .main-footer .footer-col-label,
 .main-footer .footer-title-two {
-  font-family: var(--font-heading) !important;
+  font-family: var(--font-ui) !important;
   font-weight: var(--heading-weight) !important;
   font-size: 0.66rem !important;
   letter-spacing: 0.1em !important;
@@ -665,7 +665,7 @@
 .main-footer .footer-col-items .footer-link:not([href^="mailto:"]):not([href^="tel:"]),
 .main-footer .footer-col-items--social .social-two-text,
 .main-footer .footer-legal-link {
-  font-family: var(--font-heading) !important;
+  font-family: var(--font-ui) !important;
   font-weight: var(--heading-weight) !important;
   font-size: 0.64rem !important;
   letter-spacing: 0.03em !important;
@@ -679,7 +679,7 @@
 
 /* ── Brand block + newsletter in the heading font (Michroma), small & uppercase ── */
 .main-footer .footer-tagline {
-  font-family: var(--font-heading) !important;
+  font-family: var(--font-ui) !important;
   font-weight: var(--heading-weight) !important;
   font-size: 0.64rem !important;
   line-height: 1.9 !important;
@@ -691,7 +691,7 @@
 .main-footer .newsletter-input,
 .main-footer .newsletter-input::placeholder,
 .main-footer .primary-button.newsletter {
-  font-family: var(--font-heading) !important;
+  font-family: var(--font-ui) !important;
   font-weight: var(--heading-weight) !important;
   font-size: 0.62rem !important;
   letter-spacing: 0.05em !important;

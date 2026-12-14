@@ -159,7 +159,7 @@
   }
 
   .lp-header .desktop-nav-link {
-    font-family: var(--font-heading);
+    font-family: var(--font-ui);
     font-size: clamp(10px, 0.85vw, 11.5px);
     font-weight: var(--heading-weight);
     letter-spacing: 0.04em;
@@ -268,7 +268,7 @@
   }
 
   .nav-dropdown-cat {
-    font-family: var(--font-heading);
+    font-family: var(--font-ui);
     font-size: 9.5px;
     font-weight: var(--heading-weight);
     letter-spacing: 0.12em;
@@ -298,7 +298,7 @@
     gap: 10px;
     padding: 8px 10px;
     border-radius: 8px;
-    font-family: var(--font-heading);
+    font-family: var(--font-ui);
     font-size: 11px;
     font-weight: var(--heading-weight);
     color: #0e2a22;
@@ -349,7 +349,7 @@
     background-color: rgba(184, 136, 72, 0.1);
     color: #b88848;
     flex-shrink: 0;
-    font-family: var(--font-heading);
+    font-family: var(--font-ui);
     -webkit-text-stroke: var(--heading-stroke) currentColor;
   }
 
@@ -363,7 +363,7 @@
   }
 
   .nav-dropdown-hint {
-    font-family: "Inter Tight", sans-serif;
+    font-family: "Figtree Variable", "Figtree", sans-serif;
     font-size: 12px;
     color: #52525b;
     white-space: nowrap;
@@ -373,7 +373,7 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-family: var(--font-heading);
+    font-family: var(--font-ui);
     font-size: 10px;
     font-weight: var(--heading-weight);
     color: #b88848;
@@ -588,7 +588,7 @@
 }
 
 .drawer-eyebrow {
-  font-family: "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -731,7 +731,7 @@
 }
 
 .drawer-nav-index {
-  font-family: "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: clamp(0.85rem, 1.4vh, 0.95rem);
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -850,7 +850,7 @@
 }
 
 .drawer-projects-cat {
-  font-family: "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -869,7 +869,7 @@
   border-radius: 999px;
   background-color: rgba(255, 255, 255, 0.8);
   border: 1px solid rgba(25, 29, 25, 0.12);
-  font-family: "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 12.5px;
   font-weight: 500;
   color: #0e2a22;
@@ -887,7 +887,7 @@
 .drawer-projects-all {
   align-self: flex-start;
   padding-top: 8px;
-  font-family: "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 13px;
   font-weight: 600;
   color: #b88848;
@@ -939,7 +939,7 @@
 }
 
 .drawer-contact-eyebrow {
-  font-family: "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -963,7 +963,7 @@
 }
 
 .drawer-contact-email {
-  font-family: "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 0.8rem;
   color: #52525b;
   text-decoration: none;
@@ -986,7 +986,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-family: "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 0.78rem;
   color: #b88848;
   font-weight: 600;
@@ -1043,7 +1043,7 @@
   border-radius: 999px;
   background-color: #b88848;
   color: #ffffff !important;
-  font-family: "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: clamp(0.82rem, 1.2vh, 0.88rem);
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -1089,7 +1089,7 @@
   }
 
   .drawer-nav-link {
-    font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif) !important;
+    font-family: var(--_font-family---secondary-font, "Figtree Variable", "Figtree", sans-serif) !important;
     font-size: 24px !important;
     font-weight: 400 !important;
     letter-spacing: -0.015em;
@@ -1101,7 +1101,7 @@
   }
 
   .drawer-nav-split-link {
-    font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif) !important;
+    font-family: var(--_font-family---secondary-font, "Figtree Variable", "Figtree", sans-serif) !important;
     font-size: 24px !important;
     font-weight: 400 !important;
     letter-spacing: -0.015em;
@@ -1109,7 +1109,7 @@
   }
 
   .drawer-nav-label {
-    font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif) !important;
+    font-family: var(--_font-family---secondary-font, "Figtree Variable", "Figtree", sans-serif) !important;
     font-weight: 400 !important;
   }
 
@@ -1202,7 +1202,7 @@
   }
 
   .drawer-contact-phone {
-    font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif);
+    font-family: var(--_font-family---secondary-font, "Figtree Variable", "Figtree", sans-serif);
     font-size: 18px;
     font-weight: 500;
     margin-top: 2px;
@@ -1270,7 +1270,7 @@
   }
 
   .drawer-nav-link {
-    font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif) !important;
+    font-family: var(--_font-family---secondary-font, "Figtree Variable", "Figtree", sans-serif) !important;
     font-size: 20px !important;
     font-weight: 400 !important;
     letter-spacing: -0.01em;
@@ -1282,7 +1282,7 @@
   }
 
   .drawer-nav-split-link {
-    font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif) !important;
+    font-family: var(--_font-family---secondary-font, "Figtree Variable", "Figtree", sans-serif) !important;
     font-size: 20px !important;
     font-weight: 400 !important;
     letter-spacing: -0.01em;
@@ -1329,7 +1329,7 @@
   }
 
   .drawer-contact-phone {
-    font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif);
+    font-family: var(--_font-family---secondary-font, "Figtree Variable", "Figtree", sans-serif);
     font-size: 17px;
     font-weight: 500;
     margin-top: 2px;
@@ -1368,7 +1368,7 @@
 
   /* Light, consistent nav labels matching site font */
   .drawer-nav-label {
-    font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif) !important;
+    font-family: var(--_font-family---secondary-font, "Figtree Variable", "Figtree", sans-serif) !important;
     font-weight: 400 !important;
   }
 

@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import type { ReactNode } from 'react';
 import { WebflowScripts } from '@/components/WebflowScripts';
+import '@fontsource/italiana/400.css';
+import '@fontsource-variable/figtree/index.css';
 import './globals.css';
 import './page-width.css';
 
@@ -108,12 +110,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <link href="https://cdn.prod.website-files.com" rel="preconnect" crossOrigin="anonymous" />
         <style dangerouslySetInnerHTML={{ __html: WEBFLOW_CRITICAL_CSS }} />
-        <link href="https://fonts.googleapis.com" rel="preconnect" />
-        <link href="https://fonts.gstatic.com" rel="preconnect" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&family=Cormorant+SC:wght@300;400;500;600&family=Lato:wght@300;400;700&family=Limelight&family=Michroma&family=Montserrat:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
       </head>
       <body suppressHydrationWarning>
         <Script id="webflow-mod-js" strategy="beforeInteractive">

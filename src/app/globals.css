@@ -9,14 +9,15 @@
   --color-gold-hover: #9e7136;
   --color-ink: #12302a;
   --color-body: #444444;
-  --font-sans: "Lato", "Inter Tight", sans-serif;
+  --font-ui: "Figtree Variable", "Figtree", sans-serif;
+  --font-sans: "Figtree Variable", "Figtree", sans-serif;
   /* Keep in sync with --font-heading in :root below (Tailwind `font-display` = heading font). */
-  --font-display: "Michroma", "Montserrat", "Lato", "Inter Tight", Arial, sans-serif;
+  --font-display: "Italiana", "Cormorant Garamond", Georgia, serif;
 }
 
 :root {
 --gray: #faf8f4;
-  --_font-family---secondary-font: "Lato", "Inter Tight", sans-serif;
+  --_font-family---secondary-font: "Figtree Variable", "Figtree", sans-serif;
   --dark-two: #1c1c1a;
   --_font-size---paragraph: 18px;
   --_line-height---xlarge: 160%;
@@ -29,12 +30,12 @@
    * original. Michroma ships one weight, so a hairline text-stroke adds the logo's
    * medium stroke weight without faux-bold or CSS stretching.
    */
-  --font-heading: "Michroma", "Montserrat", "Lato", "Inter Tight", Arial, sans-serif;
+  --font-heading: "Italiana", "Cormorant Garamond", Georgia, serif;
   --heading-weight: 400;
   --heading-transform: uppercase;
-  --heading-tracking: 0.02em;
+  --heading-tracking: 0.04em;
   --heading-tracking-tight: 0.01em;
-  --heading-stroke: 0.022em;
+  --heading-stroke: 0.018em;
   --_font-family---primary-font: var(--font-heading);
   --_font-size---h1: 56px;
   --_line-height---small: 115%;

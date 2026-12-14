@@ -90,7 +90,7 @@
 }
 
 .blog-box .blog-date {
-  font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif) !important;
+  font-family: var(--_font-family---secondary-font, "Figtree Variable", "Figtree", sans-serif) !important;
   font-size: 0.85rem !important;
   font-weight: 500 !important;
   color: #71717a !important;
@@ -277,7 +277,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    font-family: "Inter Tight", sans-serif;
+    font-family: "Figtree Variable", "Figtree", sans-serif;
     font-size: 13.5px;
     font-weight: 400;
     color: #1c1c1a;
@@ -332,7 +332,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    font-family: "Inter Tight", sans-serif;
+    font-family: "Figtree Variable", "Figtree", sans-serif;
     font-size: 13.5px;
     font-weight: 500;
     color: #1c1c1a;
@@ -535,7 +535,7 @@
   border-radius: 999px;
   background: #faf8f4;
   color: #1d4f40;
-  font-family: "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;
@@ -548,7 +548,7 @@
 }
 
 .ins-reader__pill {
-  font-family: "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 12.5px;
   font-weight: 600;
   color: #475569;
@@ -598,7 +598,7 @@
 }
 
 .ins-reader__body p {
-  font-family: "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 16px;
   line-height: 1.72;
   color: #27272a;
@@ -647,7 +647,7 @@
   gap: 10px;
   height: 48px;
   border-radius: 999px;
-  font-family: "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 14.5px;
   font-weight: 500;
   text-decoration: none;
@@ -882,7 +882,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    font-family: "Inter Tight", sans-serif;
+    font-family: "Figtree Variable", "Figtree", sans-serif;
     font-size: 13.5px;
     font-weight: 400;
     color: #1c1c1a;
@@ -944,7 +944,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    font-family: "Inter Tight", sans-serif;
+    font-family: "Figtree Variable", "Figtree", sans-serif;
     font-size: 13.5px;
     font-weight: 500;
     color: #1c1c1a;

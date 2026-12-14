@@ -61,7 +61,7 @@
 }
 
 .abt-process__pill-text {
-  font-family: "Inter Tight", sans-serif !important;
+  font-family: "Figtree Variable", "Figtree", sans-serif !important;
   font-size: 0.78rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.08em !important;
@@ -84,7 +84,7 @@
 }
 
 .abt-process__sub {
-  font-family: "Inter Tight", sans-serif !important;
+  font-family: "Figtree Variable", "Figtree", sans-serif !important;
   font-size: clamp(0.95rem, 1.2vw, 1.05rem) !important;
   font-weight: 400 !important;
   line-height: 1.6 !important;
@@ -107,7 +107,7 @@
   display: flex !important;
   align-items: center !important;
   gap: 10px !important;
-  font-family: "Inter Tight", sans-serif !important;
+  font-family: "Figtree Variable", "Figtree", sans-serif !important;
 }
 
 .abt-process__node-num {
@@ -194,7 +194,7 @@
 }
 
 .abt-process__step-badge {
-  font-family: "Inter Tight", sans-serif !important;
+  font-family: "Figtree Variable", "Figtree", sans-serif !important;
   font-size: 0.78rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.06em !important;
@@ -269,7 +269,7 @@
 }
 
 .abt-process__card-text {
-  font-family: "Inter Tight", sans-serif !important;
+  font-family: "Figtree Variable", "Figtree", sans-serif !important;
   font-size: 0.93rem !important;
   font-weight: 400 !important;
   line-height: 1.62 !important;
@@ -287,7 +287,7 @@
   background: rgba(29, 79, 64, 0.05) !important;
   border: 1px solid rgba(29, 79, 64, 0.08) !important;
   width: fit-content !important;
-  font-family: "Inter Tight", sans-serif !important;
+  font-family: "Figtree Variable", "Figtree", sans-serif !important;
   font-size: 0.78rem !important;
   font-weight: 600 !important;
   color: #1d4f40 !important;
@@ -309,7 +309,7 @@
 }
 
 .abt-process__card-link {
-  font-family: "Inter Tight", sans-serif !important;
+  font-family: "Figtree Variable", "Figtree", sans-serif !important;
   font-size: 0.88rem !important;
   font-weight: 600 !important;
   color: #1d4f40 !important;

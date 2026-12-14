@@ -46,7 +46,7 @@
 }
 
 .faq-sec__pill-text {
-  font-family: "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -69,7 +69,7 @@
 .faq-sec__lead {
   margin: 14px auto 0;
   max-width: 580px;
-  font-family: "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 16px;
   line-height: 1.6;
   color: #52525b;
@@ -131,7 +131,7 @@
 
 .faq-sec__aside-text {
   margin: 0;
-  font-family: "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 14.5px;
   line-height: 1.6;
   color: #52525b;
@@ -149,7 +149,7 @@
   border-radius: 999px;
   background: #1d4f40;
   color: #ffffff;
-  font-family: "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -216,7 +216,7 @@
 }
 
 .faq-sec__num {
-  font-family: "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -274,7 +274,7 @@
 .faq-sec__answer {
   margin: 0;
   padding: 0 22px 22px 62px;
-  font-family: "Inter Tight", sans-serif;
+  font-family: "Figtree Variable", "Figtree", sans-serif;
   font-size: 15px;
   line-height: 1.65;
   color: #52525b;
