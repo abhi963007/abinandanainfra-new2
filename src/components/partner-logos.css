@@ -1,0 +1,98 @@
+#associated-brands-heading {
+  color: #ffffff;
+}
+
+.partner-marquee-viewport {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 40px,
+    #000 calc(100% - 40px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 40px,
+    #000 calc(100% - 40px),
+    transparent 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .partner-marquee-viewport {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 120px,
+      #000 calc(100% - 120px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 120px,
+      #000 calc(100% - 120px),
+      transparent 100%
+    );
+  }
+}
+
+.partner-marquee-track {
+  animation: partner-marquee-rtl 64s linear infinite;
+  will-change: transform;
+}
+
+@media (min-width: 640px) {
+  .partner-marquee-track {
+    animation-duration: 75s;
+  }
+}
+
+@media (min-width: 1024px) {
+  .partner-marquee-track {
+    animation-duration: 98s;
+  }
+}
+
+.partner-marquee-viewport:hover .partner-marquee-track,
+.partner-marquee-viewport:focus-within .partner-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes partner-marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-marquee-viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .partner-marquee-track {
+    width: 100% !important;
+    max-width: 1280px;
+    margin: 0 auto;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .partner-marquee-clone {
+    display: none !important;
+  }
+
+  .partner-marquee-group {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0 !important;
+  }
+}

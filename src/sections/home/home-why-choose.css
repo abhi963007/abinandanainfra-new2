@@ -1,0 +1,420 @@
+/* Home › Why Choose Us — scroll-driven expanding panels (4 core values) */
+.home-why-section {
+  background-color: #f5f2ec;
+  position: relative;
+}
+
+.home-why-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* tall track: one viewport of scroll per panel */
+.home-why-stack {
+  position: relative;
+  height: 500vh;
+  height: 500svh;
+}
+
+.home-why-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  box-sizing: border-box;
+  padding: 96px 20px 20px;
+}
+
+.home-why-row {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  height: 100%;
+}
+
+.home-why-item {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #0f2744;
+  color: #fff;
+  cursor: pointer;
+  transition: flex-grow 1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.home-why-item.is-open {
+  flex-grow: 4.2;
+  cursor: default;
+}
+
+.home-why-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.home-why-item.is-open .home-why-image {
+  transform: scale(1);
+}
+
+/* Panels that must never crop their photo: blurred copy extends the frame top & bottom */
+.home-why-image-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(26px) saturate(1.1);
+  transform: scale(1.2);
+}
+
+.home-why-item.is-open .home-why-image--full {
+  object-fit: contain;
+}
+
+.home-why-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(8, 20, 38, 0.38) 0%, rgba(8, 20, 38, 0) 30%),
+    linear-gradient(0deg, rgba(8, 20, 38, 0.78) 0%, rgba(8, 20, 38, 0.12) 55%, rgba(8, 20, 38, 0.28) 100%);
+  transition: opacity 1s ease;
+}
+
+.home-why-item:not(.is-open) .home-why-shade {
+  opacity: 0.92;
+}
+
+.home-why-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 36px;
+  box-sizing: border-box;
+}
+
+.home-why-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-family: "Lato", "Inter Tight", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.home-why-num {
+  font-family: "Cormorant SC", Georgia, serif;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #e7c98a;
+}
+
+.home-why-eyebrow-label {
+  transition: opacity 0.5s ease;
+}
+
+.home-why-item:not(.is-open) .home-why-eyebrow-label {
+  opacity: 0;
+}
+
+.home-why-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.home-why-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  font-size: clamp(25.5px, 2.7vw, 43.5px);
+  line-height: 1.04;
+  letter-spacing: var(--heading-tracking);
+  text-transform: var(--heading-transform);
+  color: #fff;
+  max-width: 16em;
+  text-shadow: 0 4px 22px rgba(8, 20, 38, 0.4);
+  transform-origin: 0 100%;
+  transition: opacity 0.7s ease 0.35s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+    font-size 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  -webkit-text-stroke: var(--heading-stroke) currentColor;
+}
+
+/* description + button only while open; fixed width so text never reflows mid-animation */
+.home-why-details {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  width: min(100%, 760px);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease 0.45s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
+}
+
+.home-why-item:not(.is-open) .home-why-details {
+  opacity: 0;
+  transform: translateY(14px);
+  transition-delay: 0s;
+  pointer-events: none;
+  height: 0;
+  overflow: hidden;
+}
+
+.home-why-text {
+  margin: 0;
+  flex: 1 1 auto;
+  max-width: 480px;
+  font-family: "Lato", "Inter Tight", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.home-why-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 26px;
+  border-radius: 10px;
+  background: #fff;
+  color: #0f2744;
+  font-family: "Lato", "Inter Tight", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.home-why-btn:hover {
+  background: #e7c98a;
+  color: #0f2744;
+}
+
+/* Tablet */
+@media screen and (max-width: 991px) {
+  .home-why-sticky {
+    padding: 88px 14px 14px;
+  }
+  .home-why-row {
+    gap: 12px;
+  }
+  .home-why-content {
+    padding: 24px 24px;
+  }
+  .home-why-details {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .home-why-item.is-open {
+    flex-grow: 5;
+  }
+}
+
+/* Mobile: panels stack vertically, the open one grows downward */
+@media screen and (max-width: 767px) {
+  .home-why-sticky {
+    padding: 84px 12px 12px;
+  }
+  .home-why-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .home-why-item {
+    transition-property: flex-grow;
+  }
+  .home-why-item.is-open {
+    flex-grow: 7;
+  }
+  .home-why-content {
+    padding: 18px 18px;
+  }
+  .home-why-item:not(.is-open) .home-why-content {
+    justify-content: center;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .home-why-item:not(.is-open) .home-why-eyebrow {
+    display: none;
+  }
+  .home-why-title {
+    font-size: clamp(21px, 6vw, 28.5px);
+    max-width: 100%;
+  }
+  .home-why-item:not(.is-open) .home-why-title {
+    font-size: 18px;
+  }
+  .home-why-text {
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .home-why-btn {
+    padding: 13px 20px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-why-item,
+  .home-why-image,
+  .home-why-details,
+  .home-why-title {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* Title turns: horizontal when open, rotates to a vertical label when collapsed */
+.home-why-item:not(.is-open) .home-why-title {
+  opacity: 0;
+  transform: translate(-4px, 36px) rotate(-16deg);
+  transition-delay: 0s;
+  transition-duration: 0.45s, 0.7s, 0.9s;
+}
+
+.home-why-label {
+  position: absolute;
+  left: 36px;
+  bottom: 32px;
+  z-index: 1;
+  font-family: var(--font-heading);
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: var(--heading-weight);
+  line-height: 1.1;
+  letter-spacing: var(--heading-tracking);
+  text-transform: var(--heading-transform);
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transform: translateY(100%) rotate(0deg);
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  -webkit-text-stroke: var(--heading-stroke) currentColor;
+}
+
+.home-why-item:not(.is-open) .home-why-label {
+  transform: translateY(100%) rotate(-90deg);
+  opacity: 1;
+  transition: opacity 0.6s ease 0.3s, transform 1s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
+}
+
+@media screen and (max-width: 991px) {
+  .home-why-label {
+    left: 24px;
+    bottom: 24px;
+  }
+}
+
+/* Mobile: strips are short, so the title stays horizontal there */
+@media screen and (max-width: 767px) {
+  .home-why-label {
+    display: none;
+  }
+  .home-why-item:not(.is-open) .home-why-title {
+    opacity: 1;
+    transform: none;
+    font-size: 18px;
+    line-height: 1.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-why-label,
+  .home-why-title {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* "Why Choose Us" appears only on the first panel — larger, in the site heading font */
+.home-why-eyebrow {
+  gap: 16px;
+}
+.home-why-num {
+  font-size: 28px;
+}
+.home-why-eyebrow-label {
+  font-family: var(--font-heading);
+  font-size: clamp(16px, 2.2vw, 34px);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1;
+  text-shadow: 0 3px 18px rgba(8, 20, 38, 0.45);
+  text-transform: var(--heading-transform);
+  -webkit-text-stroke: var(--heading-stroke) currentColor;
+}
+@media screen and (max-width: 767px) {
+  .home-why-num {
+    font-size: 24px;
+  }
+  .home-why-eyebrow-label {
+    font-size: clamp(14px, 5vw, 22px);
+  }
+}
+.home-why-eyebrow {
+  min-height: 34px;
+}
+
+/* ═══ Phones: smoother scroll-driven panels ═══
+   - shorter scroll track (less "stuck" feeling)
+   - photo keeps one fixed size and is just revealed by the growing panel,
+     so the browser no longer re-scales/re-decodes it on every frame */
+@media screen and (max-width: 767px) {
+  .home-why-stack {
+    height: 360vh;
+    height: 360svh;
+  }
+  .home-why-item {
+    contain: layout paint;
+    transition: flex-grow 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: flex-grow;
+  }
+  .home-why-image {
+    inset: auto;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 80vh;
+    height: 80svh;
+    transform: translate3d(0, -50%, 0) !important;
+    transition: none !important;
+  }
+  .home-why-item.is-open .home-why-image {
+    transform: translate3d(0, -50%, 0) !important;
+  }
+  .home-why-shade {
+    transition-duration: 0.4s;
+  }
+  .home-why-title {
+    transition: opacity 0.4s ease 0.15s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+  }
+  .home-why-details {
+    transition: opacity 0.4s ease 0.25s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+  }
+}

@@ -1,0 +1,36 @@
+/* ═══════════════════════════════════════════════════════════
+   SITE-WIDE PAGE WIDTH
+   One wide, near edge-to-edge content width for every page section.
+   Change --page-gutter (side space) or --page-max (cap on very large
+   screens) here to adjust the whole site. Navbar and footer are not affected.
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --page-gutter: clamp(20px, 3.5vw, 72px);
+  --page-max: 1800px;
+  --page-width: min(var(--page-max), calc(100% - 2 * var(--page-gutter)));
+}
+
+:root section .container,
+:root section .w-container,
+:root section .w-layout-blockcontainer,
+:root section .page-wide,
+:root .abt-story__container,
+:root .abt-founder__inner,
+:root .abt-testimonials__inner,
+:root .gal-container,
+:root .contact-section-container,
+:root .legal-container {
+  width: var(--page-width) !important;
+  max-width: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box;
+}
+
+/* Keep long reading text at a comfortable line length inside wide layouts */
+:root .legal-container p,
+:root .legal-container li {
+  max-width: 82ch;
+}

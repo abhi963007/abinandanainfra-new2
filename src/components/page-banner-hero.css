@@ -1,0 +1,288 @@
+/* Full-viewport editorial hero for inner pages (Lone Pine–inspired blur reveal, rising subtitle, masked Cormorant SC display H1) */
+.page-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: #0f2744;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-hero__box {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  border-radius: 0;
+  background: #0f2744;
+  display: flex;
+  align-items: flex-end;
+}
+
+.page-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 1;
+  animation: lpHeroBgClear 1s ease both;
+}
+
+.page-hero__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(10, 22, 38, 0.58) 0%,
+      rgba(10, 22, 38, 0.2) 36%,
+      rgba(10, 22, 38, 0.78) 100%
+    ),
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(10, 22, 38, 0.08) 0%,
+      rgba(10, 22, 38, 0.45) 100%
+    );
+}
+
+/* Bottom-anchored centered editorial block inside full-height hero */
+.page-hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: clamp(140px, 18vh, 210px) clamp(24px, 4vw, 56px) clamp(48px, 6.5vh, 76px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.page-hero__text-wrap {
+  width: 100%;
+  max-width: min(1280px, 100%);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.page-hero__text-wrap--wide {
+  max-width: min(1320px, 100%);
+}
+
+.page-hero__text-wrap--single {
+  max-width: 100%;
+}
+
+.page-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(15, 39, 68, 0.55);
+  border: 1px solid rgba(184, 136, 72, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #faf8f4;
+  font-family: var(--_font-family---secondary-font, "Lato", sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  animation: lpHeroSubtitleRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.page-hero__eyebrow--single {
+  white-space: nowrap;
+}
+
+.page-hero__subtitle {
+  margin: 0 0 clamp(14px, 2vh, 24px);
+  max-width: 680px;
+  color: rgba(255, 255, 255, 0.94);
+  font-family: var(--_font-family---secondary-font, "Lato", sans-serif);
+  font-size: clamp(16px, 1.45vw, 24px);
+  font-weight: 300;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 16px rgba(10, 18, 30, 0.48);
+  animation: lpHeroSubtitleRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+}
+
+.page-hero__subtitle--single {
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+/* Overflow reveal mask sliding monumental Cormorant SC title up smoothly */
+.page-hero__title-mask {
+  width: 100%;
+  overflow: hidden;
+  padding-top: 0.06em;
+  padding-bottom: 0.08em;
+}
+
+.page-hero__title {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: clamp(48px, 9.2vw, 138px);
+  font-weight: var(--heading-weight);
+  line-height: 0.98;
+  letter-spacing: var(--heading-tracking);
+  text-transform: var(--heading-transform);
+  text-shadow: 0 6px 28px rgba(10, 18, 30, 0.38);
+  animation: lpHeroTitleRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+  -webkit-text-stroke: var(--heading-stroke) currentColor;
+}
+
+.page-hero__title--project {
+  font-size: clamp(34px, 5.2vw, 76px);
+  line-height: 1.05;
+  letter-spacing: 0.015em;
+}
+
+.page-hero__title--article {
+  font-size: clamp(28px, 3.8vw, 56px);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.page-hero__title--single {
+  font-size: clamp(
+    32px,
+    min(7.2vw, calc((min(100vw, 1440px) - 112px) / var(--hero-title-chars, 18) * 1.65)),
+    96px
+  );
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+@keyframes lpHeroBgClear {
+  0% {
+    filter: blur(18px);
+    transform: scale(1.04);
+    opacity: 0.72;
+  }
+  100% {
+    filter: blur(0px);
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes lpHeroSubtitleRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 2rem, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes lpHeroTitleRise {
+  0% {
+    transform: translate3d(0, 108%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .page-hero__content {
+    padding: 130px 32px 52px;
+  }
+
+  .page-hero__title {
+    font-size: clamp(44px, 9.5vw, 84px);
+  }
+}
+
+@media (max-width: 767px) {
+  .page-hero__content {
+    padding: 112px 20px 44px;
+  }
+
+  .page-hero__eyebrow {
+    font-size: 10.5px;
+    padding: 5px 12px;
+    margin-bottom: 12px;
+  }
+
+  .page-hero__subtitle {
+    font-size: clamp(14.5px, 4.2vw, 17px);
+    margin-bottom: 12px;
+  }
+
+  .page-hero__title {
+    font-size: clamp(36px, 11vw, 56px);
+  }
+
+  .page-hero__title--project {
+    font-size: clamp(26px, 7.6vw, 40px);
+  }
+
+  .page-hero__title--article {
+    font-size: clamp(24px, 6.6vw, 34px);
+  }
+
+  .page-hero__title--single {
+    font-size: clamp(28px, 8.2vw, 44px);
+    white-space: normal;
+  }
+
+  .page-hero__eyebrow--single,
+  .page-hero__subtitle--single {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 1023px) {
+  .page-hero__subtitle--single {
+    white-space: normal;
+  }
+}
+
+/* The looping clip sits over the still image; the image stays as the instant fallback. */
+.page-hero__video--clip {
+  animation: none;
+  z-index: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-hero__video--clip {
+    display: none;
+  }
+
+  .page-hero__video,
+  .page-hero__eyebrow,
+  .page-hero__title,
+  .page-hero__subtitle {
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Titles with a descender (e.g. the J in "PROJECTS"): give it room so it is not clipped, lifting the title slightly */
+.page-hero__title-mask--descender {
+  padding-bottom: 0.62em;
+  margin-bottom: 0.1em;
+}

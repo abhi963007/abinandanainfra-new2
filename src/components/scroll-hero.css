@@ -1,0 +1,214 @@
+/* Scroll-scrubbed hero - scoped to ScrollHero & static HeroSlider layout. */
+.scroll-hero {
+  position: relative;
+  height: 350vh;
+}
+
+@media (min-width: 768px) {
+  .scroll-hero {
+    height: 450vh;
+  }
+}
+
+.scroll-hero__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.scroll-hero__box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+  border-radius: 0;
+  background: #0f2744 url('/video/hero-start.jpg') center center / cover no-repeat;
+}
+
+.scroll-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.scroll-hero__fallback-img {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+}
+
+/* Soft dark gradient scrim behind all video captions & final Altius content */
+.scroll-hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to top,
+      rgba(8, 16, 28, 0.74) 0%,
+      rgba(8, 16, 28, 0.32) 38%,
+      rgba(8, 16, 28, 0.14) 68%,
+      rgba(8, 16, 28, 0.42) 100%
+    ),
+    radial-gradient(
+      ellipse at center bottom,
+      rgba(8, 16, 28, 0.44) 0%,
+      rgba(8, 16, 28, 0) 68%
+    );
+}
+
+/* Story captions revealed sequentially on scroll (5–20%, 22–40%, 45–70%) */
+.scroll-hero__captions {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.scroll-hero__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(72px, 12vh, 132px);
+  margin: 0 auto;
+  padding: 12px 24px;
+  max-width: min(92vw, 760px);
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 3.6vw, 48px);
+  font-weight: var(--heading-weight);
+  line-height: 1.1;
+  letter-spacing: var(--heading-tracking);
+  text-transform: var(--heading-transform);
+  color: #ffffff;
+  text-shadow:
+    0 2px 18px rgba(8, 16, 28, 0.72),
+    0 6px 32px rgba(8, 16, 28, 0.52);
+  opacity: 0;
+  visibility: hidden;
+  will-change: opacity, transform;
+  -webkit-text-stroke: var(--heading-stroke) currentColor;
+}
+
+.scroll-hero__content {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.scroll-hero__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  z-index: 6;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 2px;
+  background: transparent;
+  border: 0;
+  color: #f7f2e4;
+  font-family: var(--_font-family---secondary-font, "Lato", sans-serif);
+  font-size: clamp(12.5px, 1.1vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  padding-left: calc(14px + 0.28em);
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(10, 14, 24, 0.78), 0 1px 4px rgba(10, 14, 24, 0.65);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 0.2s ease;
+}
+
+.scroll-hero__hint:hover {
+  color: #fff6d2;
+}
+
+.scroll-hero__hint i {
+  width: 1.8px;
+  height: 44px;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #fffce8 0%, #e6d79b 55%, rgba(230, 215, 155, 0) 100%);
+  box-shadow: 0 0 10px rgba(242, 220, 148, 0.55);
+  animation: scroll-hero-hint 1.7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes scroll-hero-hint {
+  0% {
+    opacity: 0.35;
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  48% {
+    opacity: 1;
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  52% {
+    opacity: 1;
+    transform-origin: bottom;
+  }
+  100% {
+    opacity: 0.25;
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* Reduced-motion / video error fallback and static HeroSlider layout */
+.scroll-hero--static {
+  height: 100svh !important;
+}
+
+.scroll-hero--static .scroll-hero__stage {
+  position: relative;
+  height: 100svh;
+}
+
+.scroll-hero--static .scroll-hero__box {
+  height: 100%;
+  background-image: url('/video/hero-end.jpg');
+}
+
+.scroll-hero--static .scroll-hero__content {
+  position: absolute;
+  inset: 0;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+
+.scroll-hero--static .scroll-hero__captions,
+.scroll-hero--static .scroll-hero__hint {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hero__hint i {
+    animation: none !important;
+  }
+}

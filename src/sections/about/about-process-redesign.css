@@ -1,0 +1,430 @@
+/* ═══════════════════════════════════════════════════════════
+   ABOUT PROCESS — Luxury Edge-to-Edge Architectural Design
+   Matches Saanvi Infra Properties' brand aesthetic:
+   Warm cream backdrop, crisp white cards, deep forest green accents,
+   high-contrast iconography, and balanced typography.
+   ═══════════════════════════════════════════════════════════ */
+
+.abt-process {
+  padding: 60px 0 80px !important;
+  background: #faf8f4 !important;
+  position: relative !important;
+  overflow: hidden !important;
+  width: 100% !important;
+}
+
+.abt-process__inner {
+  max-width: 1540px !important;
+  width: 95% !important;
+  margin: 0 auto !important;
+  padding: 0 clamp(16px, 2.5vw, 40px) !important;
+}
+
+/* ── Centered Header ── */
+.abt-process__header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  margin: 0 auto 52px auto !important;
+  max-width: 820px !important;
+}
+
+.abt-process__pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 6px 14px 6px 8px !important;
+  border-radius: 999px !important;
+  background: rgba(24, 56, 96, 0.08) !important;
+  border: 1px solid rgba(24, 56, 96, 0.14) !important;
+  width: fit-content !important;
+  margin: 0 auto !important;
+}
+
+.abt-process__pill-dot {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  background: #183860 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.abt-process__pill-dot img {
+  width: 11px !important;
+  height: 11px !important;
+  filter: invert(1) brightness(2) !important;
+}
+
+.abt-process__pill-text {
+  font-family: "Inter Tight", sans-serif !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: #183860 !important;
+  margin: 0 !important;
+}
+
+.abt-process__heading {
+  font-family: var(--font-heading) !important;
+  font-size: clamp(1.58rem, 2.4vw, 2.17rem) !important;
+  font-weight: var(--heading-weight) !important;
+  line-height: 1.15 !important;
+  letter-spacing: var(--heading-tracking) !important;
+  color: #1c1c1a !important;
+  text-align: center !important;
+  margin: 0 !important;
+  text-transform: var(--heading-transform);
+  -webkit-text-stroke: var(--heading-stroke) currentColor;
+}
+
+.abt-process__sub {
+  font-family: "Inter Tight", sans-serif !important;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  color: #52525b !important;
+  text-align: center !important;
+  max-width: 620px !important;
+  margin: 0 auto !important;
+}
+
+/* ── Step Journey Track ── */
+.abt-process__progress-line {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 28px !important;
+  padding: 0 12px !important;
+}
+
+.abt-process__progress-node {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-family: "Inter Tight", sans-serif !important;
+}
+
+.abt-process__node-num {
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  background: #183860 !important;
+  padding: 2px 8px !important;
+  border-radius: 6px !important;
+}
+
+.abt-process__node-label {
+  font-size: 0.84rem !important;
+  font-weight: 500 !important;
+  color: #183860 !important;
+  letter-spacing: 0.02em !important;
+}
+
+.abt-process__progress-bar {
+  flex: 1 !important;
+  height: 2px !important;
+  background: rgba(24, 56, 96, 0.12) !important;
+  margin: 0 16px !important;
+  position: relative !important;
+}
+
+.abt-process__progress-bar::after {
+  content: "" !important;
+  position: absolute !important;
+  top: -3px !important;
+  right: 0 !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: rgba(24, 56, 96, 0.25) !important;
+}
+
+/* ── Step Cards Grid ── */
+.abt-process__steps {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: clamp(20px, 2.5vw, 28px) !important;
+}
+
+/* ── Individual Step Card ── */
+.abt-process__card {
+  background: #ffffff !important;
+  border-radius: 22px !important;
+  padding: 34px 30px 28px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  min-height: 340px !important;
+  border: 1px solid rgba(24, 56, 96, 0.1) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04) !important;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.abt-process__card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow:
+    0 22px 48px rgba(24, 56, 96, 0.12),
+    0 6px 16px rgba(0, 0, 0, 0.04) !important;
+  border-color: rgba(24, 56, 96, 0.25) !important;
+}
+
+/* Card Top: Step Badge + Solid High-Contrast Icon Ring */
+.abt-process__card-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 24px !important;
+}
+
+.abt-process__step-badge-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.abt-process__step-badge {
+  font-family: "Inter Tight", sans-serif !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: #183860 !important;
+  background: rgba(24, 56, 96, 0.07) !important;
+  border: 1px solid rgba(24, 56, 96, 0.14) !important;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  line-height: 1 !important;
+}
+
+.abt-process__step-watermark {
+  font-family: Rubik, sans-serif !important;
+  font-size: 1.6rem !important;
+  font-weight: 300 !important;
+  color: rgba(24, 56, 96, 0.18) !important;
+  letter-spacing: -0.04em !important;
+}
+
+/* 100% Crisp, High-Contrast Solid Icon Ring */
+.abt-process__icon-ring {
+  width: 50px !important;
+  height: 50px !important;
+  border-radius: 50% !important;
+  background: #183860 !important;
+  border: 1px solid #183860 !important;
+  color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  box-shadow: 0 6px 16px rgba(24, 56, 96, 0.22) !important;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease !important;
+}
+
+.abt-process__icon-ring .abt-process__svg {
+  width: 22px !important;
+  height: 22px !important;
+  stroke: #ffffff !important;
+  stroke-width: 2.2 !important;
+  fill: none !important;
+  opacity: 1 !important;
+  display: block !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.18)) !important;
+}
+
+.abt-process__card:hover .abt-process__icon-ring {
+  transform: scale(1.08) !important;
+  background: #0f2238 !important;
+  box-shadow: 0 8px 22px rgba(24, 56, 96, 0.32) !important;
+}
+
+/* Card Body */
+.abt-process__card-body {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  flex: 1 !important;
+}
+
+.abt-process__card-title {
+  font-family: var(--font-heading) !important;
+  font-size: 1.32rem !important;
+  font-weight: var(--heading-weight) !important;
+  letter-spacing: var(--heading-tracking) !important;
+  color: #1c1c1a !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+  text-transform: var(--heading-transform);
+  -webkit-text-stroke: var(--heading-stroke) currentColor;
+}
+
+.abt-process__card-text {
+  font-family: "Inter Tight", sans-serif !important;
+  font-size: 0.93rem !important;
+  font-weight: 400 !important;
+  line-height: 1.62 !important;
+  color: #52525b !important;
+  margin: 0 !important;
+}
+
+.abt-process__feature-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-top: 6px !important;
+  padding: 5px 12px !important;
+  border-radius: 8px !important;
+  background: rgba(24, 56, 96, 0.05) !important;
+  border: 1px solid rgba(24, 56, 96, 0.08) !important;
+  width: fit-content !important;
+  font-family: "Inter Tight", sans-serif !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  color: #183860 !important;
+}
+
+/* Card Footer: Interactive Link & Arrow Circle */
+.abt-process__card-footer {
+  margin-top: 26px !important;
+  padding-top: 18px !important;
+  border-top: 1px solid rgba(28, 28, 26, 0.07) !important;
+}
+
+.abt-process__card-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  text-decoration: none !important;
+  width: 100% !important;
+}
+
+.abt-process__card-link {
+  font-family: "Inter Tight", sans-serif !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  color: #183860 !important;
+  letter-spacing: 0.02em !important;
+  transition: color 0.25s ease !important;
+}
+
+.abt-process__arrow-circle {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  background: #faf8f4 !important;
+  border: 1px solid rgba(24, 56, 96, 0.14) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease !important;
+}
+
+.abt-process__arrow-circle svg {
+  width: 14px !important;
+  height: 14px !important;
+  stroke: #183860 !important;
+  stroke-width: 2 !important;
+  fill: none !important;
+  transition: transform 0.25s ease, stroke 0.25s ease !important;
+}
+
+.abt-process__card:hover .abt-process__card-link {
+  color: #183860 !important;
+}
+
+.abt-process__card:hover .abt-process__arrow-circle {
+  background: #183860 !important;
+  border-color: #183860 !important;
+  transform: translateX(4px) !important;
+}
+
+.abt-process__card:hover .abt-process__arrow-circle svg {
+  stroke: #ffffff !important;
+}
+
+/* ── Responsive ── */
+@media screen and (max-width: 1080px) {
+  .abt-process__header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 24px !important;
+  }
+  .abt-process__header-right {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .abt-process {
+    padding: 48px 0 60px !important;
+  }
+  .abt-process__progress-line {
+    display: none !important;
+  }
+  .abt-process__steps {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  .abt-process__card {
+    min-height: auto !important;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .abt-process {
+    padding: 44px 0 56px !important;
+  }
+  .abt-process__progress-line {
+    display: none !important;
+  }
+  .abt-process__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+  }
+  .abt-process__card {
+    min-height: auto !important;
+    padding: 24px 20px !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .abt-process {
+    padding: 32px 0 44px !important;
+  }
+  .abt-process__inner {
+    padding: 0 16px !important;
+    width: 100% !important;
+  }
+  .abt-process__header {
+    margin-bottom: 24px !important;
+    gap: 10px !important;
+  }
+  .abt-process__heading {
+    font-size: 1.24rem !important;
+  }
+  .abt-process__sub {
+    font-size: 0.9rem !important;
+  }
+  .abt-process__card {
+    padding: 20px 18px !important;
+    border-radius: 16px !important;
+  }
+  .abt-process__card-top {
+    margin-bottom: 14px !important;
+  }
+  .abt-process__card-footer {
+    margin-top: 16px !important;
+    padding-top: 12px !important;
+  }
+}
