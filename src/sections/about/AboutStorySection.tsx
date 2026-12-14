@@ -1,3 +1,6 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
 import { ABOUT_INTRO, ABOUT_VALUES as VALUES } from '../../data/about';
 import './about-story-redesign.css';
 
@@ -6,6 +9,12 @@ const STATS = [
   { num: '40', suffix: '+', unit: 'Projects', label: 'Residential and commercial projects delivered' },
   { num: '20', suffix: '', unit: 'Completed', label: 'Delivered communities listed on this website' },
   { num: '3', suffix: '', unit: 'Ongoing', label: 'Vrinda Villas, Skylark-1 and Emerald Mall' },
+];
+
+const VALUE_IMAGES = [
+  { src: '/images/about/about-vision.webp', alt: 'Abinandana Infra building at sunset' },
+  { src: '/images/about/mission.webp', alt: 'Abinandana Infra gated community boulevard' },
+  { src: '/images/about/happy-customers.webp', alt: 'Happy Abinandana Infra home owners' },
 ];
 
 const IMAGES = [
@@ -17,6 +26,43 @@ const IMAGES = [
 ];
 
 export function AboutStorySection() {
+  const stackRef = useRef<HTMLDivElement>(null);
+
+  // Each card shrinks and dims a little as the next one slides over it.
+  useEffect(() => {
+    const root = stackRef.current;
+    if (!root) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const slots = Array.from(root.querySelectorAll<HTMLElement>('.abt-stack__slot'));
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      slots.forEach((slot, i) => {
+        const card = slot.firstElementChild as HTMLElement | null;
+        const next = slots[i + 1];
+        if (!card) return;
+        if (!next) return;
+        const stickyTop = parseFloat(getComputedStyle(slot).top) || 0;
+        const h = card.offsetHeight || 1;
+        const gap = next.getBoundingClientRect().top - (stickyTop + 26);
+        const p = Math.min(1, Math.max(0, 1 - gap / h));
+        card.style.setProperty('--stack-scale', String(1 - 0.05 * p));
+        card.style.setProperty('--stack-dim', String(0.4 * p));
+      });
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
     <section className="section abt-story" aria-labelledby="abt-story-heading">
       <div className="abt-story__container">
@@ -49,15 +95,23 @@ export function AboutStorySection() {
           </div>
         </div>
 
-        <div className="abt-story__values">
+        <div className="abt-stack" ref={stackRef}>
           {VALUES.map((v, i) => (
-            <article key={v.label} className="abt-story__value">
-              <span className="abt-story__value-num" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <h3 className="abt-story__value-title">{v.label}</h3>
-              <p className="abt-story__value-text">{v.text}</p>
-            </article>
+            <div key={v.label} className="abt-stack__slot" style={{ top: `calc(110px + ${i * 26}px)` }}>
+              <article className="abt-stack__card">
+                <div className="abt-stack__text">
+                  <span className="abt-stack__num" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="abt-stack__title">{v.label}</h3>
+                  <p className="abt-stack__body">{v.text}</p>
+                </div>
+                <figure className="abt-stack__media">
+                  <img src={VALUE_IMAGES[i % VALUE_IMAGES.length].src} alt={VALUE_IMAGES[i % VALUE_IMAGES.length].alt} loading="lazy" />
+                </figure>
+                <span className="abt-stack__dim" aria-hidden="true" />
+              </article>
+            </div>
           ))}
         </div>
 
