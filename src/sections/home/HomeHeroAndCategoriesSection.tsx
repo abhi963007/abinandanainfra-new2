@@ -119,7 +119,6 @@ export function HomeHeroAndCategoriesSection({ afterHero }: { afterHero?: ReactN
             </span>
             <span className="hero-luxury-headline">
               <span>Abinandana</span>
-              <span className="hero-luxury-headline-accent">Infra</span>
             </span>
           </Link>
           <div className="hero-end-card">
