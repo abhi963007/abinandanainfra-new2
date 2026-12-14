@@ -1,8 +1,9 @@
 .abt-team { background: #faf8f4; padding: clamp(56px, 7vw, 110px) 0; }
 .abt-team__inner { width: min(1280px, 100% - 40px); margin: 0 auto; }
-.abt-team__kicker { margin: 0 0 10px; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #b88848; font-weight: 700; }
+.abt-team__kicker { text-align: center; margin: 0 0 10px; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #b88848; font-weight: 700; }
 .abt-team__title {
   margin: 0 0 clamp(28px, 4vw, 48px) !important;
+  text-align: center;
   font-family: var(--font-heading) !important;
   font-size: clamp(34px, 4.6vw, 64px) !important;
   font-weight: var(--heading-weight) !important;
