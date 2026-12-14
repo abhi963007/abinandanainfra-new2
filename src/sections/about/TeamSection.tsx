@@ -27,7 +27,7 @@ function TeamCard({ person, index }: { person: (typeof TEAM)[number]; index: num
         </button>
       </div>
       <div className="abt-team__panel" aria-hidden={!open}>
-        <div className="abt-team__panel-in">
+        <div className="abt-team__panel-in" data-lenis-prevent>
           <p className="abt-team__role">{person.role}</p>
           <h3 className="abt-team__name">{person.name}</h3>
           <p className="abt-team__bio">{person.bio}</p>
