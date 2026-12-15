@@ -3,7 +3,7 @@ export interface JobGroup { title: string; items: string[] }
 export interface JobPosition { title: string; location: string; department: string; summary: string; groups: JobGroup[] }
 
 export const CAREERS: { intro: string; lead: string; positions: JobPosition[] } = {
-  "intro": "Abinandana Infra Reality LLP, one of the Hyderabad's well established real estate developers, dedicatedly building world-class residential projects and commercial spaces since its inception in 2005. Abinandana Infra Reality LLP, a progressive developer has been setting new landmarks in meeting the needs of homebuyers and commercial space clients. Since its inception 17 years ago.",
+  "intro": "Abhinandana Infra Realty LLP, one of the Hyderabad's well established real estate developers, dedicatedly building world-class residential projects and commercial spaces since its inception in 2005. Abhinandana Infra Realty LLP, a progressive developer has been setting new landmarks in meeting the needs of homebuyers and commercial space clients. Since its inception 17 years ago.",
   "lead": "Ready for a new challenge? Discover openings that match your skills",
   "positions": [
     {

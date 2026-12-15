@@ -12,7 +12,7 @@ const OUTER = 'M421.5 421.5 V229 A192.5 192.5 0 1 0 328.1 394';
 const INNER = 'M321.9 206.7 A95.5 95.5 0 1 0 266.3 316.9';
 const TRIANGLE = 'M226 187 L260 248 L192 248 Z';
 
-/** Abinandana Infra logo: the round mark plus the ABINANDANA INFRA wordmark. */
+/** Abhinandana Infra logo: the round mark plus the ABINANDANA INFRA wordmark. */
 export function BrandLogo({ variant = 'dark', compact = false, height: heightProp }: BrandLogoProps) {
   const height = heightProp ?? (compact ? 38 : 56);
   const light = variant === 'light';
@@ -21,7 +21,7 @@ export function BrandLogo({ variant = 'dark', compact = false, height: heightPro
 
   return (
     <span className="brand-logo" style={{ display: 'inline-flex', alignItems: 'center', gap: Math.round(height * 0.28), lineHeight: 1, userSelect: 'none' }}>
-      <svg viewBox="0 0 458 458" width={height} height={height} fill="none" role="img" aria-label="Abinandana Infra" style={{ display: 'block', flex: 'none' }}>
+      <svg viewBox="0 0 458 458" width={height} height={height} fill="none" role="img" aria-label="Abhinandana Infra" style={{ display: 'block', flex: 'none' }}>
         <g stroke={ink} strokeWidth={73} strokeLinecap="round">
           <path d={OUTER} />
           <path d={INNER} />

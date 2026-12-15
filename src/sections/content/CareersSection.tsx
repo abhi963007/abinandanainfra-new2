@@ -274,7 +274,7 @@ export function CareersSection() {
           </label>
           <label className="cr-full cr-consent">
             <input name="consent" type="checkbox" required />
-            <span>I agree to let Abinandana Infra contact me regarding this application.</span>
+            <span>I agree to let Abhinandana Infra contact me regarding this application.</span>
           </label>
           {status === 'error' && <p className="cx-error cr-full">{error}</p>}
           {status === 'ok' && <p className="cx-ok cr-full">Thank you! Your application has been received.</p>}

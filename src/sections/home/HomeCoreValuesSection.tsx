@@ -12,7 +12,7 @@ const CORE_VALUES = [
     label: 'Our Vision',
     desc: 'To help build a new India by striving to transform lives, landscapes and living habitats of people.',
     big: `${IMG}/about-vision.webp`,
-    bigAlt: 'Abinandana Infra building at sunset',
+    bigAlt: 'Abhinandana Infra building at sunset',
     small: `${IMG}/hyderabad-skyline.webp`,
     smallAlt: 'Hyderabad skyline',
   },
@@ -22,7 +22,7 @@ const CORE_VALUES = [
     label: 'Our Mission',
     desc: 'To deliver world-class gated communities by embracing new technologies and applying new work concepts, build long-term relationships and become a brand synonymous with trust, integrity and growth.',
     big: `${IMG}/mission.webp`,
-    bigAlt: 'Abinandana Infra gated community boulevard',
+    bigAlt: 'Abhinandana Infra gated community boulevard',
     small: `${IMG}/vrinda-site-fields.webp`,
     smallAlt: 'Vrinda Villas taking shape among green fields',
   },
@@ -32,7 +32,7 @@ const CORE_VALUES = [
     label: 'Our Goal',
     desc: 'The purpose of our existence is to express and demonstrate our sincere and wholehearted commitment towards our society and the nation, to deliver happiness.',
     big: `${IMG}/happy-customers.webp`,
-    bigAlt: 'Happy Abinandana Infra home owners',
+    bigAlt: 'Happy Abhinandana Infra home owners',
     small: `${IMG}/handover-keys.webp`,
     smallAlt: 'Keys being handed over to a new home owner',
   },
@@ -134,7 +134,7 @@ export function HomeCoreValuesSection() {
             <img
               className="cv-card-img"
               src={`${IMG}/about-hero.webp`}
-              alt="Abinandana Infra building at sunrise"
+              alt="Abhinandana Infra building at sunrise"
               loading="lazy"
               decoding="async"
             />
@@ -162,7 +162,7 @@ export function HomeCoreValuesSection() {
                 </span>
               </h2>
               <p className="cv-lead">
-                Our vision, mission and goal guide every Abinandana home, from the first sketch to
+                Our vision, mission and goal guide every Abhinandana home, from the first sketch to
                 the day we hand over the keys.
               </p>
             </div>

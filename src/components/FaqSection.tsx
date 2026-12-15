@@ -17,7 +17,7 @@ interface FaqItem {
 
 const FAQ_ITEMS: FaqItem[] = [
   {
-    q: 'Where are Abinandana Infra’s ongoing projects located?',
+    q: 'Where are Abhinandana Infra’s ongoing projects located?',
     a: 'Vrinda Villas and Skylark-1 Apartments are at Velimela, near Kollur, Hyderabad, with direct access to the Outer Ring Road. Emerald Mall, the first mall in Manikonda, is on an 80 ft road just 3 km from the Outer Ring Road.',
     chips: ['Vrinda Villas · Kollur', 'Skylark-1 · Velimela', 'Emerald Mall · Manikonda'],
   },
@@ -35,7 +35,7 @@ const FAQ_ITEMS: FaqItem[] = [
     a: 'Vrinda Villas has a 50,000 sq. ft. clubhouse with a swimming pool, spa, gym, kids play area, indoor games, yoga hall, banquet halls and more. Skylark-1 has a 28,600 sq. ft. clubhouse with a gym, spa, meditation hall, multipurpose hall, super market, guest rooms and more.',
   },
   {
-    q: 'How can I schedule a site visit or contact Abinandana Infra?',
+    q: 'How can I schedule a site visit or contact Abhinandana Infra?',
     a: 'Send an enquiry through our Contact page, call +91 91541 56848 or +91 91541 56849, or visit our office at Above Alanati Restaurant, 4th Floor, Sai Gowtham Colony, Puppalaguda, Manikonda, Hyderabad 500089.',
   },
 ];

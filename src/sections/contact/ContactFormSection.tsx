@@ -264,7 +264,7 @@ export function ContactFormSection() {
                 Tell Us What You&apos;re Looking For
               </h2>
               <p className="contact-aside-desc">
-                Share your preferred community, home configuration, or timeline. The Abinandana Infra team will get back to you with project details and site visit options.
+                Share your preferred community, home configuration, or timeline. The Abhinandana Infra team will get back to you with project details and site visit options.
               </p>
             </div>
 
@@ -500,7 +500,7 @@ export function ContactFormSection() {
                       }}
                     />
                     <span className="checkbox-label w-form-label">
-                      I agree to let Abinandana Infra contact me regarding this inquiry.
+                      I agree to let Abhinandana Infra contact me regarding this inquiry.
                     </span>
                   </label>
                   {errors.consent && (
@@ -567,7 +567,7 @@ export function ContactFormSection() {
           </div>
           <div className="contact-map-iframe-wrap">
             <iframe
-              title="Abinandana Infra office location map"
+              title="Abhinandana Infra office location map"
               src="https://www.google.com/maps?q=Abinandana+Infra+Above+Alanati+Restaurant+Puppalaguda+Manikonda+Hyderabad+500089&z=15&output=embed"
               className="contact-map-iframe"
               loading="lazy"

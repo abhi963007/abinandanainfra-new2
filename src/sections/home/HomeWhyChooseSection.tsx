@@ -31,7 +31,7 @@ const PILLARS: {
     title: 'Experience Since 2005',
     text: 'More than 40 projects delivered across Hyderabad since 2005, built on trust, integrity and long-term relationships with our buyers.',
     image: `${IMG}/developments.webp`,
-    alt: 'Residential towers delivered by Abinandana Infra at sunset',
+    alt: 'Residential towers delivered by Abhinandana Infra at sunset',
     cta: 'Our Story',
     href: '/about-us',
   },
@@ -99,7 +99,7 @@ export function HomeWhyChooseSection() {
   return (
     <section className="home-why-section" aria-labelledby="home-why-heading">
       <h2 id="home-why-heading" className="home-why-sr">
-        Why Choose Abinandana Infra
+        Why Choose Abhinandana Infra
       </h2>
       <div ref={stackRef} className="home-why-stack">
         <div className="home-why-sticky">

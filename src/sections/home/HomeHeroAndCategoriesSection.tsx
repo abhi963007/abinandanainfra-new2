@@ -87,10 +87,10 @@ export function HomeHeroAndCategoriesSection({ afterHero }: { afterHero?: ReactN
           lastName,
           email: trimmedEmail,
           phone: trimmedPhone,
-          interest: 'Website enquiry — Abinandana Infra',
+          interest: 'Website enquiry — Abhinandana Infra',
           message:
             message.trim() ||
-            'Interested in Abinandana Infra projects.',
+            'Interested in Abhinandana Infra projects.',
           consent: true,
           website,
         }),
@@ -121,7 +121,7 @@ export function HomeHeroAndCategoriesSection({ afterHero }: { afterHero?: ReactN
           <Link
             href="/properties"
             className="hero-luxury-overlay hero-luxury-overlay--link"
-            aria-label="Explore Abinandana Infra projects"
+            aria-label="Explore Abhinandana Infra projects"
           >
             <span className="hero-luxury-eyebrow">
               <span className="hero-luxury-rule" aria-hidden="true" />
@@ -142,7 +142,7 @@ export function HomeHeroAndCategoriesSection({ afterHero }: { afterHero?: ReactN
             <div className="hero-end-info">
               <h1 className="hero-end-title">
                 <Link href="/properties" className="hero-end-title-link">
-                  Abinandana Infra
+                  Abhinandana Infra
                 </Link>
               </h1>
             </div>
@@ -194,7 +194,7 @@ export function HomeHeroAndCategoriesSection({ afterHero }: { afterHero?: ReactN
                   Enquire now
                 </h2>
                 <p className="hero-lead-subtitle">
-                  Tell us what you are looking for and the Abinandana Infra team will get back to you.
+                  Tell us what you are looking for and the Abhinandana Infra team will get back to you.
                 </p>
               </div>
 
@@ -202,7 +202,7 @@ export function HomeHeroAndCategoriesSection({ afterHero }: { afterHero?: ReactN
                 <div className="hero-lead-success" role="status">
                   <h3>Thank You!</h3>
                   <p>
-                    Your enquiry has been received. The Abinandana Infra team will reach out shortly.
+                    Your enquiry has been received. The Abhinandana Infra team will reach out shortly.
                   </p>
                   <button
                     type="button"
@@ -267,7 +267,7 @@ export function HomeHeroAndCategoriesSection({ afterHero }: { afterHero?: ReactN
                       checked={consent}
                       onChange={(e) => setConsent(e.target.checked)}
                     />
-                    <span>I authorize Abinandana Infra to contact me regarding my enquiry.</span>
+                    <span>I authorize Abhinandana Infra to contact me regarding my enquiry.</span>
                   </label>
                   {status === 'error' && errorMsg && (
                     <p className="hero-lead-error" role="alert">

@@ -17,7 +17,7 @@ const CATEGORY_BANNER_META: Record<string, { title: string; subtitle: string }> 
   },
   completed: {
     title: 'Completed Projects',
-    subtitle: '20 delivered communities crafted by Abinandana Infra across Hyderabad.',
+    subtitle: '20 delivered communities crafted by Abhinandana Infra across Hyderabad.',
   },
 };
 
@@ -53,7 +53,7 @@ export function PropertiesPage() {
   const bannerEyebrow = selectedProperty
     ? [selectedProperty.location, selectedProperty.rooms].filter(Boolean).join(' · ')
     : categoryMeta
-      ? 'Abinandana Portfolio'
+      ? 'Abhinandana Portfolio'
       : undefined;
 
   const bannerSubtitle = selectedProperty
@@ -67,9 +67,9 @@ export function PropertiesPage() {
       : undefined;
 
   const docTitle = selectedProperty
-    ? `${selectedProperty.name} - Abinandana Infra`
+    ? `${selectedProperty.name} - Abhinandana Infra Realty LLP`
     : routeCategoryMeta
-      ? `${routeCategoryMeta.title} - Abinandana Infra`
+      ? `${routeCategoryMeta.title} - Abhinandana Infra Realty LLP`
       : PAGE_META.properties.title;
 
   useWebflowPage(PAGE_META.properties.wfPage, docTitle);

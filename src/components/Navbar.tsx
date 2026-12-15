@@ -300,7 +300,7 @@ export function Navbar() {
             <Link
               href="/"
               aria-current={isHome ? 'page' : undefined}
-              aria-label="Abinandana Infra Home"
+              aria-label="Abhinandana Infra Home"
               className={`lp-logo-pill${isHome ? ' w--current' : ''}`}
             >
               <BrandLogo variant="dark" compact />
@@ -314,7 +314,7 @@ export function Navbar() {
           <Link
             href="/"
             aria-current={isHome ? 'page' : undefined}
-            aria-label="Abinandana Infra Home"
+            aria-label="Abhinandana Infra Home"
             className={`lp-mobile-logo${isHome ? ' w--current' : ''}`}
           >
             <BrandLogo variant="dark" compact />
@@ -467,7 +467,7 @@ export function Navbar() {
             </ul>
           </nav>
 
-          {/* Bottom Zone: Abinandana Infra Contact Card */}
+          {/* Bottom Zone: Abhinandana Infra Contact Card */}
           <div className="drawer-contact-block">
             <div className="drawer-contact-card">
               <div className="drawer-contact-top-row">

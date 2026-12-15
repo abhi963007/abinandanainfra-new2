@@ -4,7 +4,7 @@ import { PropertiesPage } from '@/views/PropertiesPage';
 export const metadata: Metadata = {
   title: 'Projects',
   description:
-    'Ongoing and completed villas, apartments and commercial projects by Abinandana Infra in Hyderabad.',
+    'Ongoing and completed villas, apartments and commercial projects by Abhinandana Infra in Hyderabad.',
   alternates: { canonical: '/properties' },
 };
 

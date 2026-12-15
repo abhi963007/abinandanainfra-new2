@@ -4,7 +4,7 @@ import { AboutPage } from '@/views/AboutPage';
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Abinandana Infra has been building villas, apartments and commercial spaces in Hyderabad since 2005.',
+    'Abhinandana Infra has been building villas, apartments and commercial spaces in Hyderabad since 2005.',
   alternates: { canonical: '/about-us' },
 };
 

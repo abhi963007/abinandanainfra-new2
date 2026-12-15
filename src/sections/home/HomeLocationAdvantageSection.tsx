@@ -117,7 +117,7 @@ export function HomeLocationAdvantageSection() {
           </ol>
         </div>
 
-        <p className="lm-note">Drive times as stated for each Abinandana Infra project.</p>
+        <p className="lm-note">Drive times as stated for each Abhinandana Infra project.</p>
       </div>
     </section>
   );

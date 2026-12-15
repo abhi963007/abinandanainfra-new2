@@ -16,7 +16,7 @@ const DEFAULT_SUBTITLES: Record<string, string> = {
   NRI: 'Own a home in Hyderabad from anywhere in the world.',
   Insights: 'Hyderabad real estate insights, locality guides and buying advice.',
   Blogs: 'Hyderabad real estate insights, locality guides and buying advice.',
-  'Contact Us': 'Visit our Manikonda office or talk directly to the Abinandana Infra team.',
+  'Contact Us': 'Visit our Manikonda office or talk directly to the Abhinandana Infra team.',
 };
 
 const PAGE_HERO_IMAGES: Record<string, string> = {

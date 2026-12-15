@@ -220,7 +220,7 @@ export function HomePropertiesSection() {
         </p>
 
         {/* Flagship project identity strip beneath cards */}
-        <div className="home-proj-logos-strip" aria-label="Featured Abinandana communities">
+        <div className="home-proj-logos-strip" aria-label="Featured Abhinandana communities">
           {FEATURED_CORRIDOR_MARKS.map((mark) => (
             <Link key={mark.href} href={mark.href} className="home-proj-logo-badge">
               <span className="home-proj-logo-slot">

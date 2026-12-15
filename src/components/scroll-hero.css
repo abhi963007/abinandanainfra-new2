@@ -1,12 +1,12 @@
 /* Scroll-scrubbed hero - scoped to ScrollHero & static HeroSlider layout. */
 .scroll-hero {
   position: relative;
-  height: 450vh;
+  height: var(--hero-len-m, 450vh);
 }
 
 @media (min-width: 768px) {
   .scroll-hero {
-    height: 600vh;
+    height: var(--hero-len, 600vh);
   }
 }
 
@@ -102,9 +102,8 @@
   width: min(660px, 100%);
   padding: 20px 20px 20px 28px;
   border-radius: 22px;
-  background: rgba(250, 248, 244, 0.82);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
+  /* Solid enough to read without backdrop blur: re-blurring the film behind the card on every frame caused lag */
+  background: rgba(250, 248, 244, 0.93);
   border: 1px solid rgba(255, 255, 255, 0.6);
   box-shadow: 0 18px 50px rgba(8, 16, 28, 0.28);
   color: #1c1a16;

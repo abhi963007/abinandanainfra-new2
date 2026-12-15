@@ -12,15 +12,15 @@ const STATS = [
 ];
 
 const VALUE_IMAGES = [
-  { src: '/images/about/about-vision.webp', alt: 'Abinandana Infra building at sunset' },
-  { src: '/images/about/mission.webp', alt: 'Abinandana Infra gated community boulevard' },
-  { src: '/images/about/happy-customers.webp', alt: 'Happy Abinandana Infra home owners' },
+  { src: '/images/about/about-vision.webp', alt: 'Abhinandana Infra building at sunset' },
+  { src: '/images/about/mission.webp', alt: 'Abhinandana Infra gated community boulevard' },
+  { src: '/images/about/happy-customers.webp', alt: 'Happy Abhinandana Infra home owners' },
 ];
 
 const IMAGES = [
   {
     src: '/images/about/about-story-arch.webp',
-    alt: 'Abinandana Infra residential project',
+    alt: 'Abhinandana Infra residential project',
     tall: true,
   },
 ];
@@ -72,7 +72,7 @@ export function AboutStorySection() {
               <div className="abt-story__pill-dot">
                 <img src="/images/6ac4a1873c3838069f5e8736_icon.svg" alt="" />
               </div>
-              <p className="abt-story__pill-text">About Abinandana</p>
+              <p className="abt-story__pill-text">About Abhinandana</p>
             </div>
 
             <h2 id="abt-story-heading" className="abt-story__heading">

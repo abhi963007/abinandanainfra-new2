@@ -23,7 +23,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     "summary": "Manikonda is already a vibrant part of Hyderabad's urban fabric — and with the arrival of the region's largest retail and lifestyle destination, Emerald Mall, it is…",
     "body": [
       "Manikonda is already a vibrant part of Hyderabad's urban fabric — and with the arrival of the region's largest retail and lifestyle destination, Emerald Mall, it is poised to offer something truly transformative.",
-      "Emerald Mall by Abinandana Infra is more than just a commercial project — it's designed as a lifestyle centerpiece for the community.",
+      "Emerald Mall by Abhinandana Infra is more than just a commercial project — it's designed as a lifestyle centerpiece for the community.",
       "## A Retail Experience That Goes Beyond Shopping",
       "What sets Emerald Mall apart is its focus on complete lifestyle engagement. This isn't just about stores; it's about an integrated environment where shopping meets entertainment, leisure, and social spaces.",
       "From established brands and boutique outlets to dining experiences and family entertainment areas, Emerald Mall is structured with the modern urban resident in mind — making it a destination, not just a mall.",
@@ -89,7 +89,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     "summary": "Velimela is rapidly emerging as one of Hyderabad's most promising residential hubs — and it's easy to see why. With excellent connectivity, a family-friendly…",
     "body": [
       "Velimela is rapidly emerging as one of Hyderabad's most promising residential hubs — and it's easy to see why. With excellent connectivity, a family-friendly environment, and thoughtfully planned living spaces, Velimela strikes the perfect balance between urban convenience and peaceful suburban living.",
-      "In Velimela, communities like Vrinda Villas and Skylark-1 Apartments from Abinandana Infra reflect this evolution — offering homes designed for the way people want to live today.",
+      "In Velimela, communities like Vrinda Villas and Skylark-1 Apartments from Abhinandana Infra reflect this evolution — offering homes designed for the way people want to live today.",
       "## A Location Designed for Easy Living",
       "Velimela benefits from strategic access to key city areas. Daily commuting to workplaces, schools, and commercial hubs has become easier thanks to major road networks. Whether you're running errands or heading into the city for work, Velimela puts you in a comfortable middle ground.",
       "## Residential Harmony — Villas and Apartments Both Thrive",
@@ -114,7 +114,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     "title": "How Infrastructure Developments Are Shaping Hyderabad's Real Estate Market",
     "summary": "Hyderabad's real estate market is entering a transformative phase, driven by large-scale infrastructure initiatives, sustainable living trends, and an evolving buyer…",
     "body": [
-      "Hyderabad's real estate market is entering a transformative phase, driven by large-scale infrastructure initiatives, sustainable living trends, and an evolving buyer mindset. For real estate developers in Hyderabad, including builders in Hyderabad like Abinandana Infra, this environment offers significant scope for innovation and value creation.",
+      "Hyderabad's real estate market is entering a transformative phase, driven by large-scale infrastructure initiatives, sustainable living trends, and an evolving buyer mindset. For real estate developers in Hyderabad, including builders in Hyderabad like Abhinandana Infra, this environment offers significant scope for innovation and value creation.",
       "## Key Infrastructure Drivers Fueling Real Estate in Hyderabad",
       "### 1. Metro Rail Expansion & Peripheral Growth",
       "The Phase II expansion of Hyderabad Metro spanning over 67–76 km will connect areas like LB Nagar, Gachibowli, Raidurg, Nagole, and the airport corridor. Colliers and Hindustan Times project a 10–20% rise in property prices in these peripheral zones over the next 3–5 years. This makes them hotbeds for investment and growth",
@@ -127,7 +127,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       "### 5. Smart, Sustainable, & Luxury Real Estate Trends",
       "Smart buildings with AI-integrated home automation, energy-efficient systems, and advanced security are rising in popularity. Sustainability is gaining traction, with green features like rainwater harvesting and eco-friendly materials now expected in new projects. In premium segments, technologies such as private elevators, wellness amenities, and AI-driven energy savings are reshaping luxury offerings.",
       "## Conclusion",
-      "Hyderabad's real estate landscape is being reshaped by robust infrastructure growth, sustainable construction trends, and evolving consumer expectations. For builders in Hyderabad, particularly Abinandana Infra, this presents an extraordinary opportunity to deliver modern, valuable, and future-oriented living and working spaces"
+      "Hyderabad's real estate landscape is being reshaped by robust infrastructure growth, sustainable construction trends, and evolving consumer expectations. For builders in Hyderabad, particularly Abhinandana Infra, this presents an extraordinary opportunity to deliver modern, valuable, and future-oriented living and working spaces"
     ],
     "image": "/images/blog/how-infrastructure-developments-are-shaping-hyderabads-real-.webp",
     "srcSet": "/images/blog/how-infrastructure-developments-are-shaping-hyderabads-real-.webp 1600w"

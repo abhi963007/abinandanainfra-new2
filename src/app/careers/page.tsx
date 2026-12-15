@@ -3,7 +3,7 @@ import { CareersPage } from '@/views/CareersPage';
 
 export const metadata: Metadata = {
   title: 'Careers',
-  description: 'Open positions at Abinandana Infra, a Hyderabad real estate developer building since 2005.',
+  description: 'Open positions at Abhinandana Infra, a Hyderabad real estate developer building since 2005.',
   alternates: { canonical: '/careers' },
 };
 

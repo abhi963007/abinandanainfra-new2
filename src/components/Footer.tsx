@@ -60,7 +60,7 @@ export function Footer({ variant = 'base', wfPageId }: FooterProps) {
               <Link
                 href="/"
                 aria-current={isHome ? 'page' : undefined}
-                aria-label="Abinandana Infra Home"
+                aria-label="Abhinandana Infra Home"
                 className={`footer-brand-link w-inline-block${isHome ? ' w--current' : ''}`}
               >
                 <BrandLogo variant="dark" compact height={52} />
@@ -107,7 +107,7 @@ export function Footer({ variant = 'base', wfPageId }: FooterProps) {
                   className="form-success w-form-done"
                   style={{ display: status === 'success' ? 'block' : undefined }}
                 >
-                  <div>Thanks! You&apos;re subscribed to Abinandana Infra updates.</div>
+                  <div>Thanks! You&apos;re subscribed to Abhinandana Infra updates.</div>
                 </div>
                 <div
                   className="form-error w-form-fail"
@@ -259,7 +259,7 @@ export function Footer({ variant = 'base', wfPageId }: FooterProps) {
                 aria-current={isHome ? 'page' : undefined}
                 className={`copyright-link${isHome ? ' w--current' : ''}`}
               >
-                Abinandana Infra
+                Abhinandana Infra
               </Link>
               . All Rights Reserved.
             </p>

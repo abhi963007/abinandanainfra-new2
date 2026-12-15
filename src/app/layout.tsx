@@ -10,25 +10,26 @@ import './page-width.css';
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://abinandanainfra.com'),
   title: {
-    default: 'Abinandana Infra | Top Builders in Hyderabad',
-    template: '%s | Abinandana Infra',
+    default: 'Abhinandana Infra Realty LLP | Top Builders in Hyderabad',
+    template: '%s | Abhinandana Infra Realty LLP',
   },
   description:
-    'Abinandana Infra — residential and commercial real estate developers in Hyderabad. Sunshine your dreams: 40+ projects delivered since 2005, with villas, apartments and commercial spaces at Velimela, Kollur and Manikonda.',
+    'Abhinandana Infra Realty LLP — residential and commercial real estate developers in Hyderabad. Sunshine your dreams: 40+ projects delivered since 2005, with villas, apartments and commercial spaces at Velimela, Kollur and Manikonda.',
   keywords:
-    'Abinandana Infra, Abinandana Infra Reality, Vrinda Villas, Skylark-1 Apartments, Emerald Mall Manikonda, villas in Kollur, apartments in Velimela, builders in Hyderabad',
+    'Abhinandana Infra Realty LLP, Abhinandana Infra, Abinandana Infra, Vrinda Villas, Skylark-1 Apartments, Emerald Mall Manikonda, villas in Kollur, apartments in Velimela, builders in Hyderabad',
   openGraph: {
-    title: 'Abinandana Infra | Top Builders in Hyderabad',
+    title: 'Abhinandana Infra Realty LLP | Top Builders in Hyderabad',
     description:
-      'Residential and commercial developers in Hyderabad: villas, apartments and commercial spaces by Abinandana Infra.',
+      'Residential and commercial developers in Hyderabad: villas, apartments and commercial spaces by Abhinandana Infra.',
     images: ['/images/brand/og-image.jpg'],
+    siteName: 'Abhinandana Infra Realty LLP',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Abinandana Infra | Top Builders in Hyderabad',
+    title: 'Abhinandana Infra Realty LLP | Top Builders in Hyderabad',
     description:
-      'Residential and commercial developers in Hyderabad: villas, apartments and commercial spaces by Abinandana Infra.',
+      'Residential and commercial developers in Hyderabad: villas, apartments and commercial spaces by Abhinandana Infra.',
   },
   icons: {
     icon: [{ url: '/images/brand/favicon.svg', type: 'image/svg+xml' }],

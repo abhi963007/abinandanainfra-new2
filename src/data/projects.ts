@@ -133,7 +133,7 @@ const RAW: RawProperty[] = [
     "slug": "emerald-mall",
     "categorySlug": "ongoing",
     "name": "Emerald Mall",
-    "overview": "Abinandana Emerald, the first-ever mall in Manikonda, Hyderabad, is a landmark commercial venture spanning 1.5 acres. Just 3 km from the Outer Ring Road, its 8-floor structure offers unmatched accessibility. As a flagship project of ABINANDANA INFRA REALITY LLP, the mall covers 7,000 sq. yards with a 320,000 sq. ft. construction area. Emerald Shopping Mall is more than a retail space—it's a destination blending aesthetics with functionality. With top-class amenities, diverse retail outlets, dining options, and entertainment venues, it promises a vibrant experience for shoppers, food enthusiasts, and businesses alike.",
+    "overview": "Abinandana Emerald, the first-ever mall in Manikonda, Hyderabad, is a landmark commercial venture spanning 1.5 acres. Just 3 km from the Outer Ring Road, its 8-floor structure offers unmatched accessibility. As a flagship project of ABHINANDANA INFRA REALTY LLP, the mall covers 7,000 sq. yards with a 320,000 sq. ft. construction area. Emerald Shopping Mall is more than a retail space—it's a destination blending aesthetics with functionality. With top-class amenities, diverse retail outlets, dining options, and entertainment venues, it promises a vibrant experience for shoppers, food enthusiasts, and businesses alike.",
     "amenities": "Swimming Pool, Spa, Gym, Kids Play Area, Parks",
     "locationPoints": [
       "Just 10–15 minutes from Financial District, Gachibowli, and Hitech City",
@@ -602,7 +602,7 @@ const RAW: RawProperty[] = [
     "sublabel": "Residential",
     "scale": "",
     "handover": "Delivered",
-    "overview": "Abinandana Meadows-2 is a completed Abinandana Infra project in Hyderabad.",
+    "overview": "Abinandana Meadows-2 is a completed Abhinandana Infra project in Hyderabad.",
     "highlights": [
       "Residential",
       "Manikonda, Hyderabad",

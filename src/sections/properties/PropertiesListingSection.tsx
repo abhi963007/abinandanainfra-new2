@@ -647,7 +647,7 @@ export function PropertiesListingSection({
             <div className="prop-carousel__header">
               <div>
                 <p className="prop-detail__loc">Continue Exploring</p>
-                <h3 className="prop-carousel__title">Other Abinandana Communities</h3>
+                <h3 className="prop-carousel__title">Other Abhinandana Communities</h3>
               </div>
               <div className="prop-carousel__arrows">
                 <button
@@ -888,7 +888,7 @@ export function PropertiesListingSection({
               (() => {
                 const comingSoon = {
                   status: 'Upcoming · Coming Soon',
-                  eyebrow: 'Abinandana Infra',
+                  eyebrow: 'Abhinandana Infra',
                   title: 'New Community Launching Soon',
                   description:
                     'Architectural master plans for this community are currently underway. Connect with our advisory team for pre-launch details or explore our active gated enclaves.',

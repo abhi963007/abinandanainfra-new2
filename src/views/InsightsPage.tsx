@@ -24,11 +24,11 @@ export function InsightsPage() {
     : undefined;
   const bannerSubtitle = selectedArticle
     ? selectedArticle.summary
-    : 'Hyderabad real estate insights, locality guides and buying advice from Abinandana Infra';
+    : 'Hyderabad real estate insights, locality guides and buying advice from Abhinandana Infra';
   const bannerImage = selectedArticle ? selectedArticle.image : undefined;
   const docTitle = selectedArticle
-    ? `${selectedArticle.title} - Abinandana Infra`
-    : 'Blogs - Abinandana Infra - Hyderabad';
+    ? `${selectedArticle.title} - Abhinandana Infra Realty LLP`
+    : 'Blogs - Abhinandana Infra Realty LLP - Hyderabad';
 
   useWebflowPage(PAGE_META.insights.wfPage, docTitle);
 
