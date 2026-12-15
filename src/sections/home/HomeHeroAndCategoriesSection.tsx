@@ -135,7 +135,7 @@ export function HomeHeroAndCategoriesSection({ afterHero }: { afterHero?: ReactN
               Villas · Apartments · Commercial
             </span>
             <span className="hero-luxury-headline">
-              <span>Abinandana</span>
+              <span>Abhinandana</span>
             </span>
           </Link>
           <div className="hero-end-card">

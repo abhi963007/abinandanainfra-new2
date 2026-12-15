@@ -259,7 +259,7 @@ export function Footer({ variant = 'base', wfPageId }: FooterProps) {
                 aria-current={isHome ? 'page' : undefined}
                 className={`copyright-link${isHome ? ' w--current' : ''}`}
               >
-                Abhinandana Infra
+                Abhinandana Infra Realty LLP
               </Link>
               . All Rights Reserved.
             </p>
